@@ -1,0 +1,51 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@500;600&display=block" rel="stylesheet">
+<style>
+@page{size:8.5in 11in;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0e3b43;--gold:#b08d57;--ivory:#ffffff;--muted:#5f7175}
+body{width:8.5in;height:11in;position:relative;background:#fff;background:var(--ivory);color:var(--ink);font-family:Montserrat,sans-serif}
+.page{position:absolute;left:.25in;top:.5in;width:8in;height:10in;padding:.62in .7in;display:flex;flex-direction:column;align-items:center;text-align:center}
+.frame{position:absolute;inset:.32in;border:1.5px solid var(--gold)}
+.frame::after{content:"";position:absolute;inset:.07in;border:1px solid rgba(176,141,87,.6)}
+.emblem{width:.62in;margin-top:.12in}
+.kicker{margin-top:.14in;font-size:8.5pt;letter-spacing:.32em;font-weight:600;color:var(--gold);text-transform:uppercase}
+h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:64pt;line-height:1;margin-top:.14in;letter-spacing:.01em}
+.tag{font-family:"Cormorant Garamond",serif;font-style:italic;font-size:17pt;color:var(--muted);margin-top:.08in}
+.rule{display:flex;align-items:center;gap:.12in;margin:.24in 0 .26in;color:var(--gold)}
+.rule i{display:block;width:.9in;height:1px;background:var(--gold)}
+.rule b{width:5px;height:5px;transform:rotate(45deg);background:var(--gold);display:block}
+.qr{background:#fff;padding:.24in;border:1px solid rgba(176,141,87,.6);position:relative}
+.qr img{width:3.1in;height:3.1in;display:block}
+.qr span{position:absolute;width:.22in;height:.22in;border-color:var(--ink);border-style:solid}
+.qr .a{top:-.09in;left:-.09in;border-width:1.5px 0 0 1.5px}.qr .b{top:-.09in;right:-.09in;border-width:1.5px 1.5px 0 0}
+.qr .c{bottom:-.09in;left:-.09in;border-width:0 0 1.5px 1.5px}.qr .d{bottom:-.09in;right:-.09in;border-width:0 1.5px 1.5px 0}
+.scan{margin-top:.3in;font-size:9.5pt;letter-spacing:.28em;font-weight:600;text-transform:uppercase}
+.list{display:grid;grid-template-columns:repeat(3,1fr);width:5.8in;margin-top:.32in;border-top:1px solid #b08d57;border-bottom:1px solid #b08d57}
+.list div{padding:.11in .05in;font-size:7.6pt;letter-spacing:.16em;text-transform:uppercase;color:#3f5458;font-weight:500}
+.list div:nth-child(-n+3){border-bottom:1px solid #dccbb0}
+.list div:not(:nth-child(3n+1)){border-left:1px solid #dccbb0}
+.foot{margin-top:auto;font-family:"Cormorant Garamond",serif;font-style:italic;font-size:15pt}
+.langs{margin-top:.14in;font-family:"Cormorant Garamond",serif;font-size:14pt;color:var(--ink)}
+.langs span{font-style:italic;color:var(--muted);margin-right:.1in}
+.url{margin-top:.05in;font-size:7.5pt;letter-spacing:.12em;color:var(--muted)}
+</style></head><body><div class="page"><div class="frame"></div>
+<svg class="emblem" viewBox="0 0 64 44" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round">
+ <path d="M14 26a18 18 0 0 1 36 0"/><path d="M32 2v4M14.5 9.5l2.8 2.8M49.5 9.5l-2.8 2.8M6 26h4M54 26h4"/>
+ <path d="M4 32c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 12 0 8-3 8-3"/><path d="M10 39c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 8 3"/>
+</svg>
+<div class="kicker">Windsor Island Resort &nbsp;·&nbsp; Orlando, Florida</div>
+<h1>Guest Guide</h1>
+<div class="tag">Everything you need for a wonderful stay</div>
+<div class="rule"><i></i><b></b><i></i></div>
+<div class="qr"><img src="qr.svg"><span class="a"></span><span class="b"></span><span class="c"></span><span class="d"></span></div>
+<div class="scan">Scan with your phone camera</div>
+<div class="langs"><span>Available in</span>English &nbsp;·&nbsp; Español &nbsp;·&nbsp; Português &nbsp;·&nbsp; Français</div>
+<div class="list"><div>Wi‑Fi</div><div>Check‑in &amp; Check‑out</div><div>House Rules</div><div>Pool &amp; Amenities</div><div>Directions &amp; Local Tips</div><div>Help &amp; Contacts</div></div>
+<div class="foot">We’re delighted to welcome you.</div>
+</div><style>.cm{position:absolute;background:#999}.h{height:.5pt;width:.18in}.v{width:.5pt;height:.18in}</style>
+<div class="cm h" style="left:.03in;top:.5in"></div><div class="cm h" style="right:.03in;top:.5in"></div>
+<div class="cm h" style="left:.03in;top:10.5in"></div><div class="cm h" style="right:.03in;top:10.5in"></div>
+<div class="cm v" style="left:.25in;top:.27in"></div><div class="cm v" style="left:8.25in;top:.27in"></div>
+<div class="cm v" style="left:.25in;top:10.55in"></div><div class="cm v" style="left:8.25in;top:10.55in"></div>
+<div style="position:absolute;bottom:.12in;width:100%;text-align:center;font:6.5pt Montserrat,sans-serif;color:#aaa">Trim on marks to 8 × 10 in</div></body></html>
