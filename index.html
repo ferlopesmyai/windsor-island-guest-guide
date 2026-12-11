@@ -51,7 +51,22 @@
   h3{font:600 11px/1.4 var(--sans); letter-spacing:.16em; text-transform:uppercase; margin:18px 0 6px}
   p{margin:0 0 12px}
   ul{margin:4px 0 14px; padding-left:18px} li{margin:5px 0} li::marker{color:var(--gold)}
-  .welcome p{font:italic 500 19px/1.5 var(--serif); text-align:center; margin:2px 0 10px}
+  .welcome .lead{font:italic 500 21px/1.45 var(--serif); margin:0 0 12px}
+  .welcome .sign{font:italic 500 19px/1.4 var(--serif); color:var(--gold); text-align:right; margin:4px 0 16px}
+  .mosaic{display:grid; grid-template-columns:1fr 1fr; grid-auto-rows:58px; gap:6px; grid-auto-flow:dense; margin:0 -8px}
+  .mosaic figure{grid-row:span 2; position:relative; margin:0; overflow:hidden; cursor:zoom-in}
+  .mosaic .wide{grid-column:span 2; grid-row:span 3}
+  .mosaic .tall{grid-row:span 4}
+  .mosaic img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s}
+  .mosaic figure:active img{transform:scale(1.03)}
+  .mosaic figcaption{position:absolute; left:0; right:0; bottom:0; padding:22px 10px 8px; color:#fff; font:600 9.5px/1.3 var(--sans); letter-spacing:.14em;
+       text-transform:uppercase; background:linear-gradient(180deg,transparent,rgba(8,30,34,.7))}
+  @media(min-width:600px){.mosaic{grid-auto-rows:80px}}
+  .lightbox{position:fixed; inset:0; z-index:50; background:rgba(8,20,22,.94); display:none; flex-direction:column; align-items:center; justify-content:center; padding:20px; cursor:zoom-out}
+  .lightbox.open{display:flex}
+  .lightbox img{max-width:100%; max-height:78vh; object-fit:contain}
+  .lightbox p{color:#fff; font:600 11px/1.4 var(--sans); letter-spacing:.16em; text-transform:uppercase; margin:14px 0 0}
+  .lightbox span{position:absolute; top:calc(14px + env(safe-area-inset-top)); right:18px; color:#fff; font:300 34px/1 var(--sans)}
 
   .alert{border-color:#e7c9b9; background:#fffaf7}
   .alert .sk{color:var(--alert)}
@@ -162,7 +177,7 @@
     <button data-lang="en">EN</button><button data-lang="es">ES</button><button data-lang="pt">PT</button><button data-lang="fr">FR</button>
   </div>
   <nav class="toc">
-    <a href="#week" data-t="nav_week"></a><a href="#alerts" data-t="nav_alerts"></a><a href="#wifi" data-t="nav_wifi"></a><a href="#stay" data-t="nav_stay"></a>
+    <a href="#week" data-t="nav_week"></a><a href="#welcome" data-t="wel_k"></a><a href="#alerts" data-t="nav_alerts"></a><a href="#wifi" data-t="nav_wifi"></a><a href="#stay" data-t="nav_stay"></a>
     <a href="#rules" data-t="nav_rules"></a><a href="#house" data-t="nav_house"></a><a href="#resort" data-t="nav_resort"></a>
     <a href="#around" data-t="nav_around"></a><a href="#tips" data-t="nav_tips"></a><a href="#help" data-t="nav_help"></a>
   </nav>
@@ -199,18 +214,26 @@
     <p class="sharehint" data-t="share_hint"></p>
   </section>
 
-  <section class="welcome"><p data-t="welcome"></p>
-    <div class="gallery">
-      <figure><img src="photos/living.jpg" alt="" loading="lazy"><figcaption data-t="ph_living"></figcaption></figure>
-      <figure><img src="photos/kitchen.jpg" alt="" loading="lazy"><figcaption data-t="ph_kitchen"></figcaption></figure>
-      <figure><img src="photos/pool.jpg" alt="" loading="lazy"><figcaption data-t="ph_pool"></figcaption></figure>
-      <figure><img src="photos/theater.jpg" alt="" loading="lazy"><figcaption data-t="ph_theater"></figcaption></figure>
-      <figure><img src="photos/gameroom.jpg" alt="" loading="lazy"><figcaption data-t="ph_game"></figcaption></figure>
-      <figure><img src="photos/kids-mickey.jpg" alt="" loading="lazy"><figcaption data-t="ph_kids1"></figcaption></figure>
-      <figure><img src="photos/kids-ranch.jpg" alt="" loading="lazy"><figcaption data-t="ph_kids2"></figcaption></figure>
-      <figure><img src="photos/master.jpg" alt="" loading="lazy"><figcaption data-t="ph_master"></figcaption></figure>
+  <section class="welcome" id="welcome">
+    <div class="sk" data-t="wel_k"></div><h2 data-t="wel_h"></h2>
+    <p class="lead" data-t="wel_p1"></p>
+    <p data-t="wel_p2"></p>
+    <p data-t="wel_p3"></p>
+    <p class="sign" data-t="wel_sign"></p>
+    <div class="mosaic">
+      <figure class="wide" onclick="openPhoto(this)"><img src="photos/living.jpg" alt="" loading="lazy"><figcaption data-t="ph_living"></figcaption></figure>
+      <figure class="" onclick="openPhoto(this)"><img src="photos/kitchen.jpg" alt="" loading="lazy"><figcaption data-t="ph_kitchen"></figcaption></figure>
+      <figure class="" onclick="openPhoto(this)"><img src="photos/dining.jpg" alt="" loading="lazy"><figcaption data-t="ph_dining"></figcaption></figure>
+      <figure class="wide" onclick="openPhoto(this)"><img src="photos/pool.jpg" alt="" loading="lazy"><figcaption data-t="ph_pool"></figcaption></figure>
+      <figure class="tall" onclick="openPhoto(this)"><img src="photos/theater.jpg" alt="" loading="lazy"><figcaption data-t="ph_theater"></figcaption></figure>
+      <figure class="" onclick="openPhoto(this)"><img src="photos/gameroom.jpg" alt="" loading="lazy"><figcaption data-t="ph_game"></figcaption></figure>
+      <figure class="" onclick="openPhoto(this)"><img src="photos/lanai.jpg" alt="" loading="lazy"><figcaption data-t="ph_lanai"></figcaption></figure>
+      <figure class="wide" onclick="openPhoto(this)"><img src="photos/master.jpg" alt="" loading="lazy"><figcaption data-t="ph_master"></figcaption></figure>
+      <figure class="" onclick="openPhoto(this)"><img src="photos/kids-mickey.jpg" alt="" loading="lazy"><figcaption data-t="ph_kids1"></figcaption></figure>
+      <figure class="" onclick="openPhoto(this)"><img src="photos/kids-bunk.jpg" alt="" loading="lazy"><figcaption data-t="ph_kids2"></figcaption></figure>
+      <figure class="wide" onclick="openPhoto(this)"><img src="photos/kids-yellow.jpg" alt="" loading="lazy"><figcaption data-t="ph_kids3"></figcaption></figure>
     </div>
-    <div class="swipe" data-t="swipe"></div>
+    <p class="swipe" style="text-align:center;margin-top:8px" data-t="tap_photo"></p>
   </section>
 
   <section id="alerts" class="alert">
@@ -315,6 +338,7 @@
 
 <footer><div class="rule"><i></i><b></b><i></i></div><p data-t="footer"></p></footer>
 <div class="toast" id="toast"></div>
+<div class="lightbox" id="lightbox" onclick="this.classList.remove('open')"><span aria-hidden="true">×</span><img alt=""><p></p></div>
 
 <script>
 /* Text in [[double brackets]] is a placeholder still to be filled in. */
@@ -333,7 +357,6 @@ en:{
  kicker2:"Orlando, Florida",
  title:"Guest Guide",
  tagline:"Everything you need for a wonderful stay",
- welcome:"Welcome to our home. We're delighted you chose to spend your Orlando vacation with us. [[A short personal note from the family]]",
  alerts_h:"Good to know",
  alert_pool:"<b>Pool safety:</b> children must be supervised at all times around the pool and spa. No diving.",
  alert_now:"[[Current notices, such as pool heater service, resort maintenance or weather]]",
@@ -442,8 +465,8 @@ en:{
  ph_pool:"Private pool & spa",
  ph_theater:"Home theater",
  ph_game:"Game room",
- ph_kids1:"Kids' bunk room",
- ph_kids2:"Kids' themed room",
+ ph_kids1:"Kids’ themed room",
+ ph_kids2:"Bunk room with slide",
  ph_master:"Primary suite",
  ph_r1:"Clubhouse & water park",
  ph_r2:"Resort pool",
@@ -455,7 +478,17 @@ en:{
  h_bbq_t:"A BBQ grill can be rented for $75 for your whole stay. [[How to request it]]",
  rain_w:"chance of rain",
  share_info:"Share this info",
- share_hint:"Send it to your group by iMessage, WhatsApp or AirDrop"
+ share_hint:"Send it to your group by iMessage, WhatsApp or AirDrop",
+ wel_k:"Welcome",
+ wel_h:"A note from your hosts",
+ wel_p1:"We’re a young family, a couple and our little one, and this was our very first home in Orlando.",
+ wel_p2:"It’s also where we spend our own vacations, so every corner was put together with care. The themed rooms are a tribute to the stories we love most: favorite movies, books and anime that have been part of our lives. We hope they bring the same joy to you and your family.",
+ wel_p3:"Please make yourselves at home. We hope this house gives you the kind of memories it has given us.",
+ wel_sign:"With warmth, your hosts",
+ tap_photo:"Tap a photo to see it larger",
+ ph_dining:"Dining room",
+ ph_lanai:"Covered lanai",
+ ph_kids3:"Twin room"
 },
 es:{
  nav_alerts:"Avisos",
@@ -471,7 +504,6 @@ es:{
  kicker2:"Orlando, Florida",
  title:"Guía del Huésped",
  tagline:"Todo lo que necesita para una estancia maravillosa",
- welcome:"Bienvenidos a nuestra casa. Nos alegra mucho que hayan elegido pasar sus vacaciones en Orlando con nosotros. [[Una breve nota personal de la familia]]",
  alerts_h:"Información importante",
  alert_pool:"<b>Seguridad en la piscina:</b> los niños deben estar siempre supervisados en la piscina y el jacuzzi. Prohibido tirarse de cabeza.",
  alert_now:"[[Avisos actuales, como mantenimiento de la calefacción de la piscina, obras en el resort o clima]]",
@@ -580,8 +612,8 @@ es:{
  ph_pool:"Piscina y jacuzzi privados",
  ph_theater:"Cine en casa",
  ph_game:"Sala de juegos",
- ph_kids1:"Habitación infantil con literas",
- ph_kids2:"Habitación temática infantil",
+ ph_kids1:"Habitación temática infantil",
+ ph_kids2:"Literas con tobogán",
  ph_master:"Suite principal",
  ph_r1:"Club y parque acuático",
  ph_r2:"Piscina del resort",
@@ -593,7 +625,17 @@ es:{
  h_bbq_t:"Puede alquilar una parrilla por $75 para toda la estancia. [[Cómo solicitarla]]",
  rain_w:"prob. de lluvia",
  share_info:"Compartir esta info",
- share_hint:"Envíelo a su grupo por iMessage, WhatsApp o AirDrop"
+ share_hint:"Envíelo a su grupo por iMessage, WhatsApp o AirDrop",
+ wel_k:"Bienvenida",
+ wel_h:"Unas palabras de sus anfitriones",
+ wel_p1:"Somos una familia joven, una pareja y nuestro bebé, y esta fue nuestra primera casa en Orlando.",
+ wel_p2:"Es también donde pasamos nuestras propias vacaciones, así que cada rincón está pensado con cariño. Las habitaciones temáticas son un homenaje a las historias que más queremos: películas, libros y animes favoritos que han sido parte de nuestra vida. Esperamos que les traigan la misma alegría a ustedes y a su familia.",
+ wel_p3:"Siéntanse como en casa. Ojalá esta casa les regale los mismos recuerdos que nos ha regalado a nosotros.",
+ wel_sign:"Con cariño, sus anfitriones",
+ tap_photo:"Toque una foto para verla más grande",
+ ph_dining:"Comedor",
+ ph_lanai:"Terraza cubierta",
+ ph_kids3:"Habitación doble"
 },
 pt:{
  nav_alerts:"Avisos",
@@ -609,7 +651,6 @@ pt:{
  kicker2:"Orlando, Flórida",
  title:"Guia do Hóspede",
  tagline:"Tudo o que você precisa para uma estadia maravilhosa",
- welcome:"Bem-vindos à nossa casa. Ficamos muito felizes por vocês escolherem passar as férias em Orlando com a gente. [[Uma breve mensagem pessoal da família]]",
  alerts_h:"Bom saber",
  alert_pool:"<b>Segurança na piscina:</b> crianças devem estar sempre acompanhadas na piscina e na jacuzzi. Proibido mergulhar de cabeça.",
  alert_now:"[[Avisos atuais, como manutenção do aquecedor da piscina, obras no resort ou clima]]",
@@ -718,8 +759,8 @@ pt:{
  ph_pool:"Piscina e jacuzzi privativas",
  ph_theater:"Cinema",
  ph_game:"Sala de jogos",
- ph_kids1:"Quarto infantil com beliches",
- ph_kids2:"Quarto infantil temático",
+ ph_kids1:"Quarto infantil temático",
+ ph_kids2:"Beliches com escorregador",
  ph_master:"Suíte principal",
  ph_r1:"Clube e parque aquático",
  ph_r2:"Piscina do resort",
@@ -731,7 +772,17 @@ pt:{
  h_bbq_t:"É possível alugar uma churrasqueira por $75 para toda a estadia. [[Como solicitar]]",
  rain_w:"chance de chuva",
  share_info:"Compartilhar esta info",
- share_hint:"Envie para o seu grupo por iMessage, WhatsApp ou AirDrop"
+ share_hint:"Envie para o seu grupo por iMessage, WhatsApp ou AirDrop",
+ wel_k:"Boas-vindas",
+ wel_h:"Um recado dos seus anfitriões",
+ wel_p1:"Somos uma família jovem, um casal e o nosso bebê, e esta foi a nossa primeira casa em Orlando.",
+ wel_p2:"É também onde passamos as nossas próprias férias, por isso cada cantinho foi montado com carinho. Os quartos temáticos são uma homenagem às histórias que mais amamos: filmes, livros e animes favoritos que fazem parte da nossa vida. Esperamos que tragam a mesma alegria para você e sua família.",
+ wel_p3:"Fiquem à vontade, a casa é de vocês. Esperamos que ela traga as mesmas lembranças boas que trouxe para nós.",
+ wel_sign:"Com carinho, seus anfitriões",
+ tap_photo:"Toque em uma foto para ampliar",
+ ph_dining:"Sala de jantar",
+ ph_lanai:"Varanda coberta",
+ ph_kids3:"Quarto de solteiro"
 },
 fr:{
  nav_alerts:"Alertes",
@@ -747,7 +798,6 @@ fr:{
  kicker2:"Orlando, Floride",
  title:"Guide du Voyageur",
  tagline:"Tout ce qu’il vous faut pour un séjour merveilleux",
- welcome:"Bienvenue chez nous. Nous sommes ravis que vous ayez choisi notre maison pour vos vacances à Orlando. [[Un petit mot personnel de la famille]]",
  alerts_h:"Bon à savoir",
  alert_pool:"<b>Sécurité piscine :</b> les enfants doivent être surveillés en permanence autour de la piscine et du spa. Plongeons interdits.",
  alert_now:"[[Avis en cours : entretien du chauffage de la piscine, travaux dans la résidence, météo]]",
@@ -856,8 +906,8 @@ fr:{
  ph_pool:"Piscine et spa privés",
  ph_theater:"Salle de cinéma",
  ph_game:"Salle de jeux",
- ph_kids1:"Chambre d’enfants avec lits superposés",
- ph_kids2:"Chambre d’enfants à thème",
+ ph_kids1:"Chambre d’enfants à thème",
+ ph_kids2:"Lits superposés avec toboggan",
  ph_master:"Suite parentale",
  ph_r1:"Club-house et parc aquatique",
  ph_r2:"Piscine de la résidence",
@@ -869,7 +919,17 @@ fr:{
  h_bbq_t:"Un barbecue peut être loué pour 75 $ pour tout le séjour. [[Comment le demander]]",
  rain_w:"risque de pluie",
  share_info:"Partager cette info",
- share_hint:"Envoyez-le à votre groupe par iMessage, WhatsApp ou AirDrop"
+ share_hint:"Envoyez-le à votre groupe par iMessage, WhatsApp ou AirDrop",
+ wel_k:"Bienvenue",
+ wel_h:"Un mot de vos hôtes",
+ wel_p1:"Nous sommes une jeune famille, un couple et notre bébé, et cette maison a été notre toute première à Orlando.",
+ wel_p2:"C’est aussi là que nous passons nos propres vacances : chaque recoin a été aménagé avec soin. Les chambres à thème rendent hommage aux histoires que nous aimons le plus, films, livres et animés qui font partie de notre vie. Nous espérons qu’elles vous apporteront la même joie, à vous et à votre famille.",
+ wel_p3:"Faites comme chez vous. Nous espérons que cette maison vous offrira d’aussi beaux souvenirs qu’à nous.",
+ wel_sign:"Chaleureusement, vos hôtes",
+ tap_photo:"Touchez une photo pour l’agrandir",
+ ph_dining:"Salle à manger",
+ ph_lanai:"Terrasse couverte",
+ ph_kids3:"Chambre twin"
 }};
 const HOME = { lat: 28.2525, lon: -81.6420 }; // Windsor Island Resort, Davenport FL
 const IOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -975,6 +1035,7 @@ function spaced(g, text, x, y, sp, left){
   const chars = [...text], w = chars.reduce((s, ch) => s + g.measureText(ch).width + sp, -sp); const al = g.textAlign; g.textAlign = "left";
   let cx = left ? x : x - w / 2; for (const ch of chars){ g.fillText(ch, cx, y); cx += g.measureText(ch).width + sp; } g.textAlign = al;
 }
+function openPhoto(fig){ const lb = document.getElementById("lightbox"); lb.querySelector("img").src = fig.querySelector("img").src; lb.querySelector("p").textContent = fig.querySelector("figcaption").textContent; lb.classList.add("open"); }
 function toast(msg){ const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1600); }
 
 document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
