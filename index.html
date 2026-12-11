@@ -87,6 +87,7 @@
   .check input{appearance:none; -webkit-appearance:none; flex:0 0 auto; width:19px; height:19px; margin:0; border:1.5px solid var(--gold); background:#fff; display:grid; place-content:center; cursor:pointer}
   .check input:checked{background:var(--ink); border-color:var(--ink)}
   .check input:checked::after{content:""; width:5px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg) translate(-1px,-1px)}
+  .check span a{color:var(--ink); text-decoration-color:var(--gold)}
   .check input:checked + span{color:var(--muted); text-decoration:line-through; text-decoration-color:var(--gold-soft)}
   .review{margin:18px 0 6px; padding:18px 16px 8px; background:var(--bg); border:1px solid var(--line); text-align:center}
   .review h3{margin-top:0; font:500 24px/1.2 var(--serif); letter-spacing:0; text-transform:none}
@@ -277,6 +278,8 @@
       <li><label><input type="checkbox" data-k="co_tv"><span data-t="co_tv"></span></label></li>
       <li><label><input type="checkbox" data-k="co_rooms"><span data-t="co_rooms"></span></label></li>
       <li><label><input type="checkbox" data-k="co4"><span data-t="co4"></span></label></li>
+      <li><label><input type="checkbox" data-k="co_rev"><span data-t="co_rev"></span></label></li>
+      <li><label><input type="checkbox" data-k="co_gmaps"><span data-t="co_gmaps"></span></label></li>
     </ul>
     <div class="sharerow"><button class="sharebtn" onclick="shareChecklist()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="share_info"></span></button></div>
     <p class="sharehint" data-t="share_hint_co"></p>
@@ -284,8 +287,7 @@
       <h3 data-t="rev_h"></h3>
       <p data-t="rev_p"></p>
       <div class="btns" style="justify-content:center">
-        <a class="btn" href="https://www.airbnb.com/trips" target="_blank" rel="noopener" data-t="rev_airbnb"></a>
-        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Windsor+Island+Resort+Davenport+FL" target="_blank" rel="noopener" data-t="rev_google"></a>
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Windsor+Island+Resort+Davenport+FL" target="_blank" rel="noopener" data-t="rev_google"></a>
       </div>
       <p class="revnote" data-t="rev_g_note"></p>
     </div>
@@ -513,10 +515,11 @@ en:{
  copied_co:"Checklist copied",
  share_hint_co:"Split the tasks with your group by iMessage or WhatsApp",
  rev_h:"Loved your stay?",
- rev_p:"We’re a small family host, and every review makes a real difference to us. If we earned it, we’d be truly grateful for a 5‑star review on Airbnb.",
- rev_airbnb:"Review on Airbnb",
+ rev_p:"We’re a small family host, and every review makes a real difference to us. If we earned it, we’d be truly grateful for a 5‑star review on the platform you booked with.",
  rev_google:"Review the resort",
- rev_g_note:"You can also review Windsor Island Resort on Google Maps, for the amenities and the gate check‑in."
+ rev_g_note:"You can also review Windsor Island Resort on Google Maps, for the amenities and the gate check‑in.",
+ co_rev:"Review us on the platform you booked with (Airbnb, Vrbo, Booking.com…)",
+ co_gmaps:"Review Windsor Island Resort on <a href=\"https://www.google.com/maps/search/?api=1&query=Windsor+Island+Resort+Davenport+FL\" target=\"_blank\" rel=\"noopener\">Google Maps</a>"
 },
 es:{
  nav_wifi:"Wi‑Fi",
@@ -666,10 +669,11 @@ es:{
  copied_co:"Lista copiada",
  share_hint_co:"Repártanse las tareas por iMessage o WhatsApp",
  rev_h:"¿Disfrutó su estancia?",
- rev_p:"Somos un pequeño anfitrión familiar y cada reseña marca una gran diferencia para nosotros. Si lo merecemos, le agradeceríamos de corazón una reseña de 5 estrellas en Airbnb.",
- rev_airbnb:"Reseñar en Airbnb",
+ rev_p:"Somos un pequeño anfitrión familiar y cada reseña marca una gran diferencia para nosotros. Si lo merecemos, le agradeceríamos de corazón una reseña de 5 estrellas en la plataforma donde reservó.",
  rev_google:"Reseñar el resort",
- rev_g_note:"También puede reseñar Windsor Island Resort en Google Maps, por sus instalaciones y la entrada en la caseta."
+ rev_g_note:"También puede reseñar Windsor Island Resort en Google Maps, por sus instalaciones y la entrada en la caseta.",
+ co_rev:"Déjenos una reseña en la plataforma donde reservó (Airbnb, Vrbo, Booking.com…)",
+ co_gmaps:"Reseñe Windsor Island Resort en <a href=\"https://www.google.com/maps/search/?api=1&query=Windsor+Island+Resort+Davenport+FL\" target=\"_blank\" rel=\"noopener\">Google Maps</a>"
 },
 pt:{
  nav_wifi:"Wi‑Fi",
@@ -819,10 +823,11 @@ pt:{
  copied_co:"Checklist copiado",
  share_hint_co:"Divida as tarefas com o grupo por iMessage ou WhatsApp",
  rev_h:"Gostou da estadia?",
- rev_p:"Somos um pequeno anfitrião familiar, e cada avaliação faz muita diferença para nós. Se merecermos, ficaremos muito gratos por uma avaliação 5 estrelas no Airbnb.",
- rev_airbnb:"Avaliar no Airbnb",
+ rev_p:"Somos um pequeno anfitrião familiar, e cada avaliação faz muita diferença para nós. Se merecermos, ficaremos muito gratos por uma avaliação 5 estrelas na plataforma em que você reservou.",
  rev_google:"Avaliar o resort",
- rev_g_note:"Você também pode avaliar o Windsor Island Resort no Google Maps, pelas áreas de lazer e pela entrada na portaria."
+ rev_g_note:"Você também pode avaliar o Windsor Island Resort no Google Maps, pelas áreas de lazer e pela entrada na portaria.",
+ co_rev:"Avalie a gente na plataforma em que você reservou (Airbnb, Vrbo, Booking.com…)",
+ co_gmaps:"Avalie o Windsor Island Resort no <a href=\"https://www.google.com/maps/search/?api=1&query=Windsor+Island+Resort+Davenport+FL\" target=\"_blank\" rel=\"noopener\">Google Maps</a>"
 },
 fr:{
  nav_wifi:"Wi‑Fi",
@@ -972,10 +977,11 @@ fr:{
  copied_co:"Liste copiée",
  share_hint_co:"Répartissez les tâches avec votre groupe par iMessage ou WhatsApp",
  rev_h:"Vous avez aimé votre séjour ?",
- rev_p:"Nous sommes de petits hôtes en famille, et chaque avis compte énormément pour nous. Si nous l’avons mérité, un avis 5 étoiles sur Airbnb nous ferait vraiment plaisir.",
- rev_airbnb:"Laisser un avis Airbnb",
+ rev_p:"Nous sommes de petits hôtes en famille, et chaque avis compte énormément pour nous. Si nous l’avons mérité, un avis 5 étoiles sur votre plateforme de réservation nous ferait vraiment plaisir.",
  rev_google:"Noter la résidence",
- rev_g_note:"Vous pouvez aussi noter Windsor Island Resort sur Google Maps, pour les équipements et l’accueil au portail."
+ rev_g_note:"Vous pouvez aussi noter Windsor Island Resort sur Google Maps, pour les équipements et l’accueil au portail.",
+ co_rev:"Laissez-nous un avis sur la plateforme de réservation (Airbnb, Vrbo, Booking.com…)",
+ co_gmaps:"Notez Windsor Island Resort sur <a href=\"https://www.google.com/maps/search/?api=1&query=Windsor+Island+Resort+Davenport+FL\" target=\"_blank\" rel=\"noopener\">Google Maps</a>"
 }};
 const HOME = { lat: 28.2525, lon: -81.6420 }; // Windsor Island Resort, Davenport FL
 const IOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
