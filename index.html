@@ -79,9 +79,19 @@
   .times div>span{display:block; font:600 10px/1.4 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
   .times b{display:block; font:500 28px/1.2 var(--serif); margin-top:4px}
 
-  .check{list-style:none; padding:0}
-  .check li{position:relative; padding-left:26px}
-  .check li::before{content:""; position:absolute; left:2px; top:6px; width:11px; height:11px; border:1px solid var(--gold)}
+  .cohead{display:flex; justify-content:space-between; align-items:baseline}
+  .coprog{font:600 10.5px/1 var(--sans); letter-spacing:.12em; color:var(--gold); text-transform:uppercase}
+  .check{list-style:none; padding:0; margin:6px 0 14px; border-top:1px solid var(--line)}
+  .check li{margin:0; border-bottom:1px solid var(--line)}
+  .check label{display:flex; gap:12px; align-items:flex-start; padding:11px 2px; cursor:pointer; -webkit-tap-highlight-color:transparent}
+  .check input{appearance:none; -webkit-appearance:none; flex:0 0 auto; width:22px; height:22px; margin:1px 0 0; border:1.5px solid var(--gold); background:#fff; display:grid; place-content:center; cursor:pointer}
+  .check input:checked{background:var(--ink); border-color:var(--ink)}
+  .check input:checked::after{content:""; width:6px; height:11px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg) translate(-1px,-1px)}
+  .check input:checked + span{color:var(--muted); text-decoration:line-through; text-decoration-color:var(--gold-soft)}
+  .review{margin:18px 0 6px; padding:18px 16px 8px; background:var(--bg); border:1px solid var(--line); text-align:center}
+  .review h3{margin-top:0; font:500 24px/1.2 var(--serif); letter-spacing:0; text-transform:none}
+  .review p{font-size:14.5px}
+  .review .revnote{font-size:12.5px; color:var(--muted)}
 
   details{border-top:1px solid var(--line)}
   details:first-of-type{border-top:0}
@@ -259,9 +269,27 @@
       <div><span data-t="checkin"></span><b data-t="ph_in"></b></div>
       <div><span data-t="checkout"></span><b data-t="ph_out"></b></div>
     </div>
-    <p data-t="door_code"></p>
-    <h3 data-t="before_leave"></h3>
-    <ul class="check"><li data-t="co1"></li><li data-t="co2"></li><li data-t="co3"></li><li data-t="co4"></li><li data-t="co5"></li></ul>
+    <div class="cohead"><h3 data-t="before_leave"></h3><span class="coprog" id="coprog"></span></div>
+    <ul class="check" id="checklist">
+      <li><label><input type="checkbox" data-k="co1"><span data-t="co1"></span></label></li>
+      <li><label><input type="checkbox" data-k="co2"><span data-t="co2"></span></label></li>
+      <li><label><input type="checkbox" data-k="co3"><span data-t="co3"></span></label></li>
+      <li><label><input type="checkbox" data-k="co_tv"><span data-t="co_tv"></span></label></li>
+      <li><label><input type="checkbox" data-k="co_rooms"><span data-t="co_rooms"></span></label></li>
+      <li><label><input type="checkbox" data-k="co4"><span data-t="co4"></span></label></li>
+      <li><label><input type="checkbox" data-k="co5"><span data-t="co5"></span></label></li>
+    </ul>
+    <div class="sharerow"><button class="sharebtn" onclick="shareChecklist()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="share_info"></span></button></div>
+    <p class="sharehint" data-t="share_hint_co"></p>
+    <div class="review">
+      <h3 data-t="rev_h"></h3>
+      <p data-t="rev_p"></p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn" href="https://www.airbnb.com/trips" target="_blank" rel="noopener" data-t="rev_airbnb"></a>
+        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Windsor+Island+Resort+Davenport+FL" target="_blank" rel="noopener" data-t="rev_google"></a>
+      </div>
+      <p class="revnote" data-t="rev_g_note"></p>
+    </div>
   </section>
 
   <section id="rules">
@@ -361,7 +389,6 @@ en:{
  checkout:"Check‑out by",
  ph_in:"4:00 PM",
  ph_out:"10:00 AM",
- door_code:"Your door code is sent privately through the Airbnb app.",
  before_leave:"Before you leave",
  co1:"Load and start the dishwasher",
  co2:"Bag the trash and place it in the outside bins",
@@ -480,7 +507,18 @@ en:{
  copy:"Copy",
  copied_wifi:"Wi‑Fi details copied",
  share_hint_wifi:"Send the network and password by iMessage, WhatsApp or AirDrop",
- copied_net:"Network name copied"
+ copied_net:"Network name copied",
+ co_tv:"Sign out of your streaming accounts (Netflix, Disney+, etc.) on every TV",
+ co_rooms:"Walk through every room for phones, chargers, toys, swimsuits and food in the fridge",
+ co_prog:"{n} of {t} done",
+ co_share_title:"Check-out checklist (by {time})",
+ copied_co:"Checklist copied",
+ share_hint_co:"Split the tasks with your group by iMessage or WhatsApp",
+ rev_h:"Loved your stay?",
+ rev_p:"We’re a small family host, and every review makes a real difference to us. If we earned it, we’d be truly grateful for a 5‑star review on Airbnb.",
+ rev_airbnb:"Review on Airbnb",
+ rev_google:"Review the resort",
+ rev_g_note:"You can also review Windsor Island Resort on Google Maps, for the amenities and the gate check‑in."
 },
 es:{
  nav_wifi:"Wi‑Fi",
@@ -505,7 +543,6 @@ es:{
  checkout:"Salida hasta",
  ph_in:"16:00",
  ph_out:"10:00",
- door_code:"El código de la puerta se envía en privado por la app de Airbnb.",
  before_leave:"Antes de salir",
  co1:"Cargue y encienda el lavavajillas",
  co2:"Embolse la basura y déjela en los contenedores de fuera",
@@ -624,7 +661,18 @@ es:{
  copy:"Copiar",
  copied_wifi:"Datos del Wi‑Fi copiados",
  share_hint_wifi:"Envíe la red y la contraseña por iMessage, WhatsApp o AirDrop",
- copied_net:"Nombre de la red copiado"
+ copied_net:"Nombre de la red copiado",
+ co_tv:"Cierre sesión en sus cuentas de streaming (Netflix, Disney+, etc.) en todos los televisores",
+ co_rooms:"Revise todas las habitaciones: teléfonos, cargadores, juguetes, trajes de baño y comida en la nevera",
+ co_prog:"{n} de {t} listas",
+ co_share_title:"Lista de salida (antes de las {time})",
+ copied_co:"Lista copiada",
+ share_hint_co:"Repártanse las tareas por iMessage o WhatsApp",
+ rev_h:"¿Disfrutó su estancia?",
+ rev_p:"Somos un pequeño anfitrión familiar y cada reseña marca una gran diferencia para nosotros. Si lo merecemos, le agradeceríamos de corazón una reseña de 5 estrellas en Airbnb.",
+ rev_airbnb:"Reseñar en Airbnb",
+ rev_google:"Reseñar el resort",
+ rev_g_note:"También puede reseñar Windsor Island Resort en Google Maps, por sus instalaciones y la entrada en la caseta."
 },
 pt:{
  nav_wifi:"Wi‑Fi",
@@ -649,7 +697,6 @@ pt:{
  checkout:"Check‑out até",
  ph_in:"16h",
  ph_out:"10h",
- door_code:"O código da porta é enviado de forma privada pelo app do Airbnb.",
  before_leave:"Antes de sair",
  co1:"Coloque a louça e ligue a lava-louças",
  co2:"Ensaque o lixo e coloque nas lixeiras do lado de fora",
@@ -768,7 +815,18 @@ pt:{
  copy:"Copiar",
  copied_wifi:"Dados do Wi‑Fi copiados",
  share_hint_wifi:"Envie a rede e a senha por iMessage, WhatsApp ou AirDrop",
- copied_net:"Nome da rede copiado"
+ copied_net:"Nome da rede copiado",
+ co_tv:"Saia das suas contas de streaming (Netflix, Disney+ etc.) em todas as TVs",
+ co_rooms:"Confira todos os quartos: celulares, carregadores, brinquedos, roupas de banho e comida na geladeira",
+ co_prog:"{n} de {t} feitos",
+ co_share_title:"Checklist de saída (até {time})",
+ copied_co:"Checklist copiado",
+ share_hint_co:"Divida as tarefas com o grupo por iMessage ou WhatsApp",
+ rev_h:"Gostou da estadia?",
+ rev_p:"Somos um pequeno anfitrião familiar, e cada avaliação faz muita diferença para nós. Se merecermos, ficaremos muito gratos por uma avaliação 5 estrelas no Airbnb.",
+ rev_airbnb:"Avaliar no Airbnb",
+ rev_google:"Avaliar o resort",
+ rev_g_note:"Você também pode avaliar o Windsor Island Resort no Google Maps, pelas áreas de lazer e pela entrada na portaria."
 },
 fr:{
  nav_wifi:"Wi‑Fi",
@@ -793,7 +851,6 @@ fr:{
  checkout:"Départ avant",
  ph_in:"16 h",
  ph_out:"10 h",
- door_code:"Votre code d’accès vous est envoyé en privé via l’application Airbnb.",
  before_leave:"Avant de partir",
  co1:"Remplissez et lancez le lave-vaisselle",
  co2:"Mettez les déchets en sac dans les poubelles extérieures",
@@ -912,7 +969,18 @@ fr:{
  copy:"Copier",
  copied_wifi:"Infos Wi‑Fi copiées",
  share_hint_wifi:"Envoyez le réseau et le mot de passe par iMessage, WhatsApp ou AirDrop",
- copied_net:"Nom du réseau copié"
+ copied_net:"Nom du réseau copié",
+ co_tv:"Déconnectez-vous de vos comptes de streaming (Netflix, Disney+, etc.) sur toutes les TV",
+ co_rooms:"Faites le tour de toutes les pièces : téléphones, chargeurs, jouets, maillots et nourriture au frigo",
+ co_prog:"{n} sur {t} faits",
+ co_share_title:"Liste de départ (avant {time})",
+ copied_co:"Liste copiée",
+ share_hint_co:"Répartissez les tâches avec votre groupe par iMessage ou WhatsApp",
+ rev_h:"Vous avez aimé votre séjour ?",
+ rev_p:"Nous sommes de petits hôtes en famille, et chaque avis compte énormément pour nous. Si nous l’avons mérité, un avis 5 étoiles sur Airbnb nous ferait vraiment plaisir.",
+ rev_airbnb:"Laisser un avis Airbnb",
+ rev_google:"Noter la résidence",
+ rev_g_note:"Vous pouvez aussi noter Windsor Island Resort sur Google Maps, pour les équipements et l’accueil au portail."
 }};
 const HOME = { lat: 28.2525, lon: -81.6420 }; // Windsor Island Resort, Davenport FL
 const IOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -927,6 +995,7 @@ function setLang(l){
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   document.title = d.title + " · Windsor Island";
   renderWeather();
+  if (document.getElementById("coprog")) coUpdate();
 }
 
 /* Maps: Apple Maps on iPhone/iPad, Google Maps elsewhere */
@@ -1016,6 +1085,24 @@ function spaced(g, text, x, y, sp, left){
 }
 function fitWifi(){ const els = [...document.querySelectorAll(".wval")]; let f = 17; const over = () => els.some(el => el.scrollWidth > el.clientWidth); do { els.forEach(el => el.style.fontSize = f + "px"); f -= 0.5; } while (over() && f > 11); }
 window.addEventListener("resize", fitWifi); document.fonts && document.fonts.ready.then(fitWifi); fitWifi();
+/* Check-out checklist (remembered on this phone) */
+const CO_KEY = "wig-checkout";
+function coState(){ try { return JSON.parse(localStorage.getItem(CO_KEY) || "{}"); } catch(e) { return {}; } }
+function coUpdate(){
+  const boxes = [...document.querySelectorAll("#checklist input")], done = boxes.filter(b => b.checked).length;
+  document.getElementById("coprog").textContent = T[lang].co_prog.replace("{n}", done).replace("{t}", boxes.length);
+}
+document.querySelectorAll("#checklist input").forEach(b => {
+  b.checked = !!coState()[b.dataset.k];
+  b.addEventListener("change", () => { const st = coState(); st[b.dataset.k] = b.checked; try { localStorage.setItem(CO_KEY, JSON.stringify(st)); } catch(e) {} coUpdate(); });
+});
+coUpdate();
+function shareChecklist(){
+  const d = T[lang], items = [...document.querySelectorAll("#checklist li")].map(li => (li.querySelector("input").checked ? "✅ " : "⬜ ") + li.querySelector("span[data-t]").innerText.trim());
+  const t = d.co_share_title.replace("{time}", d.ph_out) + "\n\n" + items.join("\n");
+  if (navigator.share) { navigator.share({ text: t }).catch(() => {}); return; }
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast(d.copied_co), () => {});
+}
 function toast(msg){ const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1600); }
 
 document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
