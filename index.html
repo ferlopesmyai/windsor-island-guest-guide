@@ -152,6 +152,11 @@
   .wqrbox.open{display:block}
   .wqr{width:180px; height:180px; display:block; margin:0 auto 10px}
   .wqrbox p{font-size:13px; color:var(--muted); margin:0}
+  .wtiles{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:4px 0 16px}
+  @media(max-width:359px){.wtiles{grid-template-columns:1fr}}
+  .wtile{background:var(--bg); border:1px solid var(--line); padding:14px 6px 12px; min-width:0; text-align:center; display:flex; flex-direction:column; align-items:center; gap:8px}
+  .wtile .k{font:600 10px/1.4 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
+  .wval{font:600 16px/1.25 var(--sans); color:var(--ink); -webkit-user-select:all; user-select:all; white-space:nowrap; max-width:100%; overflow:hidden; display:block; min-height:24px}
   .pw{border-top:1px solid var(--line); padding:11px 0 14px}
   .pw .k{display:block; font:600 10.5px/1.4 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:6px}
   .pwline{display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--bg); border:1px solid var(--line); padding:8px 8px 8px 14px}
@@ -236,12 +241,11 @@
 
   <section id="wifi">
     <div class="sk" data-t="nav_wifi"></div><h2 data-t="wifi_h"></h2>
-    <div class="kv"><span class="k" data-t="wifi_net"></span><span class="v" id="wifi-name">MasterVacationHomes</span></div>
-    <div class="pw">
-      <span class="k" data-t="wifi_pass"></span>
-      <div class="pwline"><span class="pwval" id="wifi-pass">welcometoorlando</span>
-        <button class="copybtn" onclick="copyText('wifi-pass','copied_pass')" aria-label="Copy password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span data-t="copy"></span></button>
-      </div>
+    <div class="wtiles">
+      <div class="wtile"><span class="k" data-t="wifi_net"></span><span class="wval" id="wifi-name">MasterVacationHomes</span>
+        <button class="copybtn" onclick="copyText('wifi-name','copied_net')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span data-t="copy"></span></button></div>
+      <div class="wtile"><span class="k" data-t="wifi_pass"></span><span class="wval" id="wifi-pass">welcometoorlando</span>
+        <button class="copybtn" onclick="copyText('wifi-pass','copied_pass')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span data-t="copy"></span></button></div>
     </div>
     <div class="sharerow"><button class="sharebtn" onclick="shareWifi()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="share_info"></span></button></div>
     <p class="sharehint" data-t="share_hint_wifi"></p>
@@ -475,7 +479,8 @@ en:{
  ph_kids3:"Twin room",
  copy:"Copy",
  copied_wifi:"Wi‑Fi details copied",
- share_hint_wifi:"Send the network and password by iMessage, WhatsApp or AirDrop"
+ share_hint_wifi:"Send the network and password by iMessage, WhatsApp or AirDrop",
+ copied_net:"Network name copied"
 },
 es:{
  nav_wifi:"Wi‑Fi",
@@ -618,7 +623,8 @@ es:{
  ph_kids3:"Habitación doble",
  copy:"Copiar",
  copied_wifi:"Datos del Wi‑Fi copiados",
- share_hint_wifi:"Envíe la red y la contraseña por iMessage, WhatsApp o AirDrop"
+ share_hint_wifi:"Envíe la red y la contraseña por iMessage, WhatsApp o AirDrop",
+ copied_net:"Nombre de la red copiado"
 },
 pt:{
  nav_wifi:"Wi‑Fi",
@@ -761,7 +767,8 @@ pt:{
  ph_kids3:"Quarto de solteiro",
  copy:"Copiar",
  copied_wifi:"Dados do Wi‑Fi copiados",
- share_hint_wifi:"Envie a rede e a senha por iMessage, WhatsApp ou AirDrop"
+ share_hint_wifi:"Envie a rede e a senha por iMessage, WhatsApp ou AirDrop",
+ copied_net:"Nome da rede copiado"
 },
 fr:{
  nav_wifi:"Wi‑Fi",
@@ -904,7 +911,8 @@ fr:{
  ph_kids3:"Chambre twin",
  copy:"Copier",
  copied_wifi:"Infos Wi‑Fi copiées",
- share_hint_wifi:"Envoyez le réseau et le mot de passe par iMessage, WhatsApp ou AirDrop"
+ share_hint_wifi:"Envoyez le réseau et le mot de passe par iMessage, WhatsApp ou AirDrop",
+ copied_net:"Nom du réseau copié"
 }};
 const HOME = { lat: 28.2525, lon: -81.6420 }; // Windsor Island Resort, Davenport FL
 const IOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -1006,6 +1014,8 @@ function spaced(g, text, x, y, sp, left){
   const chars = [...text], w = chars.reduce((s, ch) => s + g.measureText(ch).width + sp, -sp); const al = g.textAlign; g.textAlign = "left";
   let cx = left ? x : x - w / 2; for (const ch of chars){ g.fillText(ch, cx, y); cx += g.measureText(ch).width + sp; } g.textAlign = al;
 }
+function fitWifi(){ const els = [...document.querySelectorAll(".wval")]; let f = 17; const over = () => els.some(el => el.scrollWidth > el.clientWidth); do { els.forEach(el => el.style.fontSize = f + "px"); f -= 0.5; } while (over() && f > 11); }
+window.addEventListener("resize", fitWifi); document.fonts && document.fonts.ready.then(fitWifi); fitWifi();
 function toast(msg){ const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1600); }
 
 document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
