@@ -117,6 +117,10 @@
   .legend2{display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; color:var(--muted); margin:2px 0 6px}
   .legend2 span{display:inline-flex; align-items:center; gap:6px}
   .dot{width:8px; height:8px; display:inline-block}
+  .sharebig{width:100%; gap:10px; min-height:50px; font-size:12px; margin-top:2px; background:var(--gold); border-color:var(--gold)}
+  .sharebig svg{width:18px; height:18px}
+  .sharebig:active{opacity:.85}
+  .sharehint{text-align:center; font-size:12px; color:var(--muted); margin:8px 0 6px}
   .ainote{font-size:11.5px; color:var(--muted); font-style:italic; margin:4px 0 8px}
   .wxload{grid-column:1/-1; color:var(--muted); font-style:italic; padding:14px; text-align:center}
   /* photos */
@@ -179,7 +183,6 @@
       <div><div class="sk ai"><span data-t="ai_k"></span></div><h2 data-t="wx_h"></h2></div>
       <div class="tools">
         <div class="unit" role="group" aria-label="Temperature unit"><button data-u="F" aria-pressed="true">°F</button><button data-u="C" aria-pressed="false">°C</button></div>
-        <button class="iconbtn" onclick="sharePlan()" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
       </div>
     </div>
     <div class="strip" id="wx"><div class="wxload" data-t="wx_loading"></div></div>
@@ -189,6 +192,8 @@
       <span><i class="dot house"></i><span data-t="lg_house"></span></span>
     </div>
     <p class="ainote" data-t="ai_note"></p>
+    <button class="btn sharebig" onclick="sharePlan()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="share_plan"></span></button>
+    <p class="sharehint" data-t="share_hint"></p>
   </section>
 
   <section class="welcome"><p data-t="welcome"></p>
@@ -445,7 +450,9 @@ en:{
  ph_r6:"Sunset at the clubhouse",
  h_bbq:"Barbecue grill",
  h_bbq_t:"A BBQ grill can be rented for $75 for your whole stay. [[How to request it]]",
- rain_w:"chance of rain"
+ rain_w:"chance of rain",
+ share_plan:"Share this plan",
+ share_hint:"Send it to your group by iMessage, WhatsApp or AirDrop"
 },
 es:{
  nav_alerts:"Avisos",
@@ -581,7 +588,9 @@ es:{
  ph_r6:"Atardecer en el club",
  h_bbq:"Parrilla",
  h_bbq_t:"Puede alquilar una parrilla por $75 para toda la estancia. [[Cómo solicitarla]]",
- rain_w:"prob. de lluvia"
+ rain_w:"prob. de lluvia",
+ share_plan:"Compartir este plan",
+ share_hint:"Envíelo a su grupo por iMessage, WhatsApp o AirDrop"
 },
 pt:{
  nav_alerts:"Avisos",
@@ -717,7 +726,9 @@ pt:{
  ph_r6:"Pôr do sol no clube",
  h_bbq:"Churrasqueira",
  h_bbq_t:"É possível alugar uma churrasqueira por $75 para toda a estadia. [[Como solicitar]]",
- rain_w:"chance de chuva"
+ rain_w:"chance de chuva",
+ share_plan:"Compartilhar este plano",
+ share_hint:"Envie para o seu grupo por iMessage, WhatsApp ou AirDrop"
 },
 fr:{
  nav_alerts:"Alertes",
@@ -853,7 +864,9 @@ fr:{
  ph_r6:"Coucher de soleil au club-house",
  h_bbq:"Barbecue",
  h_bbq_t:"Un barbecue peut être loué pour 75 $ pour tout le séjour. [[Comment le demander]]",
- rain_w:"risque de pluie"
+ rain_w:"risque de pluie",
+ share_plan:"Partager ce plan",
+ share_hint:"Envoyez-le à votre groupe par iMessage, WhatsApp ou AirDrop"
 }};
 const HOME = { lat: 28.2525, lon: -81.6420 }; // Windsor Island Resort, Davenport FL
 const IOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
