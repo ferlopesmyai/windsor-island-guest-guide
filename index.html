@@ -168,7 +168,7 @@
     <button data-lang="en">EN</button><button data-lang="es">ES</button><button data-lang="pt">PT</button><button data-lang="fr">FR</button>
   </div>
   <nav class="toc">
-    <a href="#week" data-t="nav_week"></a><a href="#welcome" data-t="wel_k"></a><a href="#alerts" data-t="nav_alerts"></a><a href="#wifi" data-t="nav_wifi"></a><a href="#stay" data-t="nav_stay"></a>
+    <a href="#week" data-t="nav_week"></a><a href="#alerts" data-t="nav_alerts"></a><a href="#wifi" data-t="nav_wifi"></a><a href="#stay" data-t="nav_stay"></a>
     <a href="#rules" data-t="nav_rules"></a><a href="#house" data-t="nav_house"></a><a href="#resort" data-t="nav_resort"></a>
     <a href="#around" data-t="nav_around"></a><a href="#tips" data-t="nav_tips"></a><a href="#help" data-t="nav_help"></a>
   </nav>
@@ -187,24 +187,6 @@
 </header>
 
 <main>
-  <section id="week">
-    <div class="planhead">
-      <div><div class="sk ai"><span data-t="ai_k"></span></div><h2 data-t="wx_h"></h2></div>
-      <div class="tools">
-        <div class="unit" role="group" aria-label="Temperature unit"><button data-u="F" aria-pressed="true">°F</button><button data-u="C" aria-pressed="false">°C</button></div>
-      </div>
-    </div>
-    <div class="strip" id="wx"><div class="wxload" data-t="wx_loading"></div></div>
-    <div class="legend2">
-      <span><i class="dot park"></i><span data-t="lg_park"></span></span>
-      <span><i class="dot resort"></i><span data-t="lg_resort"></span></span>
-      <span><i class="dot house"></i><span data-t="lg_house"></span></span>
-    </div>
-    <p class="ainote" data-t="ai_note"></p>
-    <div class="sharerow"><button class="sharebtn" onclick="sharePlan()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="share_info"></span></button></div>
-    <p class="sharehint" data-t="share_hint"></p>
-  </section>
-
   <section class="welcome" id="welcome">
     <div class="sk" data-t="wel_k"></div><h2 data-t="wel_h"></h2>
     <p class="lead" data-t="wel_p1"></p>
@@ -224,6 +206,24 @@
       <figure><img src="photos/lanai.jpg" alt="" loading="lazy"><figcaption data-t="ph_lanai"></figcaption></figure>
       <figure><img src="photos/master.jpg" alt="" loading="lazy"><figcaption data-t="ph_master"></figcaption></figure>
     </div>
+  </section>
+
+  <section id="week">
+    <div class="planhead">
+      <div><div class="sk ai"><span data-t="ai_k"></span></div><h2 data-t="wx_h"></h2></div>
+      <div class="tools">
+        <div class="unit" role="group" aria-label="Temperature unit"><button data-u="F" aria-pressed="true">°F</button><button data-u="C" aria-pressed="false">°C</button></div>
+      </div>
+    </div>
+    <div class="strip" id="wx"><div class="wxload" data-t="wx_loading"></div></div>
+    <div class="legend2">
+      <span><i class="dot park"></i><span data-t="lg_park"></span></span>
+      <span><i class="dot resort"></i><span data-t="lg_resort"></span></span>
+      <span><i class="dot house"></i><span data-t="lg_house"></span></span>
+    </div>
+    <p class="ainote" data-t="ai_note"></p>
+    <div class="sharerow"><button class="sharebtn" onclick="sharePlan()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="share_info"></span></button></div>
+    <p class="sharehint" data-t="share_hint"></p>
   </section>
 
   <section id="alerts" class="alert">
