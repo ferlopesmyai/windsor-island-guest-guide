@@ -168,7 +168,7 @@
     <button data-lang="en">EN</button><button data-lang="es">ES</button><button data-lang="pt">PT</button><button data-lang="fr">FR</button>
   </div>
   <nav class="toc">
-    <a href="#week" data-t="nav_week"></a><a href="#alerts" data-t="nav_alerts"></a><a href="#wifi" data-t="nav_wifi"></a><a href="#stay" data-t="nav_stay"></a>
+    <a href="#week" data-t="nav_week"></a><a href="#wifi" data-t="nav_wifi"></a><a href="#stay" data-t="nav_stay"></a>
     <a href="#rules" data-t="nav_rules"></a><a href="#house" data-t="nav_house"></a><a href="#resort" data-t="nav_resort"></a>
     <a href="#around" data-t="nav_around"></a><a href="#tips" data-t="nav_tips"></a><a href="#help" data-t="nav_help"></a>
   </nav>
@@ -226,11 +226,6 @@
     <p class="sharehint" data-t="share_hint"></p>
   </section>
 
-  <section id="alerts" class="alert">
-    <div class="sk" data-t="nav_alerts"></div><h2 data-t="alerts_h"></h2>
-    <ul><li data-t="alert_pool"></li><li data-t="alert_now"></li></ul>
-  </section>
-
   <section id="wifi">
     <div class="sk" data-t="nav_wifi"></div><h2 data-t="wifi_h"></h2>
     <div class="kv"><span class="k" data-t="wifi_net"></span><span class="v" id="wifi-name">MasterVacationHomes</span></div>
@@ -260,7 +255,7 @@
 
   <section id="rules">
     <div class="sk" data-t="nav_rules"></div><h2 data-t="rules_h"></h2>
-    <ul><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li><li data-t="r5"></li><li data-t="r6"></li></ul>
+    <ul><li data-t="alert_pool"></li><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li><li data-t="r5"></li><li data-t="r6"></li></ul>
   </section>
 
   <section id="house">
@@ -333,7 +328,6 @@
 /* Text in [[double brackets]] is a placeholder still to be filled in. */
 const T = {
 en:{
- nav_alerts:"Alerts",
  nav_wifi:"Wi‑Fi",
  nav_stay:"Check‑in & out",
  nav_rules:"House rules",
@@ -346,9 +340,7 @@ en:{
  kicker2:"Orlando, Florida",
  title:"Guest Guide",
  tagline:"Everything you need for a wonderful stay",
- alerts_h:"Good to know",
  alert_pool:"<b>Pool safety:</b> children must be supervised at all times around the pool and spa. No diving.",
- alert_now:"[[Current notices, such as pool heater service, resort maintenance or weather]]",
  wifi_h:"Stay connected",
  wifi_net:"Network",
  wifi_pass:"Password",
@@ -480,7 +472,6 @@ en:{
  ph_kids3:"Twin room"
 },
 es:{
- nav_alerts:"Avisos",
  nav_wifi:"Wi‑Fi",
  nav_stay:"Entrada y salida",
  nav_rules:"Normas",
@@ -493,9 +484,7 @@ es:{
  kicker2:"Orlando, Florida",
  title:"Guía del Huésped",
  tagline:"Todo lo que necesita para una estancia maravillosa",
- alerts_h:"Información importante",
  alert_pool:"<b>Seguridad en la piscina:</b> los niños deben estar siempre supervisados en la piscina y el jacuzzi. Prohibido tirarse de cabeza.",
- alert_now:"[[Avisos actuales, como mantenimiento de la calefacción de la piscina, obras en el resort o clima]]",
  wifi_h:"Manténgase conectado",
  wifi_net:"Red",
  wifi_pass:"Contraseña",
@@ -627,7 +616,6 @@ es:{
  ph_kids3:"Habitación doble"
 },
 pt:{
- nav_alerts:"Avisos",
  nav_wifi:"Wi‑Fi",
  nav_stay:"Entrada e saída",
  nav_rules:"Regras",
@@ -640,9 +628,7 @@ pt:{
  kicker2:"Orlando, Flórida",
  title:"Guia do Hóspede",
  tagline:"Tudo o que você precisa para uma estadia maravilhosa",
- alerts_h:"Bom saber",
  alert_pool:"<b>Segurança na piscina:</b> crianças devem estar sempre acompanhadas na piscina e na jacuzzi. Proibido mergulhar de cabeça.",
- alert_now:"[[Avisos atuais, como manutenção do aquecedor da piscina, obras no resort ou clima]]",
  wifi_h:"Fique conectado",
  wifi_net:"Rede",
  wifi_pass:"Senha",
@@ -774,7 +760,6 @@ pt:{
  ph_kids3:"Quarto de solteiro"
 },
 fr:{
- nav_alerts:"Alertes",
  nav_wifi:"Wi‑Fi",
  nav_stay:"Arrivée et départ",
  nav_rules:"Règlement",
@@ -787,9 +772,7 @@ fr:{
  kicker2:"Orlando, Floride",
  title:"Guide du Voyageur",
  tagline:"Tout ce qu’il vous faut pour un séjour merveilleux",
- alerts_h:"Bon à savoir",
  alert_pool:"<b>Sécurité piscine :</b> les enfants doivent être surveillés en permanence autour de la piscine et du spa. Plongeons interdits.",
- alert_now:"[[Avis en cours : entretien du chauffage de la piscine, travaux dans la résidence, météo]]",
  wifi_h:"Restez connecté",
  wifi_net:"Réseau",
  wifi_pass:"Mot de passe",
