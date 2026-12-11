@@ -92,24 +92,48 @@
   .place .btn{flex:0 0 auto; padding:0 14px}
 
 
-  /* 7-day planner */
-  .wx{list-style:none; padding:0; margin:4px 0 10px}
-  .wx li{display:grid; grid-template-columns:78px 34px 1fr auto; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line); margin:0}
-  .wx li:first-child{border-top:0}
-  .wx .d b{display:block; font:600 11px/1.3 var(--sans); letter-spacing:.14em; text-transform:uppercase}
-  .wx .d small{color:var(--muted); font-size:12.5px}
-  .wx svg{width:30px; height:30px}
-  .wx .t{font:600 16px/1.2 var(--sans)} .wx .t span{color:var(--muted); font-weight:500; font-size:14px}
-  .wx .t small{display:block; font:500 11.5px/1.3 var(--sans); color:var(--muted)}
-  .wx .p{text-align:center} .wx .p small{display:block; font-size:11.5px; color:var(--muted); margin-top:4px}
-  .chip{font:600 9.5px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; padding:7px 8px; border:1px solid; white-space:nowrap; text-align:center}
-  .chip.park{color:#0e3b43; border-color:#0e3b43; background:#eef4f4}
-  .chip.resort{color:#8a6a35; border-color:#b08d57; background:#fbf5ea}
-  .chip.house{color:#6b5a7a; border-color:#a597b3; background:#f5f2f8}
-  .legend{font-size:13px; color:var(--muted); margin:6px 0 10px}
-  .legend div{display:flex; gap:10px; align-items:flex-start; margin:6px 0}
-  .legend .chip{flex:0 0 auto; min-width:92px}
-  .wxload{color:var(--muted); font-style:italic; padding:10px 0}
+  /* plan your stay */
+  .planhead{display:flex; justify-content:space-between; align-items:flex-start; gap:10px}
+  .tools{display:flex; gap:6px; align-items:center; margin-top:2px}
+  .unit{display:flex; border:1px solid var(--line)}
+  .unit button{appearance:none; border:0; background:none; font:600 11px/1 var(--sans); color:var(--muted); padding:8px 9px; min-height:34px; cursor:pointer}
+  .unit button[aria-pressed="true"]{background:var(--ink); color:#fff}
+  .iconbtn{appearance:none; border:1px solid var(--ink); background:none; color:var(--ink); min-height:34px; padding:0 10px; display:inline-flex; align-items:center; gap:6px;
+           font:600 10.5px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; cursor:pointer}
+  .iconbtn svg{width:14px; height:14px}
+  .ai{display:inline-flex; align-items:center; gap:6px}
+  .ai i{font-style:normal; border:1px solid var(--gold); color:var(--gold); padding:2px 5px; font-size:9px; letter-spacing:.1em}
+  .strip{display:grid; grid-template-columns:repeat(7,1fr); border:1px solid var(--line); margin:6px 0 10px}
+  .day{text-align:center; padding:8px 0 0; display:flex; flex-direction:column; align-items:center; gap:2px; min-width:0}
+  .day+.day{border-left:1px solid var(--line)}
+  .day .w{font:600 9.5px/1.2 var(--sans); letter-spacing:.1em; text-transform:uppercase}
+  .day.today .w{color:var(--gold)}
+  .day .n{font-size:11px; color:var(--muted); line-height:1.1}
+  .day svg{width:26px; height:26px; margin:2px 0}
+  .day .hi{font:600 14px/1.1 var(--sans)} .day .lo{font-size:11.5px; color:var(--muted); line-height:1.1}
+  .day .r{font-size:10.5px; color:#3d7d93; line-height:1.3; margin-top:1px}
+  .day .pl{align-self:stretch; margin-top:6px; padding:5px 0; font:600 8px/1 var(--sans); letter-spacing:.06em; text-transform:uppercase; color:#fff}
+  .pl.park,.dot.park{background:#0e3b43} .pl.resort,.dot.resort{background:#b08d57} .pl.house,.dot.house{background:#8a7a9b}
+  .legend2{display:flex; flex-wrap:wrap; gap:4px 14px; font-size:12px; color:var(--muted); margin:2px 0 6px}
+  .legend2 span{display:inline-flex; align-items:center; gap:6px}
+  .dot{width:8px; height:8px; display:inline-block}
+  .ainote{font-size:11.5px; color:var(--muted); font-style:italic; margin:4px 0 8px}
+  .wxload{grid-column:1/-1; color:var(--muted); font-style:italic; padding:14px; text-align:center}
+  /* photos */
+  header.photo{background:#0e3b43 url(photos/hero.jpg) center 60%/cover; color:#fff; padding:64px 22px 40px}
+  header.photo::before{content:""; position:absolute; inset:0; background:linear-gradient(180deg,rgba(8,30,34,.35),rgba(8,30,34,.62))}
+  header.photo > *{position:relative}
+  header.photo .frame{position:absolute; border-color:rgba(255,255,255,.7)}
+  header.photo .frame::after{border-color:rgba(255,255,255,.35)}
+  header.photo .kicker{color:#e9cf9f} header.photo .kicker2{color:rgba(255,255,255,.85)} header.photo .tag{color:rgba(255,255,255,.92)}
+  header.photo h1{text-shadow:0 2px 18px rgba(0,0,0,.25)}
+  header.photo .rule i,header.photo .rule b{background:#e9cf9f}
+  .gallery{display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; margin:6px -20px 12px; padding:0 20px 6px; scrollbar-width:none}
+  .gallery::-webkit-scrollbar{display:none}
+  .gallery figure{flex:0 0 78%; margin:0; scroll-snap-align:center}
+  .gallery img{width:100%; aspect-ratio:3/2; object-fit:cover; display:block}
+  .gallery figcaption{font:600 9.5px/1.4 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--muted); padding-top:7px}
+  .swipe{font-size:11px; color:var(--muted); text-align:right; margin:-6px 0 6px; letter-spacing:.06em}
   /* wifi share */
   .wqrbox{display:none; text-align:center; border:1px solid var(--line); padding:18px; margin:4px 0 14px}
   .wqrbox.open{display:block}
@@ -137,9 +161,9 @@
   </nav>
 </div>
 
-<header>
+<header class="photo">
   <div class="frame"></div>
-  <svg class="emblem" viewBox="0 0 64 44" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+  <svg class="emblem" viewBox="0 0 64 44" fill="none" stroke="#e9cf9f" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
     <path d="M14 26a18 18 0 0 1 36 0"/><path d="M32 2v4M14.5 9.5l2.8 2.8M49.5 9.5l-2.8 2.8M6 26h4M54 26h4"/>
     <path d="M4 32c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 12 0 8-3 8-3"/><path d="M10 39c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 8 3"/>
   </svg>
@@ -151,16 +175,35 @@
 
 <main>
   <section id="week">
-    <div class="sk" data-t="nav_week"></div><h2 data-t="wx_h"></h2>
-    <ul class="wx" id="wx"><li class="wxload" data-t="wx_loading"></li></ul>
-    <div class="legend">
-      <div><span class="chip park" data-t="wx_park"></span><span data-t="wx_park_t"></span></div>
-      <div><span class="chip resort" data-t="wx_resort"></span><span data-t="wx_resort_t"></span></div>
-      <div><span class="chip house" data-t="wx_house"></span><span data-t="wx_house_t"></span></div>
+    <div class="planhead">
+      <div><div class="sk ai"><span data-t="ai_k"></span></div><h2 data-t="wx_h"></h2></div>
+      <div class="tools">
+        <div class="unit" role="group" aria-label="Temperature unit"><button data-u="F" aria-pressed="true">°F</button><button data-u="C" aria-pressed="false">°C</button></div>
+        <button class="iconbtn" onclick="sharePlan()" aria-label="Share"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg></button>
+      </div>
     </div>
+    <div class="strip" id="wx"><div class="wxload" data-t="wx_loading"></div></div>
+    <div class="legend2">
+      <span><i class="dot park"></i><span data-t="lg_park"></span></span>
+      <span><i class="dot resort"></i><span data-t="lg_resort"></span></span>
+      <span><i class="dot house"></i><span data-t="lg_house"></span></span>
+    </div>
+    <p class="ainote" data-t="ai_note"></p>
   </section>
 
-  <section class="welcome"><p data-t="welcome"></p></section>
+  <section class="welcome"><p data-t="welcome"></p>
+    <div class="gallery">
+      <figure><img src="photos/living.jpg" alt="" loading="lazy"><figcaption data-t="ph_living"></figcaption></figure>
+      <figure><img src="photos/kitchen.jpg" alt="" loading="lazy"><figcaption data-t="ph_kitchen"></figcaption></figure>
+      <figure><img src="photos/pool.jpg" alt="" loading="lazy"><figcaption data-t="ph_pool"></figcaption></figure>
+      <figure><img src="photos/theater.jpg" alt="" loading="lazy"><figcaption data-t="ph_theater"></figcaption></figure>
+      <figure><img src="photos/gameroom.jpg" alt="" loading="lazy"><figcaption data-t="ph_game"></figcaption></figure>
+      <figure><img src="photos/kids-mickey.jpg" alt="" loading="lazy"><figcaption data-t="ph_kids1"></figcaption></figure>
+      <figure><img src="photos/kids-ranch.jpg" alt="" loading="lazy"><figcaption data-t="ph_kids2"></figcaption></figure>
+      <figure><img src="photos/master.jpg" alt="" loading="lazy"><figcaption data-t="ph_master"></figcaption></figure>
+    </div>
+    <div class="swipe" data-t="swipe"></div>
+  </section>
 
   <section id="alerts" class="alert">
     <div class="sk" data-t="nav_alerts"></div><h2 data-t="alerts_h"></h2>
@@ -207,12 +250,22 @@
     <details><summary data-t="h_game"></summary><p data-t="h_game_t"></p></details>
     <details><summary data-t="h_kitchen"></summary><p data-t="h_kitchen_t"></p></details>
     <details><summary data-t="h_laundry"></summary><p data-t="h_laundry_t"></p></details>
+    <details><summary data-t="h_bbq"></summary><p data-t="h_bbq_t"></p></details>
     <details><summary data-t="h_trash"></summary><p data-t="h_trash_t"></p></details>
   </section>
 
   <section id="resort">
     <div class="sk" data-t="nav_resort"></div><h2 data-t="resort_h"></h2>
     <p data-t="resort_t"></p>
+    <div class="gallery">
+      <figure><img src="photos/resort-aerial.jpg" alt="" loading="lazy"><figcaption data-t="ph_r1"></figcaption></figure>
+      <figure><img src="photos/resort-pool.jpg" alt="" loading="lazy"><figcaption data-t="ph_r2"></figcaption></figure>
+      <figure><img src="photos/resort-slides.jpg" alt="" loading="lazy"><figcaption data-t="ph_r3"></figcaption></figure>
+      <figure><img src="photos/lazy-river.jpg" alt="" loading="lazy"><figcaption data-t="ph_r4"></figcaption></figure>
+      <figure><img src="photos/firepit.jpg" alt="" loading="lazy"><figcaption data-t="ph_r5"></figcaption></figure>
+      <figure><img src="photos/resort-sunset.jpg" alt="" loading="lazy"><figcaption data-t="ph_r6"></figcaption></figure>
+    </div>
+    <div class="swipe" data-t="swipe"></div>
     <ul><li data-t="rs1"></li><li data-t="rs2"></li><li data-t="rs3"></li><li data-t="rs4"></li><li data-t="rs5"></li></ul>
   </section>
 
@@ -302,7 +355,7 @@ en:{
  r6:"[[Other rules that matter most]]",
  house_h:"How things work",
  h_pool:"Pool & spa heat",
- h_pool_t:"[[How to turn on the heat, how long it takes, any fee]]",
+ h_pool_t:"Pool heat is available for $35 per day (2‑day minimum). [[How to request it and how long it takes to warm up]]",
  h_ac:"Air conditioning",
  h_ac_t:"[[Thermostat locations and tips. Keep doors closed while the AC is on.]]",
  h_tv:"TVs & streaming",
@@ -337,18 +390,14 @@ en:{
  hospital:"Hospital & emergency room",
  nonurgent:"For anything non‑urgent, you can also message us in the Airbnb app.",
  footer:"We hope you enjoy your stay.",
- nav_week:"7‑day planner",
- wx_h:"Plan your week",
+ nav_week:"Plan your stay",
+ wx_h:"Plan your stay",
  wx_loading:"Loading the forecast…",
  wx_err:"The forecast isn't available right now. Please try again later.",
  wx_today:"Today",
- wx_rain:"rain",
  wx_park:"Park day",
  wx_resort:"Resort day",
  wx_house:"House day",
- wx_park_t:"Low chance of rain: a great day for the theme parks.",
- wx_resort_t:"Some showers possible: stay close and enjoy the resort pool and lazy river.",
- wx_house_t:"Rain likely: a good day for the game room, movies and the private pool between showers.",
  share_h:"Share the Wi‑Fi",
  share:"Share…",
  share_sms:"Message",
@@ -368,7 +417,35 @@ en:{
  posner_s:"Target, shops & restaurants",
  outlets_s:"outlet shopping",
  text:"Text",
- t4:"Posner Park, about 15 minutes away, has a Target and many restaurants for supplies and easy dinners."
+ t4:"Posner Park, about 15 minutes away, has a Target and many restaurants for supplies and easy dinners.",
+ ai_k:"AI suggestions",
+ lg_park:"Park day",
+ lg_resort:"Resort day",
+ lg_house:"House day",
+ p_park:"Park",
+ p_resort:"Resort",
+ p_house:"House",
+ ai_note:"AI suggestions based on the forecast's rain chance. Florida showers are often short, so check again each morning.",
+ share_sub:"AI suggestions from the weather forecast",
+ shared_img:"Image saved",
+ swipe:"Swipe for more →",
+ ph_living:"Living room",
+ ph_kitchen:"Kitchen",
+ ph_pool:"Private pool & spa",
+ ph_theater:"Home theater",
+ ph_game:"Game room",
+ ph_kids1:"Kids' bunk room",
+ ph_kids2:"Kids' themed room",
+ ph_master:"Primary suite",
+ ph_r1:"Clubhouse & water park",
+ ph_r2:"Resort pool",
+ ph_r3:"Water slides",
+ ph_r4:"Lazy river",
+ ph_r5:"Fire pit",
+ ph_r6:"Sunset at the clubhouse",
+ h_bbq:"Barbecue grill",
+ h_bbq_t:"A BBQ grill can be rented for $75 for your whole stay. [[How to request it]]",
+ rain_w:"chance of rain"
 },
 es:{
  nav_alerts:"Avisos",
@@ -414,7 +491,7 @@ es:{
  r6:"[[Otras normas importantes]]",
  house_h:"Cómo funciona todo",
  h_pool:"Calefacción de piscina y jacuzzi",
- h_pool_t:"[[Cómo encenderla, cuánto tarda, si tiene costo]]",
+ h_pool_t:"La calefacción de la piscina cuesta $35 por día (mínimo 2 días). [[Cómo solicitarla y cuánto tarda en calentar]]",
  h_ac:"Aire acondicionado",
  h_ac_t:"[[Ubicación de los termostatos y consejos. Mantenga las puertas cerradas con el aire encendido.]]",
  h_tv:"Televisores y streaming",
@@ -449,18 +526,14 @@ es:{
  hospital:"Hospital y urgencias",
  nonurgent:"Para asuntos no urgentes, también puede escribirnos por la app de Airbnb.",
  footer:"Esperamos que disfruten su estancia.",
- nav_week:"Plan de 7 días",
- wx_h:"Planifique su semana",
+ nav_week:"Planifique su estancia",
+ wx_h:"Planifique su estancia",
  wx_loading:"Cargando el pronóstico…",
  wx_err:"El pronóstico no está disponible en este momento. Inténtelo más tarde.",
  wx_today:"Hoy",
- wx_rain:"lluvia",
  wx_park:"Día de parque",
  wx_resort:"Día de resort",
  wx_house:"Día en casa",
- wx_park_t:"Poca probabilidad de lluvia: un día ideal para los parques temáticos.",
- wx_resort_t:"Posibles chubascos: quédese cerca y disfrute de la piscina y el río lento del resort.",
- wx_house_t:"Probable lluvia: buen día para la sala de juegos, películas y la piscina privada entre chubascos.",
  share_h:"Compartir el Wi‑Fi",
  share:"Compartir…",
  share_sms:"Mensaje",
@@ -480,7 +553,35 @@ es:{
  posner_s:"Target, tiendas y restaurantes",
  outlets_s:"outlets",
  text:"SMS",
- t4:"Posner Park, a unos 15 minutos, tiene un Target y muchos restaurantes para compras y cenas fáciles."
+ t4:"Posner Park, a unos 15 minutos, tiene un Target y muchos restaurantes para compras y cenas fáciles.",
+ ai_k:"Sugerencias de IA",
+ lg_park:"Día de parque",
+ lg_resort:"Día de resort",
+ lg_house:"Día en casa",
+ p_park:"Parque",
+ p_resort:"Resort",
+ p_house:"Casa",
+ ai_note:"Sugerencias de IA según la probabilidad de lluvia del pronóstico. En Florida los chubascos suelen ser cortos; revíselo cada mañana.",
+ share_sub:"Sugerencias de IA según el pronóstico",
+ shared_img:"Imagen guardada",
+ swipe:"Deslice para ver más →",
+ ph_living:"Sala de estar",
+ ph_kitchen:"Cocina",
+ ph_pool:"Piscina y jacuzzi privados",
+ ph_theater:"Cine en casa",
+ ph_game:"Sala de juegos",
+ ph_kids1:"Habitación infantil con literas",
+ ph_kids2:"Habitación temática infantil",
+ ph_master:"Suite principal",
+ ph_r1:"Club y parque acuático",
+ ph_r2:"Piscina del resort",
+ ph_r3:"Toboganes",
+ ph_r4:"Río lento",
+ ph_r5:"Fogata",
+ ph_r6:"Atardecer en el club",
+ h_bbq:"Parrilla",
+ h_bbq_t:"Puede alquilar una parrilla por $75 para toda la estancia. [[Cómo solicitarla]]",
+ rain_w:"prob. de lluvia"
 },
 pt:{
  nav_alerts:"Avisos",
@@ -526,7 +627,7 @@ pt:{
  r6:"[[Outras regras importantes]]",
  house_h:"Como tudo funciona",
  h_pool:"Aquecimento da piscina e jacuzzi",
- h_pool_t:"[[Como ligar, quanto tempo leva, se há taxa]]",
+ h_pool_t:"O aquecimento da piscina custa $35 por dia (mínimo de 2 dias). [[Como solicitar e quanto tempo leva para aquecer]]",
  h_ac:"Ar-condicionado",
  h_ac_t:"[[Onde ficam os termostatos e dicas. Mantenha as portas fechadas com o ar ligado.]]",
  h_tv:"TVs e streaming",
@@ -561,18 +662,14 @@ pt:{
  hospital:"Hospital e pronto-socorro",
  nonurgent:"Para assuntos não urgentes, você também pode falar com a gente pelo app do Airbnb.",
  footer:"Esperamos que aproveitem a estadia.",
- nav_week:"Plano de 7 dias",
- wx_h:"Planeje sua semana",
+ nav_week:"Planeje sua estadia",
+ wx_h:"Planeje sua estadia",
  wx_loading:"Carregando a previsão…",
  wx_err:"A previsão não está disponível agora. Tente novamente mais tarde.",
  wx_today:"Hoje",
- wx_rain:"chuva",
  wx_park:"Dia de parque",
  wx_resort:"Dia no resort",
  wx_house:"Dia em casa",
- wx_park_t:"Pouca chance de chuva: ótimo dia para os parques temáticos.",
- wx_resort_t:"Possíveis pancadas de chuva: fique por perto e aproveite a piscina e o rio lento do resort.",
- wx_house_t:"Chuva provável: bom dia para a sala de jogos, filmes e a piscina privativa entre as chuvas.",
  share_h:"Compartilhar o Wi‑Fi",
  share:"Compartilhar…",
  share_sms:"Mensagem",
@@ -592,7 +689,35 @@ pt:{
  posner_s:"Target, lojas e restaurantes",
  outlets_s:"outlets",
  text:"SMS",
- t4:"O Posner Park, a uns 15 minutos, tem Target e vários restaurantes para compras e jantares práticos."
+ t4:"O Posner Park, a uns 15 minutos, tem Target e vários restaurantes para compras e jantares práticos.",
+ ai_k:"Sugestões de IA",
+ lg_park:"Dia de parque",
+ lg_resort:"Dia no resort",
+ lg_house:"Dia em casa",
+ p_park:"Parque",
+ p_resort:"Resort",
+ p_house:"Casa",
+ ai_note:"Sugestões de IA com base na chance de chuva da previsão. Na Flórida as chuvas costumam ser rápidas, então confira de novo toda manhã.",
+ share_sub:"Sugestões de IA com base na previsão do tempo",
+ shared_img:"Imagem salva",
+ swipe:"Deslize para ver mais →",
+ ph_living:"Sala de estar",
+ ph_kitchen:"Cozinha",
+ ph_pool:"Piscina e jacuzzi privativas",
+ ph_theater:"Cinema",
+ ph_game:"Sala de jogos",
+ ph_kids1:"Quarto infantil com beliches",
+ ph_kids2:"Quarto infantil temático",
+ ph_master:"Suíte principal",
+ ph_r1:"Clube e parque aquático",
+ ph_r2:"Piscina do resort",
+ ph_r3:"Toboáguas",
+ ph_r4:"Rio lento",
+ ph_r5:"Fogueira",
+ ph_r6:"Pôr do sol no clube",
+ h_bbq:"Churrasqueira",
+ h_bbq_t:"É possível alugar uma churrasqueira por $75 para toda a estadia. [[Como solicitar]]",
+ rain_w:"chance de chuva"
 },
 fr:{
  nav_alerts:"Alertes",
@@ -638,7 +763,7 @@ fr:{
  r6:"[[Autres règles importantes]]",
  house_h:"Mode d’emploi",
  h_pool:"Chauffage piscine et spa",
- h_pool_t:"[[Comment l’allumer, délai de chauffe, frais éventuels]]",
+ h_pool_t:"Le chauffage de la piscine coûte 35 $ par jour (2 jours minimum). [[Comment le demander et délai de chauffe]]",
  h_ac:"Climatisation",
  h_ac_t:"[[Emplacement des thermostats et conseils. Gardez les portes fermées quand la climatisation fonctionne.]]",
  h_tv:"Télévisions et streaming",
@@ -673,18 +798,14 @@ fr:{
  hospital:"Hôpital et urgences",
  nonurgent:"Pour toute demande non urgente, vous pouvez aussi nous écrire via l’application Airbnb.",
  footer:"Nous vous souhaitons un excellent séjour.",
- nav_week:"Prévisions 7 jours",
- wx_h:"Planifiez votre semaine",
+ nav_week:"Planifiez votre séjour",
+ wx_h:"Planifiez votre séjour",
  wx_loading:"Chargement des prévisions…",
  wx_err:"Les prévisions ne sont pas disponibles pour le moment. Réessayez plus tard.",
  wx_today:"Aujourd’hui",
- wx_rain:"pluie",
  wx_park:"Journée parc",
  wx_resort:"Journée résidence",
  wx_house:"Journée maison",
- wx_park_t:"Peu de risque de pluie : une journée idéale pour les parcs à thème.",
- wx_resort_t:"Averses possibles : restez à proximité et profitez de la piscine et de la rivière lente de la résidence.",
- wx_house_t:"Pluie probable : une bonne journée pour la salle de jeux, les films et la piscine privée entre deux averses.",
  share_h:"Partager le Wi‑Fi",
  share:"Partager…",
  share_sms:"Message",
@@ -704,7 +825,35 @@ fr:{
  posner_s:"Target, boutiques et restaurants",
  outlets_s:"magasins d’usine",
  text:"SMS",
- t4:"Posner Park, à environ 15 minutes, compte un Target et de nombreux restaurants pour les courses et les dîners faciles."
+ t4:"Posner Park, à environ 15 minutes, compte un Target et de nombreux restaurants pour les courses et les dîners faciles.",
+ ai_k:"Suggestions IA",
+ lg_park:"Journée parc",
+ lg_resort:"Journée résidence",
+ lg_house:"Journée maison",
+ p_park:"Parc",
+ p_resort:"Resort",
+ p_house:"Maison",
+ ai_note:"Suggestions de l’IA selon le risque de pluie prévu. En Floride, les averses sont souvent brèves : vérifiez chaque matin.",
+ share_sub:"Suggestions de l’IA d’après la météo",
+ shared_img:"Image enregistrée",
+ swipe:"Faites glisser pour voir plus →",
+ ph_living:"Salon",
+ ph_kitchen:"Cuisine",
+ ph_pool:"Piscine et spa privés",
+ ph_theater:"Salle de cinéma",
+ ph_game:"Salle de jeux",
+ ph_kids1:"Chambre d’enfants avec lits superposés",
+ ph_kids2:"Chambre d’enfants à thème",
+ ph_master:"Suite parentale",
+ ph_r1:"Club-house et parc aquatique",
+ ph_r2:"Piscine de la résidence",
+ ph_r3:"Toboggans",
+ ph_r4:"Rivière lente",
+ ph_r5:"Feu de camp",
+ ph_r6:"Coucher de soleil au club-house",
+ h_bbq:"Barbecue",
+ h_bbq_t:"Un barbecue peut être loué pour 75 $ pour tout le séjour. [[Comment le demander]]",
+ rain_w:"risque de pluie"
 }};
 const HOME = { lat: 28.2525, lon: -81.6420 }; // Windsor Island Resort, Davenport FL
 const IOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -735,49 +884,82 @@ document.querySelectorAll("a.dir").forEach(a => {
 if (navigator.share) document.getElementById("share-native").hidden = false;
 function shareWifi(){ navigator.share({ text: T[lang].share_text }).catch(() => {}); }
 
-/* 7-day planner (Open-Meteo, no key needed) */
+/* Plan your stay (Open-Meteo forecast, no key needed) */
 const ICON = {
-  sun:'<svg viewBox="0 0 32 32" fill="none" stroke="#b08d57" stroke-width="1.5" stroke-linecap="round"><circle cx="16" cy="16" r="6"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1"/></svg>',
-  part:'<svg viewBox="0 0 32 32" fill="none" stroke-width="1.5" stroke-linecap="round"><g stroke="#b08d57"><circle cx="12" cy="12" r="5"/><path d="M12 3v2M3 12h2M5.6 5.6l1.4 1.4M18.4 5.6L17 7"/></g><path stroke="#0e3b43" d="M10 25h14a5 5 0 0 0 0-10 7 7 0 0 0-13 2.5A4 4 0 0 0 10 25z" fill="#fff"/></svg>',
-  cloud:'<svg viewBox="0 0 32 32" fill="none" stroke="#0e3b43" stroke-width="1.5" stroke-linecap="round"><path d="M9 24h15a5.5 5.5 0 0 0 0-11 8 8 0 0 0-15 3A4 4 0 0 0 9 24z"/></svg>',
-  rain:'<svg viewBox="0 0 32 32" fill="none" stroke="#0e3b43" stroke-width="1.5" stroke-linecap="round"><path d="M9 19h15a5.5 5.5 0 0 0 0-11 8 8 0 0 0-15 3A4 4 0 0 0 9 19z"/><path stroke="#5b8fa0" d="M11 23l-1.5 4M17 23l-1.5 4M23 23l-1.5 4"/></svg>',
-  storm:'<svg viewBox="0 0 32 32" fill="none" stroke="#0e3b43" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19h15a5.5 5.5 0 0 0 0-11 8 8 0 0 0-15 3A4 4 0 0 0 9 19z"/><path stroke="#b08d57" d="M17 20l-3 5h4l-3 5"/></svg>'
+  sun:'<svg viewBox="0 0 32 32" width="64" height="64" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round"><circle cx="16" cy="16" r="6"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1"/></svg>',
+  part:'<svg viewBox="0 0 32 32" width="64" height="64" fill="none" stroke-width="1.6" stroke-linecap="round"><g stroke="#b08d57"><circle cx="12" cy="12" r="5"/><path d="M12 3v2M3 12h2M5.6 5.6l1.4 1.4M18.4 5.6L17 7"/></g><path stroke="#0e3b43" d="M10 25h14a5 5 0 0 0 0-10 7 7 0 0 0-13 2.5A4 4 0 0 0 10 25z" fill="#fff"/></svg>',
+  cloud:'<svg viewBox="0 0 32 32" width="64" height="64" fill="none" stroke="#0e3b43" stroke-width="1.6" stroke-linecap="round"><path d="M9 24h15a5.5 5.5 0 0 0 0-11 8 8 0 0 0-15 3A4 4 0 0 0 9 24z"/></svg>',
+  rain:'<svg viewBox="0 0 32 32" width="64" height="64" fill="none" stroke="#0e3b43" stroke-width="1.6" stroke-linecap="round"><path d="M9 19h15a5.5 5.5 0 0 0 0-11 8 8 0 0 0-15 3A4 4 0 0 0 9 19z"/><path stroke="#3d7d93" d="M11 23l-1.5 4M17 23l-1.5 4M23 23l-1.5 4"/></svg>',
+  storm:'<svg viewBox="0 0 32 32" width="64" height="64" fill="none" stroke="#0e3b43" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19h15a5.5 5.5 0 0 0 0-11 8 8 0 0 0-15 3A4 4 0 0 0 9 19z"/><path stroke="#b08d57" d="M17 20l-3 5h4l-3 5"/></svg>'
 };
-function iconFor(code){
-  if (code <= 1) return ICON.sun; if (code === 2) return ICON.part; if (code <= 48) return ICON.cloud;
-  if (code >= 95) return ICON.storm; return ICON.rain;
-}
-function planFor(rain, code){
-  if (rain >= 60 || code >= 95) return "house";
-  if (rain >= 30) return "resort";
-  return "park";
+const iconKey = c => c <= 1 ? "sun" : c === 2 ? "part" : c <= 48 ? "cloud" : c >= 95 ? "storm" : "rain";
+const planFor = (rain, code) => (rain >= 60 || code >= 95) ? "house" : rain >= 30 ? "resort" : "park";
+let unit = "F";
+const conv = f => Math.round(unit === "F" ? f : (f - 32) * 5 / 9);
+function days(){
+  const w = wxData.daily, loc = lang === "pt" ? "pt-BR" : lang;
+  const fW = new Intl.DateTimeFormat(loc, { weekday: "short", timeZone: "UTC" }), fD = new Intl.DateTimeFormat(loc, { day: "numeric", timeZone: "UTC" });
+  const fM = new Intl.DateTimeFormat(loc, { month: "short", day: "numeric", timeZone: "UTC" });
+  return w.time.map((t, i) => { const dt = new Date(t + "T12:00:00Z"); const rain = w.precipitation_probability_max[i] ?? 0, code = w.weather_code[i];
+    return { wd: fW.format(dt).replace(".", ""), dn: fD.format(dt), md: fM.format(dt), hi: conv(w.temperature_2m_max[i]), lo: conv(w.temperature_2m_min[i]), rain, icon: iconKey(code), plan: planFor(rain, code) }; });
 }
 function renderWeather(){
-  const ul = document.getElementById("wx"), d = T[lang];
-  if (wxFailed){ ul.innerHTML = '<li class="wxload">' + d.wx_err + '</li>'; return; }
-  if (!wxData){ ul.innerHTML = '<li class="wxload">' + d.wx_loading + '</li>'; return; }
-  const loc = lang === "pt" ? "pt-BR" : lang;
-  const dfW = new Intl.DateTimeFormat(loc, { weekday: "short", timeZone: "UTC" });
-  const dfD = new Intl.DateTimeFormat(loc, { month: "short", day: "numeric", timeZone: "UTC" });
-  const w = wxData.daily;
-  ul.innerHTML = w.time.map((t, i) => {
-    const dt = new Date(t + "T12:00:00Z");
-    const hi = Math.round(w.temperature_2m_max[i]), lo = Math.round(w.temperature_2m_min[i]);
-    const hiC = Math.round((hi - 32) * 5 / 9), loC = Math.round((lo - 32) * 5 / 9);
-    const rain = w.precipitation_probability_max[i] ?? 0, code = w.weather_code[i];
-    const plan = planFor(rain, code);
-    return '<li><div class="d"><b>' + (i === 0 ? d.wx_today : dfW.format(dt).replace(".", "")) + '</b><small>' + dfD.format(dt) + '</small></div>' +
-      iconFor(code) +
-      '<div class="t">' + hi + '° <span>/ ' + lo + '°F</span><small>' + hiC + '° / ' + loC + '°C</small></div>' +
-      '<div class="p"><span class="chip ' + plan + '">' + d["wx_" + plan] + '</span><small>' + rain + '% ' + d.wx_rain + '</small></div></li>';
-  }).join("");
+  const box = document.getElementById("wx"), d = T[lang];
+  if (wxFailed){ box.innerHTML = '<div class="wxload">' + d.wx_err + '</div>'; return; }
+  if (!wxData){ box.innerHTML = '<div class="wxload">' + d.wx_loading + '</div>'; return; }
+  box.innerHTML = days().map((x, i) =>
+    '<div class="day' + (i === 0 ? ' today' : '') + '"><span class="w">' + x.wd + '</span><span class="n">' + x.dn + '</span>' + ICON[x.icon] +
+    '<span class="hi">' + x.hi + '°</span><span class="lo">' + x.lo + '°</span><span class="r">' + x.rain + '%</span>' +
+    '<span class="pl ' + x.plan + '">' + d["p_" + x.plan] + '</span></div>').join("");
 }
+document.querySelectorAll(".unit button").forEach(b => b.addEventListener("click", () => {
+  unit = b.dataset.u; document.querySelectorAll(".unit button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderWeather();
+}));
 fetch("https://api.open-meteo.com/v1/forecast?latitude=" + HOME.lat + "&longitude=" + HOME.lon +
       "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
       "&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=7")
   .then(r => r.ok ? r.json() : Promise.reject())
   .then(j => { wxData = j; renderWeather(); })
   .catch(() => { wxFailed = true; renderWeather(); });
+
+/* Share the plan as an image */
+function loadImg(svg){ return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.replace("<svg ", '<svg xmlns="http://www.w3.org/2000/svg" ')); }); }
+async function sharePlan(){
+  if (!wxData) return;
+  const d = T[lang], list = days(), W = 1080, rowH = 118, top = 330, H = top + list.length * rowH + 190;
+  await Promise.all(["600 30px Montserrat","500 96px 'Cormorant Garamond'","italic 500 40px 'Cormorant Garamond'"].map(f => document.fonts.load(f).catch(() => {})));
+  const c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d");
+  g.fillStyle = "#fbf9f5"; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "#b08d57"; g.lineWidth = 2; g.strokeRect(30, 30, W - 60, H - 60); g.strokeStyle = "#dccbb0"; g.strokeRect(42, 42, W - 84, H - 84);
+  g.textAlign = "center"; g.fillStyle = "#b08d57"; g.font = "600 24px Montserrat"; spaced(g, (d.kicker + " · " + d.kicker2).toUpperCase(), W / 2, 120, 6);
+  g.fillStyle = "#0e3b43"; g.font = "500 92px 'Cormorant Garamond'"; g.fillText(d.wx_h, W / 2, 215);
+  g.fillStyle = "#55686c"; g.font = "italic 500 36px 'Cormorant Garamond'"; g.fillText(d.share_sub, W / 2, 268);
+  const icons = {}; for (const k of new Set(list.map(x => x.icon))) icons[k] = await loadImg(ICON[k]);
+  list.forEach((x, i) => {
+    const y = top + i * rowH;
+    g.strokeStyle = "#e8dfd0"; g.lineWidth = 2; g.beginPath(); g.moveTo(90, y); g.lineTo(W - 90, y); g.stroke();
+    g.textAlign = "left"; g.fillStyle = i === 0 ? "#b08d57" : "#0e3b43"; g.font = "600 30px Montserrat"; spaced(g, x.wd.toUpperCase(), 100, y + 52, 3, true);
+    g.fillStyle = "#55686c"; g.font = "500 26px Montserrat"; g.fillText(x.md, 100, y + 90);
+    if (icons[x.icon]) g.drawImage(icons[x.icon], 330, y + 27, 64, 64);
+    g.fillStyle = "#0e3b43"; g.font = "600 38px Montserrat"; g.fillText(x.hi + "°", 430, y + 62);
+    g.fillStyle = "#55686c"; g.font = "500 30px Montserrat"; g.fillText("/ " + x.lo + "°" + unit, 500, y + 62);
+    g.fillStyle = "#3d7d93"; g.font = "500 26px Montserrat"; g.fillText(x.rain + "% " + d.rain_w, 430, y + 96);
+    const col = { park: "#0e3b43", resort: "#b08d57", house: "#8a7a9b" }[x.plan];
+    g.fillStyle = col; g.fillRect(W - 90 - 270, y + 32, 270, 56);
+    g.fillStyle = "#fff"; g.textAlign = "center"; let fs = 22; const lbl = d["lg_" + x.plan].toUpperCase(); do { g.font = "600 " + fs + "px Montserrat"; fs--; } while (g.measureText(lbl).width + lbl.length * 2 > 246 && fs > 12); spaced(g, lbl, W - 90 - 135, y + 69, 2);
+  });
+  g.textAlign = "center"; g.fillStyle = "#55686c"; g.font = "italic 500 30px 'Cormorant Garamond'";
+  g.fillText(d.title + " · Windsor Island", W / 2, H - 92);
+  const blob = await new Promise(r => c.toBlob(r, "image/png"));
+  const file = new File([blob], "plan-your-stay.png", { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: d.wx_h }).catch(() => {}); return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); toast(d.shared_img);
+}
+function spaced(g, text, x, y, sp, left){
+  const chars = [...text], w = chars.reduce((s, ch) => s + g.measureText(ch).width + sp, -sp); const al = g.textAlign; g.textAlign = "left";
+  let cx = left ? x : x - w / 2; for (const ch of chars){ g.fillText(ch, cx, y); cx += g.measureText(ch).width + sp; } g.textAlign = al;
+}
+function toast(msg){ const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1600); }
 
 document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 setLang("en");
