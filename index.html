@@ -181,6 +181,7 @@
   .gallery figure{flex:0 0 78%; margin:0; scroll-snap-align:center}
   .gallery img{width:100%; aspect-ratio:3/2; object-fit:cover; display:block}
   .gallery figcaption{font:600 9.5px/1.4 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--muted); padding-top:7px}
+  .gallery figcaption small{display:block; font:400 12px/1.45 var(--sans); letter-spacing:0; text-transform:none; color:var(--muted); margin-top:3px}
   .swipe{font-size:11px; color:var(--muted); text-align:right; margin:-6px 0 6px; letter-spacing:.06em}
   /* wifi share */
   .wqrbox{display:none; text-align:center; border:1px solid var(--line); padding:18px; margin:4px 0 14px}
@@ -392,15 +393,25 @@
     <div class="sk" data-t="nav_resort"></div><h2 data-t="resort_h"></h2>
     <p data-t="resort_t"></p>
     <div class="gallery">
-      <figure><img src="photos/resort-aerial.jpg" alt="" loading="lazy"><figcaption data-t="ph_r1"></figcaption></figure>
-      <figure><img src="photos/resort-pool.jpg" alt="" loading="lazy"><figcaption data-t="ph_r2"></figcaption></figure>
-      <figure><img src="photos/resort-slides.jpg" alt="" loading="lazy"><figcaption data-t="ph_r3"></figcaption></figure>
-      <figure><img src="photos/lazy-river.jpg" alt="" loading="lazy"><figcaption data-t="ph_r4"></figcaption></figure>
-      <figure><img src="photos/firepit.jpg" alt="" loading="lazy"><figcaption data-t="ph_r5"></figcaption></figure>
-      <figure><img src="photos/resort-sunset.jpg" alt="" loading="lazy"><figcaption data-t="ph_r6"></figcaption></figure>
+      <figure><img src="photos/resort-aerial.jpg" alt="" loading="lazy"><figcaption><span data-t="ph_r1"></span></figcaption></figure>
+      <figure><img src="photos/resort-pool.jpg" alt="" loading="lazy"><figcaption><span data-t="ph_r2"></span><small data-t="ph_r2_d"></small></figcaption></figure>
+      <figure><img src="photos/resort-slides.jpg" alt="" loading="lazy"><figcaption><span data-t="ph_r3"></span></figcaption></figure>
+      <figure><img src="photos/lazy-river.jpg" alt="" loading="lazy"><figcaption><span data-t="ph_r4"></span><small data-t="ph_r4_d"></small></figcaption></figure>
+      <figure><img src="photos/r-hottub.jpg" alt="" loading="lazy"><figcaption><span data-t="ph_r7"></span><small data-t="ph_r7_d"></small></figcaption></figure>
+      <figure><img src="photos/r-splash.jpg" alt="" loading="lazy"><figcaption><span data-t="ph_r8"></span><small data-t="ph_r8_d"></small></figcaption></figure>
+      <figure><img src="photos/r-kidspool.jpg" alt="" loading="lazy"><figcaption><span data-t="ph_r9"></span></figcaption></figure>
+      <figure><img src="photos/r-cabanas.jpg" alt="" loading="lazy"><figcaption><span data-t="ph_r10"></span><small data-t="ph_r10_d"></small></figcaption></figure>
+      <figure><img src="photos/r-hammocks.jpg" alt="" loading="lazy"><figcaption><span data-t="ph_r11"></span><small data-t="ph_r11_d"></small></figcaption></figure>
+      <figure><img src="photos/r-lounge.jpg" alt="" loading="lazy"><figcaption><span data-t="ph_r12"></span><small data-t="ph_r12_d"></small></figcaption></figure>
+      <figure><img src="photos/firepit.jpg" alt="" loading="lazy"><figcaption><span data-t="ph_r5"></span></figcaption></figure>
+      <figure><img src="photos/r-tikibar.jpg" alt="" loading="lazy"><figcaption><span data-t="ph_r13"></span><small data-t="ph_r13_d"></small></figcaption></figure>
+      <figure><img src="photos/r-grill.jpg" alt="" loading="lazy"><figcaption><span data-t="ph_r14"></span></figcaption></figure>
+      <figure><img src="photos/r-basketball.jpg" alt="" loading="lazy"><figcaption><span data-t="ph_r15"></span></figcaption></figure>
+      <figure><img src="photos/resort-sunset.jpg" alt="" loading="lazy"><figcaption><span data-t="ph_r6"></span></figcaption></figure>
     </div>
     <div class="swipe" data-t="swipe"></div>
-    <ul><li data-t="rs1"></li><li data-t="rs2"></li><li data-t="rs3"></li><li data-t="rs4"></li><li data-t="rs5"></li></ul>
+    <div class="place"><div><b>Windsor Island Resort</b><small><span data-t="res_contact"></span><br><span style="white-space:nowrap">+1 (863) 438‑5950</span></small></div>
+      <div class="btns" style="margin:0;flex-wrap:nowrap"><a class="btn ghost" href="tel:+18634385950" data-t="call"></a><a class="btn ghost" href="https://windsorislandresorthoa.com/" target="_blank" rel="noopener" data-t="website"></a></div></div>
   </section>
 
   <section id="around">
@@ -522,11 +533,6 @@ en:{
  show_qr:"Show a Wi‑Fi QR code for friends to scan",
  qr_note:"Friends can point their phone camera at this code to join the network automatically.",
  share_text:"Wi‑Fi at our Orlando vacation home\nNetwork: MasterVacationHomes\nPassword: welcometoorlando",
- rs1:"Resort pool with waterslide, lazy river, pool bar and cabanas",
- rs2:"Spa, fitness center and game room",
- rs3:"Mini‑golf, beach volleyball and basketball courts",
- rs4:"Café, hammock garden and a fire pit with views of the evening fireworks",
- rs5:"[[Clubhouse hours and wristband or pass rules]]",
  g_parks:"Theme parks",
  g_daily:"Groceries & shopping",
  g_travel:"Airport",
@@ -674,7 +680,26 @@ en:{
  ht_c:"Trash bin, in front of the garage",
  ht_bags:"<strong>Please always use trash bags.</strong> Anything thrown loose into the bin, not in a bag, won't be picked up by the collectors.",
  share_hint_house:"Send this section as a PDF to your group by iMessage or WhatsApp",
- pdf_mgr:"Property manager · Master Vacation Homes · +1 (407) 873-0226"
+ pdf_mgr:"Property manager · Master Vacation Homes · +1 (407) 873-0226",
+ ph_r2_d:"Spacious zero-entry resort pool ideal for relaxation and family fun.",
+ ph_r4_d:"Gentle lazy river offering a relaxing float through tropical surroundings.",
+ ph_r7:"Hot tub",
+ ph_r7_d:"Soothing hot tub perfect for unwinding after long park days.",
+ ph_r8:"Splash playground",
+ ph_r8_d:"Interactive splash playground with water features kids absolutely love.",
+ ph_r9:"Kids' pool",
+ ph_r10:"Cabanas",
+ ph_r10_d:"Private poolside cabanas providing shade, comfort, and added resort luxury.",
+ ph_r11:"Hammocks",
+ ph_r11_d:"Comfortable hammocks nestled outdoors for peaceful lounging and relaxation.",
+ ph_r12:"Lounges",
+ ph_r12_d:"Stylish resort lounge perfect for socializing, relaxing, and casual downtime.",
+ ph_r13:"Tiki bar",
+ ph_r13_d:"Vibrant tiki bar serving refreshing drinks in a laid-back setting.",
+ ph_r14:"Blue Marlin Grill",
+ ph_r15:"Basketball court",
+ res_contact:"Resort office",
+ website:"Website"
 },
 es:{
  nav_wifi:"Wi‑Fi",
@@ -753,11 +778,6 @@ es:{
  show_qr:"Mostrar un código QR del Wi‑Fi para escanear",
  qr_note:"Sus acompañantes pueden apuntar la cámara del teléfono a este código para conectarse automáticamente.",
  share_text:"Wi‑Fi de nuestra casa de vacaciones en Orlando\nRed: MasterVacationHomes\nContraseña: welcometoorlando",
- rs1:"Piscina con tobogán, río lento, bar y cabañas",
- rs2:"Spa, gimnasio y sala de juegos",
- rs3:"Minigolf, vóley playa y canchas de baloncesto",
- rs4:"Café, jardín de hamacas y fogata con vista a los fuegos artificiales nocturnos",
- rs5:"[[Horario del club y normas de pulseras o pases]]",
  g_parks:"Parques temáticos",
  g_daily:"Supermercado y compras",
  g_travel:"Aeropuerto",
@@ -905,7 +925,26 @@ es:{
  ht_c:"Contenedor de basura, frente al garaje",
  ht_bags:"<strong>Usen siempre bolsas de basura.</strong> Lo que se tire suelto en el contenedor, sin bolsa, no será recogido por los recolectores.",
  share_hint_house:"Envíe esta sección en PDF a su grupo por iMessage o WhatsApp",
- pdf_mgr:"Administrador de la propiedad · Master Vacation Homes · +1 (407) 873-0226"
+ pdf_mgr:"Administrador de la propiedad · Master Vacation Homes · +1 (407) 873-0226",
+ ph_r2_d:"Amplia piscina con entrada de playa, ideal para relajarse y divertirse en familia.",
+ ph_r4_d:"Tranquilo río lento para flotar y relajarse entre vegetación tropical.",
+ ph_r7:"Jacuzzi",
+ ph_r7_d:"Relajante jacuzzi, perfecto para descansar después de un largo día en los parques.",
+ ph_r8:"Parque acuático infantil",
+ ph_r8_d:"Parque acuático interactivo con juegos de agua que a los niños les encantan.",
+ ph_r9:"Piscina infantil",
+ ph_r10:"Cabañas",
+ ph_r10_d:"Cabañas privadas junto a la piscina con sombra, comodidad y un toque de lujo.",
+ ph_r11:"Hamacas",
+ ph_r11_d:"Cómodas hamacas al aire libre para descansar y relajarse con tranquilidad.",
+ ph_r12:"Áreas de descanso",
+ ph_r12_d:"Elegante zona de descanso, perfecta para socializar, relajarse y pasar el rato.",
+ ph_r13:"Tiki bar",
+ ph_r13_d:"Animado tiki bar con bebidas refrescantes en un ambiente relajado.",
+ ph_r14:"Blue Marlin Grill",
+ ph_r15:"Cancha de baloncesto",
+ res_contact:"Oficina del resort",
+ website:"Sitio web"
 },
 pt:{
  nav_wifi:"Wi‑Fi",
@@ -984,11 +1023,6 @@ pt:{
  show_qr:"Mostrar um QR code do Wi‑Fi para escanear",
  qr_note:"Quem estiver com você pode apontar a câmera do celular para este código e conectar automaticamente.",
  share_text:"Wi‑Fi da nossa casa de férias em Orlando\nRede: MasterVacationHomes\nSenha: welcometoorlando",
- rs1:"Piscina com tobogã, rio lento, bar e cabanas",
- rs2:"Spa, academia e sala de jogos",
- rs3:"Minigolfe, vôlei de praia e quadras de basquete",
- rs4:"Café, jardim de redes e fogueira com vista para os fogos noturnos",
- rs5:"[[Horário do clube e regras de pulseiras ou passes]]",
  g_parks:"Parques temáticos",
  g_daily:"Mercado e compras",
  g_travel:"Aeroporto",
@@ -1136,7 +1170,26 @@ pt:{
  ht_c:"Lixeira, em frente à garagem",
  ht_bags:"<strong>Usem sempre sacos de lixo.</strong> Qualquer coisa jogada solta na lixeira, fora de um saco, não será recolhida pelos coletores.",
  share_hint_house:"Envie esta seção em PDF para o seu grupo por iMessage ou WhatsApp",
- pdf_mgr:"Administrador da casa · Master Vacation Homes · +1 (407) 873-0226"
+ pdf_mgr:"Administrador da casa · Master Vacation Homes · +1 (407) 873-0226",
+ ph_r2_d:"Piscina ampla com entrada tipo praia, ideal para relaxar e se divertir em família.",
+ ph_r4_d:"Rio lento e tranquilo para boiar e relaxar em meio à paisagem tropical.",
+ ph_r7:"Jacuzzi",
+ ph_r7_d:"Jacuzzi relaxante, perfeita para descansar depois de um longo dia nos parques.",
+ ph_r8:"Parquinho aquático",
+ ph_r8_d:"Parquinho aquático interativo com brinquedos de água que as crianças adoram.",
+ ph_r9:"Piscina infantil",
+ ph_r10:"Cabanas",
+ ph_r10_d:"Cabanas privativas à beira da piscina, com sombra, conforto e um toque de luxo.",
+ ph_r11:"Redes",
+ ph_r11_d:"Redes confortáveis ao ar livre para descansar e relaxar com tranquilidade.",
+ ph_r12:"Lounges",
+ ph_r12_d:"Lounge elegante, perfeito para socializar, relaxar e passar o tempo.",
+ ph_r13:"Tiki bar",
+ ph_r13_d:"Tiki bar animado com bebidas refrescantes em um ambiente descontraído.",
+ ph_r14:"Blue Marlin Grill",
+ ph_r15:"Quadra de basquete",
+ res_contact:"Escritório do resort",
+ website:"Site"
 },
 fr:{
  nav_wifi:"Wi‑Fi",
@@ -1215,11 +1268,6 @@ fr:{
  show_qr:"Afficher un QR code Wi‑Fi à scanner",
  qr_note:"Vos proches peuvent pointer l’appareil photo de leur téléphone vers ce code pour se connecter automatiquement.",
  share_text:"Wi‑Fi de notre maison de vacances à Orlando\nRéseau : MasterVacationHomes\nMot de passe : welcometoorlando",
- rs1:"Piscine avec toboggan, rivière lente, bar et cabanas",
- rs2:"Spa, salle de sport et salle de jeux",
- rs3:"Minigolf, beach-volley et terrains de basket",
- rs4:"Café, jardin de hamacs et feu de camp avec vue sur les feux d’artifice du soir",
- rs5:"[[Horaires du club-house et règles des bracelets ou badges]]",
  g_parks:"Parcs à thème",
  g_daily:"Courses et shopping",
  g_travel:"Aéroport",
@@ -1367,7 +1415,26 @@ fr:{
  ht_c:"Bac à ordures, devant le garage",
  ht_bags:"<strong>Utilisez toujours des sacs-poubelle.</strong> Tout ce qui est jeté en vrac dans le bac, hors d'un sac, ne sera pas ramassé par les éboueurs.",
  share_hint_house:"Envoyez cette section en PDF à votre groupe par iMessage ou WhatsApp",
- pdf_mgr:"Gestionnaire de la maison · Master Vacation Homes · +1 (407) 873-0226"
+ pdf_mgr:"Gestionnaire de la maison · Master Vacation Homes · +1 (407) 873-0226",
+ ph_r2_d:"Grande piscine à entrée progressive, idéale pour se détendre et s'amuser en famille.",
+ ph_r4_d:"Rivière paisible pour flotter tranquillement dans un décor tropical.",
+ ph_r7:"Jacuzzi",
+ ph_r7_d:"Jacuzzi apaisant, parfait pour se détendre après une longue journée dans les parcs.",
+ ph_r8:"Aire de jeux aquatique",
+ ph_r8_d:"Aire de jeux aquatique interactive que les enfants adorent.",
+ ph_r9:"Piscine enfants",
+ ph_r10:"Cabanas",
+ ph_r10_d:"Cabanas privées au bord de la piscine : ombre, confort et touche de luxe.",
+ ph_r11:"Hamacs",
+ ph_r11_d:"Hamacs confortables en plein air pour se reposer en toute tranquillité.",
+ ph_r12:"Salons",
+ ph_r12_d:"Salon élégant, idéal pour se retrouver, se détendre et flâner.",
+ ph_r13:"Tiki bar",
+ ph_r13_d:"Tiki bar animé servant des boissons rafraîchissantes dans une ambiance décontractée.",
+ ph_r14:"Blue Marlin Grill",
+ ph_r15:"Terrain de basket",
+ res_contact:"Bureau du resort",
+ website:"Site web"
 }};
 const HOME = { lat: 28.2525, lon: -81.6420 }; // Windsor Island Resort, Davenport FL
 const IOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
