@@ -81,8 +81,11 @@
 
   .cohead{display:flex; justify-content:space-between; align-items:baseline}
   .coprog{font:600 10.5px/1 var(--sans); letter-spacing:.12em; color:var(--gold); text-transform:uppercase}
+  .golden{border:1px solid var(--gold); background:#fbf5ea; padding:14px 16px 12px; margin:4px 0 6px; text-align:center}
+  .golden span{display:block; font:600 10px/1 var(--sans); letter-spacing:.24em; text-transform:uppercase; color:var(--gold); margin-bottom:8px}
+  .golden p{font:italic 500 19px/1.4 var(--serif); margin:0}
   #rules h3{color:var(--gold); border-bottom:1px solid var(--line); padding-bottom:6px; margin:18px 0 4px}
-  #rules h3:first-of-type{margin-top:6px}
+  #rules h3:first-of-type{margin-top:18px}
   .rl{font-size:14.5px; margin:6px 0 4px} .rl li{margin:6px 0}
   .check{list-style:none; padding:0; margin:6px 0 14px; border-top:1px solid var(--line)}
   .check li{margin:0; border-bottom:1px solid var(--line)}
@@ -312,8 +315,9 @@
 
   <section id="rules">
     <div class="sk" data-t="nav_rules"></div><h2 data-t="rules_h"></h2>
+    <div class="golden"><span data-t="rg_golden"></span><p data-t="r5"></p></div>
     <h3 data-t="rg_general"></h3>
-    <ul class="rl"><li data-t="rr_parties"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="rr_pets"></li><li data-t="rr_trash"></li><li data-t="rr_tv"></li><li data-t="r5"></li></ul>
+    <ul class="rl"><li data-t="rr_parties"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="rr_pets"></li><li data-t="rr_trash"></li><li data-t="rr_tv"></li></ul>
     <h3 data-t="rg_pool"></h3>
     <ul class="rl"><li data-t="alert_pool"></li><li data-t="rr_net"></li><li data-t="rr_heater"></li></ul>
     <h3 data-t="rg_game"></h3>
@@ -404,7 +408,7 @@ en:{
  kicker2:"Orlando, Florida",
  title:"Guest Guide",
  tagline:"Everything you need for a wonderful stay",
- alert_pool:"Children must be supervised at all times around the pool and hot tub. No diving.",
+ alert_pool:"Children must be supervised at all times around the pool and hot tub, and diving is not permitted.",
  wifi_h:"Stay connected",
  wifi_net:"Network",
  wifi_pass:"Password",
@@ -420,9 +424,9 @@ en:{
  co3:"Set the AC to [[78°F]] and turn off lights and TVs",
  co4:"Close and lock all doors and windows, including the pool door",
  rules_h:"House rules",
- r2:"No smoking or vaping inside the house or on the pool deck.",
- r3:"Quiet hours 10 PM – 7 AM, as required by the resort.",
- r5:"Please treat our home as your own, and let us know right away if anything breaks.",
+ r2:"Smoking and vaping are not permitted inside the house or on the pool deck.",
+ r3:"Quiet hours are observed from 10 PM to 7 AM, as required by the resort.",
+ r5:"Our home should be treated as your own, and anything that breaks should be reported to us right away.",
  house_h:"How things work",
  h_pool:"Pool & hot tub heat",
  h_pool_t:"Pool heat is available for $35 per day (2‑day minimum). Please don’t turn the heater on yourself: contact the property manager and they’ll set it up.",
@@ -548,16 +552,17 @@ en:{
  rg_pool:"Pool & hot tub",
  rg_game:"Game room",
  rg_themed:"Themed rooms",
- rr_parties:"No parties or events.",
+ rr_parties:"Parties and events are not allowed.",
  rr_pets:"Pets are not allowed.",
- rr_trash:"Please take the trash bags out to the bins every day.",
- rr_tv:"Please don’t remove the TVs from the walls.",
- rr_net:"Close the child safety fence around the pool after each use.",
- rr_heater:"Please don’t turn on the pool heater yourself. Contact the property manager and they’ll set it up.",
- rr_controllers:"Return the Nintendo Switch controllers to the charger after playing.",
- rr_locker:"Please don’t try to open the Nintendo Switch locker.",
- rr_walls:"Please don’t remove the characters or decorations from the walls.",
- rr_slides:"The slides are for kids only. Adults, please don’t use them."
+ rr_trash:"Trash bags should be taken out to the bins every day.",
+ rr_tv:"TVs must not be removed from the walls.",
+ rr_net:"The child safety fence should be closed after each use of the pool.",
+ rr_heater:"The pool heater should only be turned on by the property manager, who can be contacted at any time.",
+ rr_controllers:"Nintendo Switch controllers should be returned to the charger after playing.",
+ rr_locker:"The Nintendo Switch locker should not be opened.",
+ rr_walls:"Characters and decorations should not be removed from the walls.",
+ rr_slides:"The slides are meant for kids only and should not be used by adults.",
+ rg_golden:"The golden rule"
 },
 es:{
  nav_wifi:"Wi‑Fi",
@@ -572,7 +577,7 @@ es:{
  kicker2:"Orlando, Florida",
  title:"Guía del Huésped",
  tagline:"Todo lo que necesita para una estancia maravillosa",
- alert_pool:"Los niños deben estar siempre supervisados en la piscina y el jacuzzi. Prohibido tirarse de cabeza.",
+ alert_pool:"Los niños deben ser supervisados en todo momento en la piscina y el jacuzzi, y no se permite tirarse de cabeza.",
  wifi_h:"Manténgase conectado",
  wifi_net:"Red",
  wifi_pass:"Contraseña",
@@ -588,9 +593,9 @@ es:{
  co3:"Ponga el aire acondicionado en [[78°F]] y apague luces y televisores",
  co4:"Cierre con llave todas las puertas y ventanas, incluida la de la piscina",
  rules_h:"Normas de la casa",
- r2:"Prohibido fumar o vapear dentro de la casa y en la zona de la piscina.",
- r3:"Horario de silencio de 22:00 a 7:00, según las normas del resort.",
- r5:"Por favor, cuiden nuestra casa como si fuera suya y avísennos enseguida si algo se rompe.",
+ r2:"No se permite fumar ni vapear dentro de la casa ni en la zona de la piscina.",
+ r3:"El horario de silencio se respeta de 22:00 a 7:00, según las normas del resort.",
+ r5:"Nuestra casa debe ser tratada como si fuera suya, y cualquier daño debe ser comunicado de inmediato.",
  house_h:"Cómo funciona todo",
  h_pool:"Calefacción de piscina y jacuzzi",
  h_pool_t:"La calefacción de la piscina cuesta $35 por día (mínimo 2 días). No la encienda usted mismo: contacte al administrador y él se encargará.",
@@ -718,14 +723,15 @@ es:{
  rg_themed:"Habitaciones temáticas",
  rr_parties:"No se permiten fiestas ni eventos.",
  rr_pets:"No se admiten mascotas.",
- rr_trash:"Por favor, saque las bolsas de basura a los contenedores todos los días.",
- rr_tv:"Por favor, no retire los televisores de las paredes.",
- rr_net:"Cierre la valla de seguridad infantil de la piscina después de cada uso.",
- rr_heater:"Por favor, no encienda usted mismo la calefacción de la piscina. Contacte al administrador y él se encargará.",
- rr_controllers:"Devuelva los controles de la Nintendo Switch al cargador después de jugar.",
- rr_locker:"Por favor, no intente abrir el armario de la Nintendo Switch.",
- rr_walls:"Por favor, no retire los personajes ni la decoración de las paredes.",
- rr_slides:"Los toboganes son solo para niños. Adultos, por favor no los usen."
+ rr_trash:"Las bolsas de basura deben ser llevadas a los contenedores todos los días.",
+ rr_tv:"Los televisores no deben ser retirados de las paredes.",
+ rr_net:"La valla de seguridad infantil debe ser cerrada después de cada uso de la piscina.",
+ rr_heater:"La calefacción de la piscina solo debe ser encendida por el administrador, que puede ser contactado en cualquier momento.",
+ rr_controllers:"Los controles de la Nintendo Switch deben ser devueltos al cargador después de jugar.",
+ rr_locker:"El armario de la Nintendo Switch no debe ser abierto.",
+ rr_walls:"Los personajes y la decoración no deben ser retirados de las paredes.",
+ rr_slides:"Los toboganes son solo para niños y no deben ser usados por adultos.",
+ rg_golden:"La regla de oro"
 },
 pt:{
  nav_wifi:"Wi‑Fi",
@@ -740,7 +746,7 @@ pt:{
  kicker2:"Orlando, Flórida",
  title:"Guia do Hóspede",
  tagline:"Tudo o que você precisa para uma estadia maravilhosa",
- alert_pool:"Crianças devem estar sempre acompanhadas na piscina e na jacuzzi. Proibido mergulhar de cabeça.",
+ alert_pool:"Crianças devem ser acompanhadas o tempo todo na piscina e na jacuzzi, e não é permitido mergulhar de cabeça.",
  wifi_h:"Fique conectado",
  wifi_net:"Rede",
  wifi_pass:"Senha",
@@ -756,9 +762,9 @@ pt:{
  co3:"Deixe o ar-condicionado em [[78°F]] e desligue luzes e TVs",
  co4:"Feche e tranque todas as portas e janelas, inclusive a da piscina",
  rules_h:"Regras da casa",
- r2:"Proibido fumar ou usar vape dentro da casa e na área da piscina.",
- r3:"Horário de silêncio das 22h às 7h, conforme as regras do resort.",
- r5:"Por favor, cuidem da nossa casa como se fosse de vocês e nos avisem logo se algo quebrar.",
+ r2:"Não é permitido fumar ou usar vape dentro da casa nem na área da piscina.",
+ r3:"O horário de silêncio é respeitado das 22h às 7h, conforme as regras do resort.",
+ r5:"Nossa casa deve ser tratada como se fosse sua, e qualquer dano deve ser comunicado a nós imediatamente.",
  house_h:"Como tudo funciona",
  h_pool:"Aquecimento da piscina e jacuzzi",
  h_pool_t:"O aquecimento da piscina custa $35 por dia (mínimo de 2 dias). Não ligue o aquecedor por conta própria: fale com o administrador e ele cuida disso.",
@@ -884,16 +890,17 @@ pt:{
  rg_pool:"Piscina e jacuzzi",
  rg_game:"Sala de jogos",
  rg_themed:"Quartos temáticos",
- rr_parties:"Proibido festas ou eventos.",
+ rr_parties:"Não são permitidas festas ou eventos.",
  rr_pets:"Não são permitidos animais de estimação.",
- rr_trash:"Por favor, leve os sacos de lixo para as lixeiras todos os dias.",
- rr_tv:"Por favor, não retire as TVs das paredes.",
- rr_net:"Feche a cerca de proteção infantil da piscina depois de cada uso.",
- rr_heater:"Por favor, não ligue o aquecedor da piscina por conta própria. Fale com o administrador e ele cuida disso.",
- rr_controllers:"Devolva os controles do Nintendo Switch ao carregador depois de jogar.",
- rr_locker:"Por favor, não tente abrir o armário do Nintendo Switch.",
- rr_walls:"Por favor, não retire os personagens nem a decoração das paredes.",
- rr_slides:"Os escorregadores são só para crianças. Adultos, por favor não usem."
+ rr_trash:"Os sacos de lixo devem ser levados para as lixeiras todos os dias.",
+ rr_tv:"As TVs não devem ser retiradas das paredes.",
+ rr_net:"A cerca de proteção infantil deve ser fechada depois de cada uso da piscina.",
+ rr_heater:"O aquecedor da piscina só deve ser ligado pelo administrador, que pode ser contatado a qualquer momento.",
+ rr_controllers:"Os controles do Nintendo Switch devem ser devolvidos ao carregador depois de jogar.",
+ rr_locker:"O armário do Nintendo Switch não deve ser aberto.",
+ rr_walls:"Os personagens e a decoração não devem ser retirados das paredes.",
+ rr_slides:"Os escorregadores são só para crianças e não devem ser usados por adultos.",
+ rg_golden:"A regra de ouro"
 },
 fr:{
  nav_wifi:"Wi‑Fi",
@@ -908,7 +915,7 @@ fr:{
  kicker2:"Orlando, Floride",
  title:"Guide du Voyageur",
  tagline:"Tout ce qu’il vous faut pour un séjour merveilleux",
- alert_pool:"Les enfants doivent être surveillés en permanence autour de la piscine et du jacuzzi. Plongeons interdits.",
+ alert_pool:"Les enfants doivent être surveillés en permanence autour de la piscine et du jacuzzi, et les plongeons ne sont pas autorisés.",
  wifi_h:"Restez connecté",
  wifi_net:"Réseau",
  wifi_pass:"Mot de passe",
@@ -924,9 +931,9 @@ fr:{
  co3:"Réglez la climatisation sur [[78°F]] et éteignez lumières et télévisions",
  co4:"Fermez à clé toutes les portes et fenêtres, y compris celle de la piscine",
  rules_h:"Règlement intérieur",
- r2:"Interdiction de fumer ou de vapoter dans la maison et sur la terrasse de la piscine.",
- r3:"Heures de calme de 22 h à 7 h, selon le règlement de la résidence.",
- r5:"Merci de prendre soin de notre maison comme de la vôtre et de nous prévenir rapidement en cas de casse.",
+ r2:"Il n’est pas permis de fumer ou de vapoter dans la maison ni sur la terrasse de la piscine.",
+ r3:"Les heures de calme sont respectées de 22 h à 7 h, selon le règlement de la résidence.",
+ r5:"Notre maison doit être traitée comme la vôtre, et toute casse doit nous être signalée immédiatement.",
  house_h:"Mode d’emploi",
  h_pool:"Chauffage piscine et jacuzzi",
  h_pool_t:"Le chauffage de la piscine coûte 35 $ par jour (2 jours minimum). Ne l’allumez pas vous-même : contactez le gestionnaire, il s’en occupera.",
@@ -1052,16 +1059,17 @@ fr:{
  rg_pool:"Piscine et jacuzzi",
  rg_game:"Salle de jeux",
  rg_themed:"Chambres à thème",
- rr_parties:"Fêtes et événements interdits.",
+ rr_parties:"Les fêtes et événements ne sont pas autorisés.",
  rr_pets:"Les animaux ne sont pas acceptés.",
- rr_trash:"Merci de sortir les sacs poubelle dans les conteneurs chaque jour.",
- rr_tv:"Merci de ne pas décrocher les télévisions des murs.",
- rr_net:"Refermez la barrière de sécurité enfants de la piscine après chaque utilisation.",
- rr_heater:"Merci de ne pas allumer vous-même le chauffage de la piscine. Contactez le gestionnaire, il s’en occupera.",
- rr_controllers:"Remettez les manettes de la Nintendo Switch sur le chargeur après avoir joué.",
- rr_locker:"Merci de ne pas essayer d’ouvrir le casier de la Nintendo Switch.",
- rr_walls:"Merci de ne pas retirer les personnages ni les décorations des murs.",
- rr_slides:"Les toboggans sont réservés aux enfants. Adultes, merci de ne pas les utiliser."
+ rr_trash:"Les sacs poubelle doivent être sortis dans les conteneurs chaque jour.",
+ rr_tv:"Les télévisions ne doivent pas être décrochées des murs.",
+ rr_net:"La barrière de sécurité enfants doit être refermée après chaque utilisation de la piscine.",
+ rr_heater:"Le chauffage de la piscine ne doit être allumé que par le gestionnaire, qui peut être contacté à tout moment.",
+ rr_controllers:"Les manettes de la Nintendo Switch doivent être remises sur le chargeur après avoir joué.",
+ rr_locker:"Le casier de la Nintendo Switch ne doit pas être ouvert.",
+ rr_walls:"Les personnages et décorations ne doivent pas être retirés des murs.",
+ rr_slides:"Les toboggans sont réservés aux enfants et ne doivent pas être utilisés par les adultes.",
+ rg_golden:"La règle d’or"
 }};
 const HOME = { lat: 28.2525, lon: -81.6420 }; // Windsor Island Resort, Davenport FL
 const IOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
