@@ -81,6 +81,9 @@
 
   .cohead{display:flex; justify-content:space-between; align-items:baseline}
   .coprog{font:600 10.5px/1 var(--sans); letter-spacing:.12em; color:var(--gold); text-transform:uppercase}
+  #rules h3{color:var(--gold); border-bottom:1px solid var(--line); padding-bottom:6px; margin:18px 0 4px}
+  #rules h3:first-of-type{margin-top:6px}
+  .rl{font-size:14.5px; margin:6px 0 4px} .rl li{margin:6px 0}
   .check{list-style:none; padding:0; margin:6px 0 14px; border-top:1px solid var(--line)}
   .check li{margin:0; border-bottom:1px solid var(--line)}
   .check label{display:flex; gap:10px; align-items:flex-start; padding:8px 2px; font-size:13.5px; line-height:1.45; cursor:pointer; -webkit-tap-highlight-color:transparent}
@@ -309,7 +312,14 @@
 
   <section id="rules">
     <div class="sk" data-t="nav_rules"></div><h2 data-t="rules_h"></h2>
-    <ul><li data-t="alert_pool"></li><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li><li data-t="r5"></li><li data-t="r6"></li></ul>
+    <h3 data-t="rg_general"></h3>
+    <ul class="rl"><li data-t="rr_parties"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="rr_pets"></li><li data-t="rr_trash"></li><li data-t="rr_tv"></li><li data-t="r5"></li></ul>
+    <h3 data-t="rg_pool"></h3>
+    <ul class="rl"><li data-t="alert_pool"></li><li data-t="rr_net"></li><li data-t="rr_heater"></li></ul>
+    <h3 data-t="rg_game"></h3>
+    <ul class="rl"><li data-t="rr_controllers"></li><li data-t="rr_locker"></li></ul>
+    <h3 data-t="rg_themed"></h3>
+    <ul class="rl"><li data-t="rr_walls"></li><li data-t="rr_slides"></li></ul>
   </section>
 
   <section id="house">
@@ -394,7 +404,7 @@ en:{
  kicker2:"Orlando, Florida",
  title:"Guest Guide",
  tagline:"Everything you need for a wonderful stay",
- alert_pool:"<b>Pool safety:</b> children must be supervised at all times around the pool and spa. No diving.",
+ alert_pool:"Children must be supervised at all times around the pool and hot tub. No diving.",
  wifi_h:"Stay connected",
  wifi_net:"Network",
  wifi_pass:"Password",
@@ -410,15 +420,12 @@ en:{
  co3:"Set the AC to [[78°F]] and turn off lights and TVs",
  co4:"Close and lock all doors and windows, including the pool door",
  rules_h:"House rules",
- r1:"Maximum <b>16 guests</b>. No parties or events.",
  r2:"No smoking or vaping inside the house or on the pool deck.",
  r3:"Quiet hours 10 PM – 7 AM, as required by the resort.",
- r4:"Pets: [[allowed / not allowed]]",
  r5:"Please treat our home as your own, and let us know right away if anything breaks.",
- r6:"[[Other rules that matter most]]",
  house_h:"How things work",
- h_pool:"Pool & spa heat",
- h_pool_t:"Pool heat is available for $35 per day (2‑day minimum). [[How to request it and how long it takes to warm up]]",
+ h_pool:"Pool & hot tub heat",
+ h_pool_t:"Pool heat is available for $35 per day (2‑day minimum). Please don’t turn the heater on yourself: contact the property manager and they’ll set it up.",
  h_ac:"Air conditioning",
  h_ac_t:"[[Thermostat locations and tips. Keep doors closed while the AC is on.]]",
  h_tv:"TVs & streaming",
@@ -491,7 +498,7 @@ en:{
  swipe:"Swipe for more →",
  ph_living:"Living room",
  ph_kitchen:"Kitchen",
- ph_pool:"Private pool & spa",
+ ph_pool:"Private pool & hot tub",
  ph_theater:"Home theater",
  ph_game:"Game room",
  ph_kids1:"Kids’ themed room",
@@ -536,7 +543,21 @@ en:{
  rev_house_k:"The house · hosted by us",
  rev_house_p:"Rate the home itself: cleanliness, comfort, the themed rooms, the private pool and how we hosted you. If we earned it, a 5‑star review means the world to us.",
  rev_resort_k:"The resort · Windsor Island",
- rev_resort_p:"Rate the shared resort on Google Maps: the clubhouse, pools, water slides, lazy river and the gate check‑in."
+ rev_resort_p:"Rate the shared resort on Google Maps: the clubhouse, pools, water slides, lazy river and the gate check‑in.",
+ rg_general:"General",
+ rg_pool:"Pool & hot tub",
+ rg_game:"Game room",
+ rg_themed:"Themed rooms",
+ rr_parties:"No parties or events.",
+ rr_pets:"Pets are not allowed.",
+ rr_trash:"Please take the trash bags out to the bins every day.",
+ rr_tv:"Please don’t remove the TVs from the walls.",
+ rr_net:"Close the child safety fence around the pool after each use.",
+ rr_heater:"Please don’t turn on the pool heater yourself. Contact the property manager and they’ll set it up.",
+ rr_controllers:"Return the Nintendo Switch controllers to the charger after playing.",
+ rr_locker:"Please don’t try to open the Nintendo Switch locker.",
+ rr_walls:"Please don’t remove the characters or decorations from the walls.",
+ rr_slides:"The slides are for kids only. Adults, please don’t use them."
 },
 es:{
  nav_wifi:"Wi‑Fi",
@@ -551,7 +572,7 @@ es:{
  kicker2:"Orlando, Florida",
  title:"Guía del Huésped",
  tagline:"Todo lo que necesita para una estancia maravillosa",
- alert_pool:"<b>Seguridad en la piscina:</b> los niños deben estar siempre supervisados en la piscina y el jacuzzi. Prohibido tirarse de cabeza.",
+ alert_pool:"Los niños deben estar siempre supervisados en la piscina y el jacuzzi. Prohibido tirarse de cabeza.",
  wifi_h:"Manténgase conectado",
  wifi_net:"Red",
  wifi_pass:"Contraseña",
@@ -567,15 +588,12 @@ es:{
  co3:"Ponga el aire acondicionado en [[78°F]] y apague luces y televisores",
  co4:"Cierre con llave todas las puertas y ventanas, incluida la de la piscina",
  rules_h:"Normas de la casa",
- r1:"Máximo <b>16 huéspedes</b>. No se permiten fiestas ni eventos.",
  r2:"Prohibido fumar o vapear dentro de la casa y en la zona de la piscina.",
  r3:"Horario de silencio de 22:00 a 7:00, según las normas del resort.",
- r4:"Mascotas: [[permitidas / no permitidas]]",
  r5:"Por favor, cuiden nuestra casa como si fuera suya y avísennos enseguida si algo se rompe.",
- r6:"[[Otras normas importantes]]",
  house_h:"Cómo funciona todo",
  h_pool:"Calefacción de piscina y jacuzzi",
- h_pool_t:"La calefacción de la piscina cuesta $35 por día (mínimo 2 días). [[Cómo solicitarla y cuánto tarda en calentar]]",
+ h_pool_t:"La calefacción de la piscina cuesta $35 por día (mínimo 2 días). No la encienda usted mismo: contacte al administrador y él se encargará.",
  h_ac:"Aire acondicionado",
  h_ac_t:"[[Ubicación de los termostatos y consejos. Mantenga las puertas cerradas con el aire encendido.]]",
  h_tv:"Televisores y streaming",
@@ -693,7 +711,21 @@ es:{
  rev_house_k:"La casa · anfitriones: nosotros",
  rev_house_p:"Evalúe la casa: limpieza, comodidad, las habitaciones temáticas, la piscina privada y nuestra atención. Si lo merecemos, una reseña de 5 estrellas significa muchísimo para nosotros.",
  rev_resort_k:"El resort · Windsor Island",
- rev_resort_p:"Evalúe el resort en Google Maps: el club, las piscinas, los toboganes, el río lento y la entrada en la caseta."
+ rev_resort_p:"Evalúe el resort en Google Maps: el club, las piscinas, los toboganes, el río lento y la entrada en la caseta.",
+ rg_general:"Generales",
+ rg_pool:"Piscina y jacuzzi",
+ rg_game:"Sala de juegos",
+ rg_themed:"Habitaciones temáticas",
+ rr_parties:"No se permiten fiestas ni eventos.",
+ rr_pets:"No se admiten mascotas.",
+ rr_trash:"Por favor, saque las bolsas de basura a los contenedores todos los días.",
+ rr_tv:"Por favor, no retire los televisores de las paredes.",
+ rr_net:"Cierre la valla de seguridad infantil de la piscina después de cada uso.",
+ rr_heater:"Por favor, no encienda usted mismo la calefacción de la piscina. Contacte al administrador y él se encargará.",
+ rr_controllers:"Devuelva los controles de la Nintendo Switch al cargador después de jugar.",
+ rr_locker:"Por favor, no intente abrir el armario de la Nintendo Switch.",
+ rr_walls:"Por favor, no retire los personajes ni la decoración de las paredes.",
+ rr_slides:"Los toboganes son solo para niños. Adultos, por favor no los usen."
 },
 pt:{
  nav_wifi:"Wi‑Fi",
@@ -708,7 +740,7 @@ pt:{
  kicker2:"Orlando, Flórida",
  title:"Guia do Hóspede",
  tagline:"Tudo o que você precisa para uma estadia maravilhosa",
- alert_pool:"<b>Segurança na piscina:</b> crianças devem estar sempre acompanhadas na piscina e na jacuzzi. Proibido mergulhar de cabeça.",
+ alert_pool:"Crianças devem estar sempre acompanhadas na piscina e na jacuzzi. Proibido mergulhar de cabeça.",
  wifi_h:"Fique conectado",
  wifi_net:"Rede",
  wifi_pass:"Senha",
@@ -724,15 +756,12 @@ pt:{
  co3:"Deixe o ar-condicionado em [[78°F]] e desligue luzes e TVs",
  co4:"Feche e tranque todas as portas e janelas, inclusive a da piscina",
  rules_h:"Regras da casa",
- r1:"Máximo de <b>16 hóspedes</b>. Proibido festas ou eventos.",
  r2:"Proibido fumar ou usar vape dentro da casa e na área da piscina.",
  r3:"Horário de silêncio das 22h às 7h, conforme as regras do resort.",
- r4:"Animais: [[permitidos / não permitidos]]",
  r5:"Por favor, cuidem da nossa casa como se fosse de vocês e nos avisem logo se algo quebrar.",
- r6:"[[Outras regras importantes]]",
  house_h:"Como tudo funciona",
  h_pool:"Aquecimento da piscina e jacuzzi",
- h_pool_t:"O aquecimento da piscina custa $35 por dia (mínimo de 2 dias). [[Como solicitar e quanto tempo leva para aquecer]]",
+ h_pool_t:"O aquecimento da piscina custa $35 por dia (mínimo de 2 dias). Não ligue o aquecedor por conta própria: fale com o administrador e ele cuida disso.",
  h_ac:"Ar-condicionado",
  h_ac_t:"[[Onde ficam os termostatos e dicas. Mantenha as portas fechadas com o ar ligado.]]",
  h_tv:"TVs e streaming",
@@ -850,7 +879,21 @@ pt:{
  rev_house_k:"A casa · anfitriões: nós",
  rev_house_p:"Avalie a casa: limpeza, conforto, os quartos temáticos, a piscina privativa e o nosso atendimento. Se merecermos, uma avaliação 5 estrelas significa muito para nós.",
  rev_resort_k:"O resort · Windsor Island",
- rev_resort_p:"Avalie o resort no Google Maps: o clube, as piscinas, os toboáguas, o rio lento e a entrada na portaria."
+ rev_resort_p:"Avalie o resort no Google Maps: o clube, as piscinas, os toboáguas, o rio lento e a entrada na portaria.",
+ rg_general:"Gerais",
+ rg_pool:"Piscina e jacuzzi",
+ rg_game:"Sala de jogos",
+ rg_themed:"Quartos temáticos",
+ rr_parties:"Proibido festas ou eventos.",
+ rr_pets:"Não são permitidos animais de estimação.",
+ rr_trash:"Por favor, leve os sacos de lixo para as lixeiras todos os dias.",
+ rr_tv:"Por favor, não retire as TVs das paredes.",
+ rr_net:"Feche a cerca de proteção infantil da piscina depois de cada uso.",
+ rr_heater:"Por favor, não ligue o aquecedor da piscina por conta própria. Fale com o administrador e ele cuida disso.",
+ rr_controllers:"Devolva os controles do Nintendo Switch ao carregador depois de jogar.",
+ rr_locker:"Por favor, não tente abrir o armário do Nintendo Switch.",
+ rr_walls:"Por favor, não retire os personagens nem a decoração das paredes.",
+ rr_slides:"Os escorregadores são só para crianças. Adultos, por favor não usem."
 },
 fr:{
  nav_wifi:"Wi‑Fi",
@@ -865,7 +908,7 @@ fr:{
  kicker2:"Orlando, Floride",
  title:"Guide du Voyageur",
  tagline:"Tout ce qu’il vous faut pour un séjour merveilleux",
- alert_pool:"<b>Sécurité piscine :</b> les enfants doivent être surveillés en permanence autour de la piscine et du spa. Plongeons interdits.",
+ alert_pool:"Les enfants doivent être surveillés en permanence autour de la piscine et du jacuzzi. Plongeons interdits.",
  wifi_h:"Restez connecté",
  wifi_net:"Réseau",
  wifi_pass:"Mot de passe",
@@ -881,15 +924,12 @@ fr:{
  co3:"Réglez la climatisation sur [[78°F]] et éteignez lumières et télévisions",
  co4:"Fermez à clé toutes les portes et fenêtres, y compris celle de la piscine",
  rules_h:"Règlement intérieur",
- r1:"<b>16 voyageurs</b> maximum. Fêtes et événements interdits.",
  r2:"Interdiction de fumer ou de vapoter dans la maison et sur la terrasse de la piscine.",
  r3:"Heures de calme de 22 h à 7 h, selon le règlement de la résidence.",
- r4:"Animaux : [[acceptés / non acceptés]]",
  r5:"Merci de prendre soin de notre maison comme de la vôtre et de nous prévenir rapidement en cas de casse.",
- r6:"[[Autres règles importantes]]",
  house_h:"Mode d’emploi",
- h_pool:"Chauffage piscine et spa",
- h_pool_t:"Le chauffage de la piscine coûte 35 $ par jour (2 jours minimum). [[Comment le demander et délai de chauffe]]",
+ h_pool:"Chauffage piscine et jacuzzi",
+ h_pool_t:"Le chauffage de la piscine coûte 35 $ par jour (2 jours minimum). Ne l’allumez pas vous-même : contactez le gestionnaire, il s’en occupera.",
  h_ac:"Climatisation",
  h_ac_t:"[[Emplacement des thermostats et conseils. Gardez les portes fermées quand la climatisation fonctionne.]]",
  h_tv:"Télévisions et streaming",
@@ -962,7 +1002,7 @@ fr:{
  swipe:"Faites glisser pour voir plus →",
  ph_living:"Salon",
  ph_kitchen:"Cuisine",
- ph_pool:"Piscine et spa privés",
+ ph_pool:"Piscine et jacuzzi privés",
  ph_theater:"Salle de cinéma",
  ph_game:"Salle de jeux",
  ph_kids1:"Chambre d’enfants à thème",
@@ -1007,7 +1047,21 @@ fr:{
  rev_house_k:"La maison · vos hôtes",
  rev_house_p:"Notez la maison : propreté, confort, chambres à thème, piscine privée et notre accueil. Si nous l’avons mérité, un avis 5 étoiles compte énormément pour nous.",
  rev_resort_k:"La résidence · Windsor Island",
- rev_resort_p:"Notez la résidence sur Google Maps : club-house, piscines, toboggans, rivière lente et accueil au portail."
+ rev_resort_p:"Notez la résidence sur Google Maps : club-house, piscines, toboggans, rivière lente et accueil au portail.",
+ rg_general:"Général",
+ rg_pool:"Piscine et jacuzzi",
+ rg_game:"Salle de jeux",
+ rg_themed:"Chambres à thème",
+ rr_parties:"Fêtes et événements interdits.",
+ rr_pets:"Les animaux ne sont pas acceptés.",
+ rr_trash:"Merci de sortir les sacs poubelle dans les conteneurs chaque jour.",
+ rr_tv:"Merci de ne pas décrocher les télévisions des murs.",
+ rr_net:"Refermez la barrière de sécurité enfants de la piscine après chaque utilisation.",
+ rr_heater:"Merci de ne pas allumer vous-même le chauffage de la piscine. Contactez le gestionnaire, il s’en occupera.",
+ rr_controllers:"Remettez les manettes de la Nintendo Switch sur le chargeur après avoir joué.",
+ rr_locker:"Merci de ne pas essayer d’ouvrir le casier de la Nintendo Switch.",
+ rr_walls:"Merci de ne pas retirer les personnages ni les décorations des murs.",
+ rr_slides:"Les toboggans sont réservés aux enfants. Adultes, merci de ne pas les utiliser."
 }};
 const HOME = { lat: 28.2525, lon: -81.6420 }; // Windsor Island Resort, Davenport FL
 const IOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
