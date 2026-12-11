@@ -152,7 +152,15 @@
   .wqrbox.open{display:block}
   .wqr{width:180px; height:180px; display:block; margin:0 auto 10px}
   .wqrbox p{font-size:13px; color:var(--muted); margin:0}
-  .btn.wa{background:transparent; color:var(--ink)}
+  .pw{border-top:1px solid var(--line); padding:11px 0 14px}
+  .pw .k{display:block; font:600 10.5px/1.4 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--muted); margin-bottom:6px}
+  .pwline{display:flex; align-items:center; justify-content:space-between; gap:10px; background:var(--bg); border:1px solid var(--line); padding:8px 8px 8px 14px}
+  .pwval{font:600 22px/1.2 var(--serif); letter-spacing:.03em; -webkit-user-select:all; user-select:all; word-break:break-all}
+  .copybtn{appearance:none; flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; border:1px solid var(--ink); background:#fff; color:var(--ink);
+           font:600 10px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; padding:8px 10px; min-height:34px; cursor:pointer}
+  .copybtn svg{width:13px; height:13px}
+  .qrlink{text-align:center; font-size:12.5px; margin:0 0 8px}
+  .qrlink a{color:var(--muted)}
   .ph{color:var(--muted); font-style:italic; border-bottom:1px dashed var(--gold-soft)}
   footer{text-align:center; padding:8px 20px calc(36px + env(safe-area-inset-bottom))}
   footer p{font:italic 500 19px/1.4 var(--serif); margin:0}
@@ -229,17 +237,16 @@
   <section id="wifi">
     <div class="sk" data-t="nav_wifi"></div><h2 data-t="wifi_h"></h2>
     <div class="kv"><span class="k" data-t="wifi_net"></span><span class="v" id="wifi-name">MasterVacationHomes</span></div>
-    <div class="kv"><span class="k" data-t="wifi_pass"></span><span class="v big" id="wifi-pass">welcometoorlando</span></div>
-    <div class="btns"><button class="btn" onclick="copyText('wifi-pass','copied_pass')" data-t="copy_pass"></button></div>
-    <h3 data-t="share_h"></h3>
-    <div class="btns">
-      <button class="btn ghost" id="share-native" hidden onclick="shareWifi()" data-t="share"></button>
-      <a class="btn ghost" id="share-sms" data-t="share_sms"></a>
-      <a class="btn ghost" id="share-wa" target="_blank" rel="noopener">WhatsApp</a>
-      <button class="btn ghost" onclick="document.getElementById('wqrbox').classList.toggle('open')" data-t="show_qr"></button>
+    <div class="pw">
+      <span class="k" data-t="wifi_pass"></span>
+      <div class="pwline"><span class="pwval" id="wifi-pass">welcometoorlando</span>
+        <button class="copybtn" onclick="copyText('wifi-pass','copied_pass')" aria-label="Copy password"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="1.5"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></svg><span data-t="copy"></span></button>
+      </div>
     </div>
-    <div class="wqrbox" id="wqrbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 264" class="wqr" role="img" aria-label="Wi-Fi QR"><path transform="scale(8)" class="qrline" stroke="#0e3b43" d="M0 0.5h7m1 0h3m1 0h1m1 0h5m2 0h1m4 0h7m-33 1h1m5 0h1m2 0h4m3 0h4m1 0h2m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m4 0h3m3 0h2m2 0h1m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m2 0h1m5 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m3 0h1m3 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h3m1 0h2m2 0h4m2 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h4m2 0h6m1 0h1m2 0h1m-25 1h1m3 0h1m1 0h4m1 0h2m4 0h1m2 0h4m1 0h5m2 0h1m-32 1h1m2 0h2m2 0h1m1 0h2m1 0h4m1 0h1m4 0h2m1 0h2m4 0h1m-33 1h1m1 0h6m2 0h1m4 0h3m4 0h3m2 0h1m3 0h1m-32 1h2m3 0h1m3 0h1m4 0h4m1 0h4m2 0h3m3 0h2m-32 1h2m2 0h2m3 0h1m1 0h4m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m-31 1h2m2 0h1m2 0h3m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h3m-32 1h1m3 0h2m1 0h2m4 0h1m1 0h2m2 0h4m1 0h1m1 0h3m1 0h1m-32 1h3m2 0h1m3 0h1m1 0h1m1 0h1m3 0h5m1 0h4m2 0h1m1 0h2m-32 1h2m3 0h2m2 0h2m1 0h3m1 0h1m3 0h2m3 0h4m2 0h1m-33 1h1m2 0h1m3 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m3 0h1m2 0h2m-29 1h1m1 0h3m3 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h8m-31 1h5m2 0h2m1 0h2m1 0h2m4 0h1m1 0h2m2 0h2m1 0h1m2 0h2m-33 1h2m1 0h5m2 0h2m3 0h2m2 0h5m2 0h1m1 0h1m1 0h3m-33 1h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m3 0h1m4 0h1m1 0h1m1 0h1m4 0h1m-31 1h2m1 0h2m1 0h2m1 0h1m1 0h3m1 0h2m3 0h3m3 0h4m-28 1h1m3 0h3m1 0h2m1 0h3m2 0h2m1 0h2m3 0h1m2 0h1m-32 1h2m1 0h2m1 0h1m2 0h1m4 0h1m2 0h1m1 0h1m1 0h2m1 0h6m2 0h1m-25 1h1m2 0h3m1 0h2m1 0h1m3 0h3m3 0h1m-29 1h7m1 0h1m2 0h1m3 0h1m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1m2 0h1m-32 1h1m5 0h1m2 0h1m2 0h3m2 0h2m1 0h2m1 0h2m3 0h2m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m2 0h5m1 0h6m2 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h2m5 0h2m1 0h2m1 0h2m-31 1h1m1 0h3m1 0h1m9 0h2m3 0h1m1 0h1m4 0h1m1 0h1m-31 1h1m5 0h1m2 0h1m7 0h11m-28 1h7m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h5m1 0h1m1 0h1m3 0h1"/></svg>
-<p data-t="qr_note"></p></div>
+    <div class="sharerow"><button class="sharebtn" onclick="shareWifi()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="share_info"></span></button></div>
+    <p class="sharehint" data-t="share_hint_wifi"></p>
+    <p class="qrlink"><a href="#" onclick="document.getElementById('wqrbox').classList.toggle('open');return false" data-t="show_qr"></a></p>
+    <div class="wqrbox" id="wqrbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 264" class="wqr" role="img" aria-label="Wi-Fi QR"><path transform="scale(8)" class="qrline" stroke="#0e3b43" d="M0 0.5h7m1 0h3m1 0h1m1 0h5m2 0h1m4 0h7m-33 1h1m5 0h1m2 0h4m3 0h4m1 0h2m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m4 0h3m3 0h2m2 0h1m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m2 0h1m5 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m3 0h1m3 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h3m1 0h2m2 0h4m2 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h4m2 0h6m1 0h1m2 0h1m-25 1h1m3 0h1m1 0h4m1 0h2m4 0h1m2 0h4m1 0h5m2 0h1m-32 1h1m2 0h2m2 0h1m1 0h2m1 0h4m1 0h1m4 0h2m1 0h2m4 0h1m-33 1h1m1 0h6m2 0h1m4 0h3m4 0h3m2 0h1m3 0h1m-32 1h2m3 0h1m3 0h1m4 0h4m1 0h4m2 0h3m3 0h2m-32 1h2m2 0h2m3 0h1m1 0h4m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m-31 1h2m2 0h1m2 0h3m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h3m-32 1h1m3 0h2m1 0h2m4 0h1m1 0h2m2 0h4m1 0h1m1 0h3m1 0h1m-32 1h3m2 0h1m3 0h1m1 0h1m1 0h1m3 0h5m1 0h4m2 0h1m1 0h2m-32 1h2m3 0h2m2 0h2m1 0h3m1 0h1m3 0h2m3 0h4m2 0h1m-33 1h1m2 0h1m3 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m3 0h1m2 0h2m-29 1h1m1 0h3m3 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h8m-31 1h5m2 0h2m1 0h2m1 0h2m4 0h1m1 0h2m2 0h2m1 0h1m2 0h2m-33 1h2m1 0h5m2 0h2m3 0h2m2 0h5m2 0h1m1 0h1m1 0h3m-33 1h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m3 0h1m4 0h1m1 0h1m1 0h1m4 0h1m-31 1h2m1 0h2m1 0h2m1 0h1m1 0h3m1 0h2m3 0h3m3 0h4m-28 1h1m3 0h3m1 0h2m1 0h3m2 0h2m1 0h2m3 0h1m2 0h1m-32 1h2m1 0h2m1 0h1m2 0h1m4 0h1m2 0h1m1 0h1m1 0h2m1 0h6m2 0h1m-25 1h1m2 0h3m1 0h2m1 0h1m3 0h3m3 0h1m-29 1h7m1 0h1m2 0h1m3 0h1m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1m2 0h1m-32 1h1m5 0h1m2 0h1m2 0h3m2 0h2m1 0h2m1 0h2m3 0h2m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m2 0h5m1 0h6m2 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h2m5 0h2m1 0h2m1 0h2m-31 1h1m1 0h3m1 0h1m9 0h2m3 0h1m1 0h1m4 0h1m1 0h1m-31 1h1m5 0h1m2 0h1m7 0h11m-28 1h7m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h5m1 0h1m1 0h1m3 0h1"/></svg><p data-t="qr_note"></p></div>
   </section>
 
   <section id="stay">
@@ -344,7 +351,6 @@ en:{
  wifi_h:"Stay connected",
  wifi_net:"Network",
  wifi_pass:"Password",
- copy_pass:"Copy password",
  copied_pass:"Password copied",
  stay_h:"Arrival & departure",
  checkin:"Check‑in from",
@@ -410,10 +416,7 @@ en:{
  wx_park:"Park day",
  wx_resort:"Resort day",
  wx_house:"House day",
- share_h:"Share the Wi‑Fi",
- share:"Share…",
- share_sms:"Message",
- show_qr:"Wi‑Fi QR code",
+ show_qr:"Show a Wi‑Fi QR code for friends to scan",
  qr_note:"Friends can point their phone camera at this code to join the network automatically.",
  share_text:"Wi‑Fi at our Orlando vacation home\nNetwork: MasterVacationHomes\nPassword: welcometoorlando",
  rs1:"Resort pool with waterslide, lazy river, pool bar and cabanas",
@@ -469,7 +472,10 @@ en:{
  tap_photo:"Tap a photo to see it larger",
  ph_dining:"Dining room",
  ph_lanai:"Covered lanai",
- ph_kids3:"Twin room"
+ ph_kids3:"Twin room",
+ copy:"Copy",
+ copied_wifi:"Wi‑Fi details copied",
+ share_hint_wifi:"Send the network and password by iMessage, WhatsApp or AirDrop"
 },
 es:{
  nav_wifi:"Wi‑Fi",
@@ -488,7 +494,6 @@ es:{
  wifi_h:"Manténgase conectado",
  wifi_net:"Red",
  wifi_pass:"Contraseña",
- copy_pass:"Copiar contraseña",
  copied_pass:"Contraseña copiada",
  stay_h:"Llegada y salida",
  checkin:"Entrada desde",
@@ -554,10 +559,7 @@ es:{
  wx_park:"Día de parque",
  wx_resort:"Día de resort",
  wx_house:"Día en casa",
- share_h:"Compartir el Wi‑Fi",
- share:"Compartir…",
- share_sms:"Mensaje",
- show_qr:"Código QR del Wi‑Fi",
+ show_qr:"Mostrar un código QR del Wi‑Fi para escanear",
  qr_note:"Sus acompañantes pueden apuntar la cámara del teléfono a este código para conectarse automáticamente.",
  share_text:"Wi‑Fi de nuestra casa de vacaciones en Orlando\nRed: MasterVacationHomes\nContraseña: welcometoorlando",
  rs1:"Piscina con tobogán, río lento, bar y cabañas",
@@ -613,7 +615,10 @@ es:{
  tap_photo:"Toque una foto para verla más grande",
  ph_dining:"Comedor",
  ph_lanai:"Terraza cubierta",
- ph_kids3:"Habitación doble"
+ ph_kids3:"Habitación doble",
+ copy:"Copiar",
+ copied_wifi:"Datos del Wi‑Fi copiados",
+ share_hint_wifi:"Envíe la red y la contraseña por iMessage, WhatsApp o AirDrop"
 },
 pt:{
  nav_wifi:"Wi‑Fi",
@@ -632,7 +637,6 @@ pt:{
  wifi_h:"Fique conectado",
  wifi_net:"Rede",
  wifi_pass:"Senha",
- copy_pass:"Copiar senha",
  copied_pass:"Senha copiada",
  stay_h:"Chegada e saída",
  checkin:"Check‑in a partir de",
@@ -698,10 +702,7 @@ pt:{
  wx_park:"Dia de parque",
  wx_resort:"Dia no resort",
  wx_house:"Dia em casa",
- share_h:"Compartilhar o Wi‑Fi",
- share:"Compartilhar…",
- share_sms:"Mensagem",
- show_qr:"QR code do Wi‑Fi",
+ show_qr:"Mostrar um QR code do Wi‑Fi para escanear",
  qr_note:"Quem estiver com você pode apontar a câmera do celular para este código e conectar automaticamente.",
  share_text:"Wi‑Fi da nossa casa de férias em Orlando\nRede: MasterVacationHomes\nSenha: welcometoorlando",
  rs1:"Piscina com tobogã, rio lento, bar e cabanas",
@@ -757,7 +758,10 @@ pt:{
  tap_photo:"Toque em uma foto para ampliar",
  ph_dining:"Sala de jantar",
  ph_lanai:"Varanda coberta",
- ph_kids3:"Quarto de solteiro"
+ ph_kids3:"Quarto de solteiro",
+ copy:"Copiar",
+ copied_wifi:"Dados do Wi‑Fi copiados",
+ share_hint_wifi:"Envie a rede e a senha por iMessage, WhatsApp ou AirDrop"
 },
 fr:{
  nav_wifi:"Wi‑Fi",
@@ -776,7 +780,6 @@ fr:{
  wifi_h:"Restez connecté",
  wifi_net:"Réseau",
  wifi_pass:"Mot de passe",
- copy_pass:"Copier le mot de passe",
  copied_pass:"Mot de passe copié",
  stay_h:"Arrivée et départ",
  checkin:"Arrivée à partir de",
@@ -842,10 +845,7 @@ fr:{
  wx_park:"Journée parc",
  wx_resort:"Journée résidence",
  wx_house:"Journée maison",
- share_h:"Partager le Wi‑Fi",
- share:"Partager…",
- share_sms:"Message",
- show_qr:"QR code Wi‑Fi",
+ show_qr:"Afficher un QR code Wi‑Fi à scanner",
  qr_note:"Vos proches peuvent pointer l’appareil photo de leur téléphone vers ce code pour se connecter automatiquement.",
  share_text:"Wi‑Fi de notre maison de vacances à Orlando\nRéseau : MasterVacationHomes\nMot de passe : welcometoorlando",
  rs1:"Piscine avec toboggan, rivière lente, bar et cabanas",
@@ -901,7 +901,10 @@ fr:{
  tap_photo:"Touchez une photo pour l’agrandir",
  ph_dining:"Salle à manger",
  ph_lanai:"Terrasse couverte",
- ph_kids3:"Chambre twin"
+ ph_kids3:"Chambre twin",
+ copy:"Copier",
+ copied_wifi:"Infos Wi‑Fi copiées",
+ share_hint_wifi:"Envoyez le réseau et le mot de passe par iMessage, WhatsApp ou AirDrop"
 }};
 const HOME = { lat: 28.2525, lon: -81.6420 }; // Windsor Island Resort, Davenport FL
 const IOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -915,9 +918,6 @@ function setLang(l){
   document.querySelectorAll("[data-t]").forEach(el => { const v = d[el.dataset.t]; if (v != null) el.innerHTML = fmt(v); });
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   document.title = d.title + " · Windsor Island";
-  const txt = encodeURIComponent(d.share_text);
-  document.getElementById("share-sms").href = "sms:" + (IOS ? "&" : "?") + "body=" + txt;
-  document.getElementById("share-wa").href = "https://wa.me/?text=" + txt;
   renderWeather();
 }
 
@@ -929,8 +929,7 @@ document.querySelectorAll("a.dir").forEach(a => {
 });
 
 /* Wi-Fi sharing */
-if (navigator.share) document.getElementById("share-native").hidden = false;
-function shareWifi(){ navigator.share({ text: T[lang].share_text }).catch(() => {}); }
+function shareWifi(){ const t = T[lang].share_text; if (navigator.share) { navigator.share({ text: t }).catch(() => {}); return; } if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast(T[lang].copied_wifi), () => {}); }
 
 /* Plan your stay (Open-Meteo forecast, no key needed) */
 const ICON = {
