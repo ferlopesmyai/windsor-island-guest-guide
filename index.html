@@ -384,6 +384,8 @@
     <details><summary data-t="h_laundry"></summary><p data-t="h_laundry_t"></p><div class="picrow"><figure><img src="photos/laundry.jpg" alt="" loading="lazy"></figure><p data-t="h_laundry_more"></p></div></details>
     <details><summary data-t="h_bbq"></summary><h4 data-t="hb_h"></h4><p data-t="hb1"></p><p class="small" data-t="hb_req"></p></details>
     <details><summary data-t="h_trash"></summary><div class="picrow"><figure><img src="photos/trash-bin.jpg" alt="" loading="lazy"><figcaption data-t="ht_c"></figcaption></figure><p data-t="h_trash_t"></p></div><p data-t="ht_bags"></p></details>
+    <div class="sharerow" style="margin-top:14px"><button class="sharebtn" onclick="sharePdf()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="share_info"></span></button></div>
+    <p class="sharehint" data-t="share_hint_house"></p>
   </section>
 
   <section id="resort">
@@ -670,7 +672,9 @@ en:{
  hb1:"Cost: $75 for the entire stay",
  hb_req:"To rent the BBQ grill, <a class=\"hl\" href=\"#help\">contact the property manager</a>.",
  ht_c:"Trash bin, in front of the garage",
- ht_bags:"<strong>Please always use trash bags.</strong> Anything thrown loose into the bin, not in a bag, won't be picked up by the collectors."
+ ht_bags:"<strong>Please always use trash bags.</strong> Anything thrown loose into the bin, not in a bag, won't be picked up by the collectors.",
+ share_hint_house:"Send this section as a PDF to your group by iMessage or WhatsApp",
+ pdf_mgr:"Property manager · Master Vacation Homes · +1 (407) 873-0226"
 },
 es:{
  nav_wifi:"Wi‑Fi",
@@ -899,7 +903,9 @@ es:{
  hb1:"Costo: $75 por toda la estadía",
  hb_req:"Para alquilar la parrilla, <a class=\"hl\" href=\"#help\">contacte al administrador</a>.",
  ht_c:"Contenedor de basura, frente al garaje",
- ht_bags:"<strong>Usen siempre bolsas de basura.</strong> Lo que se tire suelto en el contenedor, sin bolsa, no será recogido por los recolectores."
+ ht_bags:"<strong>Usen siempre bolsas de basura.</strong> Lo que se tire suelto en el contenedor, sin bolsa, no será recogido por los recolectores.",
+ share_hint_house:"Envíe esta sección en PDF a su grupo por iMessage o WhatsApp",
+ pdf_mgr:"Administrador de la propiedad · Master Vacation Homes · +1 (407) 873-0226"
 },
 pt:{
  nav_wifi:"Wi‑Fi",
@@ -1128,7 +1134,9 @@ pt:{
  hb1:"Custo: $75 pela estadia inteira",
  hb_req:"Para alugar a churrasqueira, <a class=\"hl\" href=\"#help\">fale com o administrador</a>.",
  ht_c:"Lixeira, em frente à garagem",
- ht_bags:"<strong>Usem sempre sacos de lixo.</strong> Qualquer coisa jogada solta na lixeira, fora de um saco, não será recolhida pelos coletores."
+ ht_bags:"<strong>Usem sempre sacos de lixo.</strong> Qualquer coisa jogada solta na lixeira, fora de um saco, não será recolhida pelos coletores.",
+ share_hint_house:"Envie esta seção em PDF para o seu grupo por iMessage ou WhatsApp",
+ pdf_mgr:"Administrador da casa · Master Vacation Homes · +1 (407) 873-0226"
 },
 fr:{
  nav_wifi:"Wi‑Fi",
@@ -1357,7 +1365,9 @@ fr:{
  hb1:"Coût : 75 $ pour tout le séjour",
  hb_req:"Pour louer le barbecue, <a class=\"hl\" href=\"#help\">contactez le gestionnaire</a>.",
  ht_c:"Bac à ordures, devant le garage",
- ht_bags:"<strong>Utilisez toujours des sacs-poubelle.</strong> Tout ce qui est jeté en vrac dans le bac, hors d'un sac, ne sera pas ramassé par les éboueurs."
+ ht_bags:"<strong>Utilisez toujours des sacs-poubelle.</strong> Tout ce qui est jeté en vrac dans le bac, hors d'un sac, ne sera pas ramassé par les éboueurs.",
+ share_hint_house:"Envoyez cette section en PDF à votre groupe par iMessage ou WhatsApp",
+ pdf_mgr:"Gestionnaire de la maison · Master Vacation Homes · +1 (407) 873-0226"
 }};
 const HOME = { lat: 28.2525, lon: -81.6420 }; // Windsor Island Resort, Davenport FL
 const IOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -1373,6 +1383,7 @@ function setLang(l){
   document.title = d.title + " · Windsor Island";
   renderWeather();
   if (document.getElementById("coprog")) coUpdate();
+  if (window.__pdfNear) prefetchPdf(l);
 }
 
 /* Maps: Apple Maps on iPhone/iPad, Google Maps elsewhere */
@@ -1492,6 +1503,20 @@ function shareSection(id){
   if (navigator.share) { navigator.share({ text: t }).catch(() => {}); return; }
   if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast(T[lang].copied_text), () => {});
 }
+/* How things work: share a ready-made PDF (pdf/how-things-work-<lang>.pdf), fetched ahead so iOS keeps the tap */
+const PDF_FILES = {};
+function pdfName(l){ return "how-things-work-" + l + ".pdf"; }
+function prefetchPdf(l){
+  if (PDF_FILES[l]) return;
+  PDF_FILES[l] = "loading";
+  fetch("pdf/" + pdfName(l)).then(r => r.ok ? r.blob() : Promise.reject()).then(b => { PDF_FILES[l] = new File([b], "Windsor Island - " + T[l].house_h.replace(/\u2019/g, "'") + ".pdf", { type: "application/pdf" }); }).catch(() => { delete PDF_FILES[l]; });
+}
+function sharePdf(){
+  const f = PDF_FILES[lang], url = "pdf/" + pdfName(lang);
+  if (f instanceof File && navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], title: T[lang].house_h }).catch(() => {}); return; }
+  window.open(url, "_blank");
+}
+if ("IntersectionObserver" in window) new IntersectionObserver((es, ob) => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); prefetchPdf(lang); window.__pdfNear = true; } }, { rootMargin: "800px" }).observe(document.getElementById("house"));
 function toast(msg){ const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1600); }
 
 document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
