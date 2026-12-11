@@ -1546,12 +1546,10 @@ function setLang(l){
   document.querySelectorAll(".dist").forEach(el => { const mi = +el.dataset.mi; el.textContent = "≈ " + (l === "en" ? mi + " mi" : (Math.round(mi * 1.609 * 2) / 2).toLocaleString(l) + " km"); });
 }
 
-/* Maps: Apple Maps on iPhone/iPad, Google Maps elsewhere */
+/* Maps: always Google Maps (opens the Google Maps app when installed, the website otherwise) */
 document.querySelectorAll("a.dir").forEach(a => {
   const q = encodeURIComponent(a.dataset.dest);
-  if (a.dataset.near) { a.href = IOS ? "https://maps.apple.com/?q=" + q + "&sll=28.2525,-81.6420" : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(a.dataset.dest + " near 3763 Lana Ave, Davenport, FL 33897"); return; }
-  a.href = IOS ? (a.dataset.q ? "https://maps.apple.com/?q=" + q : "https://maps.apple.com/?daddr=" + q)
-               : (a.dataset.q ? "https://www.google.com/maps/search/?api=1&query=" + q : "https://www.google.com/maps/dir/?api=1&destination=" + q);
+  a.href = a.dataset.q ? "https://www.google.com/maps/search/?api=1&query=" + q : "https://www.google.com/maps/dir/?api=1&destination=" + q;
 });
 
 /* Wi-Fi sharing */
