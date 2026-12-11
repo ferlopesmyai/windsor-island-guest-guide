@@ -20,11 +20,21 @@ await p.addStyleTag({content:`
  #house h4,.picrow,.pics2 figure,.signlist li,.adlist li{break-inside:avoid}
  #house h4{break-after:avoid}
  #house p,#house li{orphans:3; widows:3}
- .pics2 img{aspect-ratio:4/3!important}
- .pics2{grid-template-columns:1fr 1fr!important; max-width:380px; gap:10px!important}
- #house summary{break-after:avoid}
- #house details>*:first-of-type{break-before:avoid}
- .picrow{grid-template-columns:96px 1fr!important}
+ /* one photo size everywhere: 150px wide, 4:3, captions the same width */
+ #house .pics2{display:grid!important; grid-template-columns:repeat(3,150px)!important; gap:14px!important; max-width:none!important; margin:6px 0 12px!important}
+ #house .picrow{display:grid!important; grid-template-columns:150px 1fr!important; gap:16px!important; align-items:start; margin:6px 0 12px!important}
+ #house .pics2 img,#house .picrow img{width:150px!important; aspect-ratio:4/3!important; object-fit:cover}
+ #house figcaption{font-size:9.5px!important; line-height:1.35!important; padding-top:4px!important; color:#55686c}
+ #house .picrow>p,#house .pics2>p{margin:0!important}
+ #house .pics2:has(.signlist){grid-template-columns:150px 1fr!important; gap:16px!important}
+ #house .pics2:has(.signlist) img{aspect-ratio:3/4!important}
+ #house .signlist{columns:2; column-gap:22px; margin:0!important; padding-left:16px!important; font-size:11px!important; line-height:1.45}
+ #house .signlist li{margin:0 0 3px!important}
+ #house p,#house li{font-size:12px!important; line-height:1.55!important}
+ #house p.small{font-size:11px!important}
+ #house details{padding-bottom:6px}
+ #house .keep{break-inside:avoid}
+ #house details:not(:first-of-type){break-inside:avoid}
  a.hl{color:inherit!important; text-decoration:none!important; border:0!important}
  .pdfhead{text-align:center; margin:0 0 18px}
  .pdfhead .k{font:600 10.5px/1.4 Montserrat,sans-serif; letter-spacing:.28em; color:#b08d57; text-transform:uppercase}
@@ -33,6 +43,10 @@ await p.addStyleTag({content:`
  .pdfhead .rule{width:60px; height:1px; background:#b08d57; margin:12px auto 0}
  .pdfmgr{margin-top:22px; padding-top:12px; border-top:1px solid #b08d57; text-align:center; font:500 11.5px/1.5 Montserrat,sans-serif; color:#0e3b43}
 `});
+// keep each photo block together with its heading and intro (e.g. pool rules heading + sign)
+await p.evaluate(()=>{document.querySelectorAll('#house h4').forEach(h=>{const g=document.createElement('div');g.className='keep';h.before(g);let n=h;const items=[h];
+  while((n=n.nextElementSibling)&&n.tagName!=='H4'&&items.length<3){items.push(n);if(n.matches('.pics2,.picrow'))break;}
+  if(items.some(x=>x.matches('.pics2,.picrow')))items.forEach(x=>g.appendChild(x));else{g.remove();}});});
 for(const l of ['en','es','pt','fr']){
   await p.evaluate(l=>{setLang(l);const d=T[l];const h=document.getElementById('house');
     h.querySelectorAll('details').forEach(x=>x.open=true);
