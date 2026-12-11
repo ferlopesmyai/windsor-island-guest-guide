@@ -4,194 +4,344 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<meta name="theme-color" content="#0f6e6e">
-<title>Guest Guide · Windsor Island House</title>
+<meta name="theme-color" content="#ffffff">
+<title>Guest Guide · Windsor Island</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --teal:#0f6e6e; --teal-2:#e6f2f1; --sand:#faf6ef; --ink:#1d2a2a; --muted:#5d6b6b;
-    --line:#e3e8e7; --alert:#b4471f; --alert-bg:#fdf0ea; --ok:#2f7d4f; --todo:#fff4c2;
-    --radius:16px;
+    --ink:#0e3b43; --gold:#b08d57; --gold-soft:#dccbb0; --paper:#ffffff; --bg:#fbf9f5;
+    --muted:#55686c; --line:#e8dfd0; --alert:#8a3b1e;
+    --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+    --sans:Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth; scroll-padding-top:64px}
-  body{margin:0; font:17px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;
-       color:var(--ink); background:var(--sand); -webkit-text-size-adjust:100%}
-  a{color:var(--teal)}
-  .hero{background:linear-gradient(160deg,#0f6e6e 0%,#1b8f86 55%,#e9b872 140%); color:#fff;
-        padding:calc(28px + env(safe-area-inset-top)) 20px 26px; text-align:center}
-  .hero img{width:96px;height:96px;object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 14px rgba(0,0,0,.2)}
-  .hero h1{margin:12px 0 4px; font-size:26px; letter-spacing:-.3px}
-  .hero p{margin:0; opacity:.92; font-size:15px}
-  nav{position:sticky; top:0; z-index:5; background:rgba(250,246,239,.94); backdrop-filter:blur(10px);
-      -webkit-backdrop-filter:blur(10px); border-bottom:1px solid var(--line);
-      display:flex; gap:8px; overflow-x:auto; padding:10px 14px; scrollbar-width:none}
-  nav::-webkit-scrollbar{display:none}
-  nav a{flex:0 0 auto; text-decoration:none; color:var(--teal); background:#fff; border:1px solid var(--line);
-        padding:7px 13px; border-radius:999px; font-size:14px; font-weight:600}
-  main{max-width:640px; margin:0 auto; padding:16px 14px 40px}
-  section{background:#fff; border-radius:var(--radius); padding:18px 18px 8px; margin:0 0 14px;
-          box-shadow:0 1px 3px rgba(0,0,0,.05); border:1px solid var(--line)}
-  h2{margin:0 0 10px; font-size:20px; display:flex; align-items:center; gap:10px}
-  h2 .ic{font-size:22px}
-  section > p:first-child{margin-top:0}
-  h3{font-size:16px; margin:14px 0 4px}
-  ul{padding-left:20px; margin:6px 0 12px} li{margin:4px 0}
-  .alert{background:var(--alert-bg); border-color:#f3cdbd}
-  .alert h2{color:var(--alert)}
-  .row{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:10px 0; border-top:1px solid var(--line)}
-  .row:first-of-type{border-top:0}
-  .row .k{color:var(--muted); font-size:14px}
-  .row .v{font-weight:600; text-align:right; word-break:break-word}
-  .btn{display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:10px 16px;
-       border-radius:12px; border:0; background:var(--teal); color:#fff; font:600 15px/1 inherit; text-decoration:none; cursor:pointer}
-  .btn.ghost{background:var(--teal-2); color:var(--teal)}
-  .btns{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 14px}
-  .big{font-size:22px; font-weight:700; letter-spacing:.3px}
-  .times{display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px}
-  .times div{background:var(--teal-2); border-radius:12px; padding:12px; text-align:center}
-  .times b{display:block; font-size:22px; color:var(--teal)}
-  .times span{font-size:13px; color:var(--muted)}
-  .check li{list-style:none; margin-left:-20px; padding-left:28px; position:relative}
-  .check li::before{content:"☐"; position:absolute; left:0; color:var(--teal); font-size:18px; line-height:1.3}
-  details{border-top:1px solid var(--line); padding:4px 0}
+  html{scroll-behavior:smooth; scroll-padding-top:104px}
+  body{margin:0; background:var(--bg); color:var(--ink); font:15.5px/1.65 var(--sans); -webkit-text-size-adjust:100%}
+  a{color:var(--ink)}
+
+  .bar{position:sticky; top:0; z-index:10; background:rgba(255,255,255,.96); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+       border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top)}
+  .langs{display:flex; justify-content:center; gap:4px; padding:10px 12px 6px}
+  .langs button{appearance:none; border:1px solid transparent; background:none; color:var(--muted); font:600 11px/1 var(--sans);
+                letter-spacing:.18em; padding:8px 11px; border-radius:2px; cursor:pointer; min-height:34px}
+  .langs button[aria-pressed="true"]{color:var(--ink); border-color:var(--gold)}
+  .toc{display:flex; gap:20px; overflow-x:auto; padding:6px 18px 11px; scrollbar-width:none}
+  .toc::-webkit-scrollbar{display:none}
+  .toc a{flex:0 0 auto; text-decoration:none; font:500 10.5px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+  @media(min-width:900px){.toc{justify-content:center}}
+
+  header{background:var(--paper); text-align:center; padding:34px 22px 30px; position:relative}
+  header .frame{position:absolute; inset:12px; border:1px solid var(--gold); pointer-events:none}
+  header .frame::after{content:""; position:absolute; inset:4px; border:1px solid var(--gold-soft)}
+  .emblem{width:46px; display:block; margin:6px auto 0}
+  .kicker{font:600 10px/1.4 var(--sans); letter-spacing:.28em; text-transform:uppercase; color:var(--gold); margin-top:12px}
+  .kicker2{font:500 9.5px/1.4 var(--sans); letter-spacing:.28em; text-transform:uppercase; color:var(--muted); margin-top:4px}
+  h1{font:500 50px/1 var(--serif); margin:12px 0 6px; letter-spacing:.01em}
+  .tag{font:italic 500 19px/1.3 var(--serif); color:var(--muted); margin:0}
+  .rule{display:flex; align-items:center; justify-content:center; gap:10px; margin:18px 0 8px}
+  .rule i{width:56px; height:1px; background:var(--gold)}
+  .rule b{width:5px; height:5px; background:var(--gold); transform:rotate(45deg)}
+
+  main{max-width:640px; margin:0 auto; padding:18px 14px 30px}
+  section{background:var(--paper); border:1px solid var(--line); padding:22px 20px 14px; margin:0 0 14px}
+  .sk{font:600 10px/1 var(--sans); letter-spacing:.24em; text-transform:uppercase; color:var(--gold)}
+  h2{font:500 30px/1.1 var(--serif); margin:6px 0 12px}
+  h3{font:600 11px/1.4 var(--sans); letter-spacing:.16em; text-transform:uppercase; margin:18px 0 6px}
+  p{margin:0 0 12px}
+  ul{margin:4px 0 14px; padding-left:18px} li{margin:5px 0} li::marker{color:var(--gold)}
+  .welcome p{font:italic 500 19px/1.5 var(--serif); text-align:center; margin:2px 0 10px}
+
+  .alert{border-color:#e7c9b9; background:#fffaf7}
+  .alert .sk{color:var(--alert)}
+
+  .kv{display:flex; justify-content:space-between; align-items:baseline; gap:14px; padding:11px 0; border-top:1px solid var(--line)}
+  .kv:first-of-type{border-top:0}
+  .kv .k{font:600 10.5px/1.4 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--muted)}
+  .kv .v{font-weight:600; text-align:right; word-break:break-word}
+  .kv .v.big{font:600 24px/1.2 var(--serif); letter-spacing:.02em}
+
+  .btn{display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:0 18px; border:1px solid var(--ink);
+       background:var(--ink); color:#fff; font:600 11px/1 var(--sans); letter-spacing:.16em; text-transform:uppercase; text-decoration:none; cursor:pointer; border-radius:0}
+  .btn.ghost{background:transparent; color:var(--ink)}
+  .btns{display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 14px}
+
+  .times{display:grid; grid-template-columns:1fr 1fr; border:1px solid var(--line); margin:4px 0 14px}
+  .times div{padding:14px 10px; text-align:center}
+  .times div+div{border-left:1px solid var(--line)}
+  .times div>span{display:block; font:600 10px/1.4 var(--sans); letter-spacing:.18em; text-transform:uppercase; color:var(--muted)}
+  .times b{display:block; font:500 28px/1.2 var(--serif); margin-top:4px}
+
+  .check{list-style:none; padding:0}
+  .check li{position:relative; padding-left:26px}
+  .check li::before{content:""; position:absolute; left:2px; top:6px; width:11px; height:11px; border:1px solid var(--gold)}
+
+  details{border-top:1px solid var(--line)}
   details:first-of-type{border-top:0}
-  summary{cursor:pointer; font-weight:600; padding:10px 0; list-style:none; display:flex; justify-content:space-between}
+  summary{list-style:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; padding:13px 0;
+          font:600 11px/1.4 var(--sans); letter-spacing:.16em; text-transform:uppercase}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+"; color:var(--teal); font-size:20px; line-height:1}
+  summary::after{content:"+"; font:400 22px/1 var(--serif); color:var(--gold)}
   details[open] summary::after{content:"–"}
-  .place{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line)}
+
+  .place{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line)}
   .place:first-of-type{border-top:0}
-  .place small{display:block; color:var(--muted)}
-  .place a{flex:0 0 auto}
-  .sos{background:#fff5f5; border-color:#f2caca}
-  .todo{background:var(--todo); border-radius:4px; padding:0 4px; font-style:normal}
-  .toast{position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(80px);
-         background:var(--ink); color:#fff; padding:10px 18px; border-radius:999px; font-size:15px; transition:transform .25s}
-  .toast.show{transform:translateX(-50%) translateY(0)}
-  footer{text-align:center; color:var(--muted); font-size:13px; padding:10px 20px 30px}
+  .place b{display:block; font:500 20px/1.2 var(--serif)}
+  .place small{display:block; color:var(--muted); font-size:13px}
+  .place .btn{flex:0 0 auto; padding:0 14px}
+
+  .ph{color:var(--muted); font-style:italic; border-bottom:1px dashed var(--gold-soft)}
+  footer{text-align:center; padding:8px 20px calc(36px + env(safe-area-inset-bottom))}
+  footer p{font:italic 500 19px/1.4 var(--serif); margin:0}
+  .toast{position:fixed; left:50%; bottom:calc(24px + env(safe-area-inset-bottom)); transform:translate(-50%,90px); background:var(--ink); color:#fff;
+         padding:11px 20px; font:600 11px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; transition:transform .25s}
+  .toast.show{transform:translate(-50%,0)}
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <img src="house.jpg" alt="The house">
-  <h1>Welcome to our home!</h1>
-  <p>Windsor Island Resort · Your guest guide</p>
+<div class="bar">
+  <div class="langs" role="group" aria-label="Language">
+    <button data-lang="en">EN</button><button data-lang="es">ES</button><button data-lang="pt">PT</button><button data-lang="fr">FR</button>
+  </div>
+  <nav class="toc">
+    <a href="#alerts" data-t="nav_alerts"></a><a href="#wifi" data-t="nav_wifi"></a><a href="#stay" data-t="nav_stay"></a>
+    <a href="#rules" data-t="nav_rules"></a><a href="#house" data-t="nav_house"></a><a href="#resort" data-t="nav_resort"></a>
+    <a href="#around" data-t="nav_around"></a><a href="#tips" data-t="nav_tips"></a><a href="#help" data-t="nav_help"></a>
+  </nav>
+</div>
+
+<header>
+  <div class="frame"></div>
+  <svg class="emblem" viewBox="0 0 64 44" fill="none" stroke="#b08d57" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+    <path d="M14 26a18 18 0 0 1 36 0"/><path d="M32 2v4M14.5 9.5l2.8 2.8M49.5 9.5l-2.8 2.8M6 26h4M54 26h4"/>
+    <path d="M4 32c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 12 0 8-3 8-3"/><path d="M10 39c4-3 8-3 12 0s8 3 12 0 8-3 12 0 8 3 8 3"/>
+  </svg>
+  <div class="kicker" data-t="kicker"></div><div class="kicker2" data-t="kicker2"></div>
+  <h1 data-t="title"></h1>
+  <p class="tag" data-t="tagline"></p>
+  <div class="rule"><i></i><b></b><i></i></div>
 </header>
 
-<nav aria-label="Sections">
-  <a href="#alerts">⚠️ Alerts</a><a href="#wifi">📶 Wi‑Fi</a><a href="#stay">🔑 Check‑in/out</a>
-  <a href="#rules">📋 Rules</a><a href="#house">🏠 The house</a><a href="#resort">🌴 Resort</a>
-  <a href="#around">🚗 Getting around</a><a href="#tips">⭐ Tips</a><a href="#help">📞 Help</a>
-</nav>
-
 <main>
-
-  <section id="welcome">
-    <p>Hi, and welcome! We're so happy you chose our home for your Orlando trip. This page has everything you need during your stay. <em class="todo">[Short personal note from Fer's family]</em></p>
-  </section>
+  <section class="welcome"><p data-t="welcome"></p></section>
 
   <section id="alerts" class="alert">
-    <h2><span class="ic">⚠️</span>Alerts</h2>
-    <ul>
-      <li><b>Pool safety:</b> children must be supervised at all times around the pool and spa. No diving.</li>
-      <li><em class="todo">[Current notices, e.g. pool heater service, resort maintenance, weather]</em></li>
-    </ul>
+    <div class="sk" data-t="nav_alerts"></div><h2 data-t="alerts_h"></h2>
+    <ul><li data-t="alert_pool"></li><li data-t="alert_now"></li></ul>
   </section>
 
   <section id="wifi">
-    <h2><span class="ic">📶</span>Wi‑Fi</h2>
-    <div class="row"><span class="k">Network</span><span class="v" id="wifi-name"><em class="todo">[Network name]</em></span></div>
-    <div class="row"><span class="k">Password</span><span class="v big" id="wifi-pass"><em class="todo">[Password]</em></span></div>
-    <div class="btns"><button class="btn" onclick="copyText('wifi-pass','Password copied')">Copy password</button></div>
+    <div class="sk" data-t="nav_wifi"></div><h2 data-t="wifi_h"></h2>
+    <div class="kv"><span class="k" data-t="wifi_net"></span><span class="v" id="wifi-name" data-t="ph_wifi_net"></span></div>
+    <div class="kv"><span class="k" data-t="wifi_pass"></span><span class="v big" id="wifi-pass" data-t="ph_wifi_pass"></span></div>
+    <div class="btns"><button class="btn" onclick="copyText('wifi-pass','copied_pass')" data-t="copy_pass"></button></div>
   </section>
 
   <section id="stay">
-    <h2><span class="ic">🔑</span>Check‑in &amp; check‑out</h2>
+    <div class="sk" data-t="nav_stay"></div><h2 data-t="stay_h"></h2>
     <div class="times">
-      <div><span>Check‑in from</span><b class="todo">[4:00 PM]</b></div>
-      <div><span>Check‑out by</span><b class="todo">[10:00 AM]</b></div>
+      <div><span data-t="checkin"></span><b data-t="ph_in"></b></div>
+      <div><span data-t="checkout"></span><b data-t="ph_out"></b></div>
     </div>
-    <p>Your door code is sent privately through the Airbnb app.</p>
-    <h3>Before you leave</h3>
-    <ul class="check">
-      <li>Load and start the dishwasher</li>
-      <li>Bag the trash and put it in the outside bins</li>
-      <li>Set the AC to <em class="todo">[78°F]</em> and turn off lights and TVs</li>
-      <li>Close and lock all doors and windows, including the pool door</li>
-      <li><em class="todo">[Anything else: towels, keys, pool cover]</em></li>
-    </ul>
+    <p data-t="door_code"></p>
+    <h3 data-t="before_leave"></h3>
+    <ul class="check"><li data-t="co1"></li><li data-t="co2"></li><li data-t="co3"></li><li data-t="co4"></li><li data-t="co5"></li></ul>
   </section>
 
   <section id="rules">
-    <h2><span class="ic">📋</span>House rules</h2>
-    <ul>
-      <li>Maximum <b>16 guests</b>. No parties or events.</li>
-      <li>No smoking or vaping inside the house or on the pool deck.</li>
-      <li>Quiet hours <em class="todo">[10 PM – 8 AM]</em>, as required by the resort.</li>
-      <li>Pets: <em class="todo">[allowed / not allowed]</em></li>
-      <li>Please treat the home like your own and tell us right away if something breaks.</li>
-      <li><em class="todo">[Other rules that matter most to you]</em></li>
-    </ul>
+    <div class="sk" data-t="nav_rules"></div><h2 data-t="rules_h"></h2>
+    <ul><li data-t="r1"></li><li data-t="r2"></li><li data-t="r3"></li><li data-t="r4"></li><li data-t="r5"></li><li data-t="r6"></li></ul>
   </section>
 
   <section id="house">
-    <h2><span class="ic">🏠</span>How things work</h2>
-    <details><summary>Pool &amp; spa heat</summary><p><em class="todo">[How to turn on heat, how long it takes, any fee]</em></p></details>
-    <details><summary>Air conditioning</summary><p><em class="todo">[Thermostat locations and tips. Keep doors closed while AC is on.]</em></p></details>
-    <details><summary>TVs &amp; streaming</summary><p><em class="todo">[Remotes, apps, how to log in and out of your own accounts]</em></p></details>
-    <details><summary>Game room</summary><p><em class="todo">[What's there and how to use it]</em></p></details>
-    <details><summary>Kitchen</summary><p><em class="todo">[Coffee maker, dishwasher pods, where things are]</em></p></details>
-    <details><summary>Washer &amp; dryer</summary><p><em class="todo">[Location and detergent]</em></p></details>
-    <details><summary>Trash &amp; recycling</summary><p>Pickup days: <em class="todo">[days]</em>. Bins are <em class="todo">[location]</em>.</p></details>
+    <div class="sk" data-t="nav_house"></div><h2 data-t="house_h"></h2>
+    <details><summary data-t="h_pool"></summary><p data-t="h_pool_t"></p></details>
+    <details><summary data-t="h_ac"></summary><p data-t="h_ac_t"></p></details>
+    <details><summary data-t="h_tv"></summary><p data-t="h_tv_t"></p></details>
+    <details><summary data-t="h_game"></summary><p data-t="h_game_t"></p></details>
+    <details><summary data-t="h_kitchen"></summary><p data-t="h_kitchen_t"></p></details>
+    <details><summary data-t="h_laundry"></summary><p data-t="h_laundry_t"></p></details>
+    <details><summary data-t="h_trash"></summary><p data-t="h_trash_t"></p></details>
   </section>
 
   <section id="resort">
-    <h2><span class="ic">🌴</span>The resort</h2>
-    <p>Windsor Island is a gated resort. <em class="todo">[Gate instructions, guest passes or wristbands, clubhouse and water park hours, parking rules]</em></p>
+    <div class="sk" data-t="nav_resort"></div><h2 data-t="resort_h"></h2>
+    <p data-t="resort_t"></p>
   </section>
 
   <section id="around">
-    <h2><span class="ic">🚗</span>Getting around</h2>
-    <div class="row"><span class="k">House address</span><span class="v" id="addr"><em class="todo">[Street address, Davenport, FL]</em></span></div>
+    <div class="sk" data-t="nav_around"></div><h2 data-t="around_h"></h2>
+    <div class="kv"><span class="k" data-t="address"></span><span class="v" id="addr" data-t="ph_addr"></span></div>
     <div class="btns">
-      <button class="btn ghost" onclick="copyText('addr','Address copied')">Copy address</button>
-      <a class="btn ghost" href="https://maps.apple.com/?q=Windsor+Island+Resort+Davenport+FL" target="_blank" rel="noopener">Open in Maps</a>
+      <button class="btn ghost" onclick="copyText('addr','copied_addr')" data-t="copy_addr"></button>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?q=Windsor+Island+Resort+Davenport+FL" data-t="open_maps"></a>
     </div>
-    <div class="place"><div><b>Walt Disney World</b><small class="todo">[~ min drive]</small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=Walt+Disney+World+Resort">Directions</a></div>
-    <div class="place"><div><b>Universal Orlando</b><small class="todo">[~ min drive]</small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=Universal+Orlando+Resort">Directions</a></div>
-    <div class="place"><div><b>Orlando Airport (MCO)</b><small class="todo">[~ min drive]</small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=Orlando+International+Airport">Directions</a></div>
-    <div class="place"><div><b>Grocery</b><small class="todo">[Nearest Publix / Walmart]</small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?q=grocery&amp;near=Windsor+Island+Resort+Davenport+FL">Directions</a></div>
-    <div class="place"><div><b>Pharmacy</b><small class="todo">[Nearest CVS / Walgreens]</small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?q=pharmacy&amp;near=Windsor+Island+Resort+Davenport+FL">Directions</a></div>
+    <div class="place"><div><b>Walt Disney World</b><small data-t="ph_drive"></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=Walt+Disney+World+Resort" data-t="directions"></a></div>
+    <div class="place"><div><b>Universal Orlando</b><small data-t="ph_drive"></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=Universal+Orlando+Resort" data-t="directions"></a></div>
+    <div class="place"><div><b data-t="airport"></b><small data-t="ph_drive"></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=Orlando+International+Airport" data-t="directions"></a></div>
+    <div class="place"><div><b data-t="grocery"></b><small data-t="ph_grocery"></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?q=grocery&amp;near=Windsor+Island+Resort+Davenport+FL" data-t="directions"></a></div>
+    <div class="place"><div><b data-t="pharmacy"></b><small data-t="ph_pharmacy"></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?q=pharmacy&amp;near=Windsor+Island+Resort+Davenport+FL" data-t="directions"></a></div>
   </section>
 
   <section id="tips">
-    <h2><span class="ic">⭐</span>Our favorite tips</h2>
-    <ul>
-      <li><em class="todo">[Favorite restaurants]</em></li>
-      <li><em class="todo">[Shopping, outlets, groceries delivery]</em></li>
-      <li><em class="todo">[Park tips: best days, parking, rain plans]</em></li>
-    </ul>
+    <div class="sk" data-t="nav_tips"></div><h2 data-t="tips_h"></h2>
+    <ul><li data-t="t1"></li><li data-t="t2"></li><li data-t="t3"></li></ul>
   </section>
 
-  <section id="help" class="sos">
-    <h2><span class="ic">📞</span>Help &amp; emergencies</h2>
-    <div class="place"><div><b>Emergency</b><small>Police, fire, ambulance</small></div><a class="btn" href="tel:911">Call 911</a></div>
-    <div class="place"><div><b>Property manager</b><small class="todo">[Name, hours]</small></div><a class="btn ghost" href="#">Call</a></div>
-    <div class="place"><div><b>Nearest hospital / urgent care</b><small class="todo">[Name]</small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?q=urgent+care&amp;near=Windsor+Island+Resort+Davenport+FL">Directions</a></div>
-    <p style="font-size:14px;color:var(--muted)">For anything non‑urgent, message us in the Airbnb app.</p>
+  <section id="help">
+    <div class="sk" data-t="nav_help"></div><h2 data-t="help_h"></h2>
+    <div class="place"><div><b data-t="emergency"></b><small data-t="emergency_s"></small></div><a class="btn" href="tel:911" data-t="call911"></a></div>
+    <div class="place"><div><b data-t="manager"></b><small data-t="ph_manager"></small></div><a class="btn ghost" href="#" data-t="call"></a></div>
+    <div class="place"><div><b data-t="hospital"></b><small data-t="ph_hospital"></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?q=urgent+care&amp;near=Windsor+Island+Resort+Davenport+FL" data-t="directions"></a></div>
+    <p style="color:var(--muted);font-size:13.5px;margin-top:10px" data-t="nonurgent"></p>
   </section>
-
 </main>
 
-<footer>Enjoy your stay! 🌞<br><span id="updated">Updated December 2026</span></footer>
+<footer><div class="rule"><i></i><b></b><i></i></div><p data-t="footer"></p></footer>
 <div class="toast" id="toast"></div>
 
 <script>
-function copyText(id,msg){
-  const t=document.getElementById(id).innerText.trim();
-  const done=()=>{const el=document.getElementById('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1600)};
-  if(navigator.clipboard){navigator.clipboard.writeText(t).then(done,done)}else{done()}
+/* Text in [[double brackets]] is a placeholder still to be filled in. */
+const T = {
+en:{
+ nav_alerts:"Alerts", nav_wifi:"Wi‑Fi", nav_stay:"Check‑in & out", nav_rules:"House rules", nav_house:"The house", nav_resort:"Resort",
+ nav_around:"Getting around", nav_tips:"Local tips", nav_help:"Help",
+ kicker:"Windsor Island Resort", kicker2:"Orlando, Florida", title:"Guest Guide", tagline:"Everything you need for a wonderful stay",
+ welcome:"Welcome to our home. We're delighted you chose to spend your Orlando vacation with us. [[A short personal note from the family]]",
+ alerts_h:"Good to know", alert_pool:"<b>Pool safety:</b> children must be supervised at all times around the pool and spa. No diving.",
+ alert_now:"[[Current notices, such as pool heater service, resort maintenance or weather]]",
+ wifi_h:"Stay connected", wifi_net:"Network", wifi_pass:"Password", ph_wifi_net:"[[Network name]]", ph_wifi_pass:"[[Password]]",
+ copy_pass:"Copy password", copied_pass:"Password copied",
+ stay_h:"Arrival & departure", checkin:"Check‑in from", checkout:"Check‑out by", ph_in:"[[4:00 PM]]", ph_out:"[[10:00 AM]]",
+ door_code:"Your door code is sent privately through the Airbnb app.", before_leave:"Before you leave",
+ co1:"Load and start the dishwasher", co2:"Bag the trash and place it in the outside bins", co3:"Set the AC to [[78°F]] and turn off lights and TVs",
+ co4:"Close and lock all doors and windows, including the pool door", co5:"[[Anything else: towels, keys, pool cover]]",
+ rules_h:"House rules", r1:"Maximum <b>16 guests</b>. No parties or events.", r2:"No smoking or vaping inside the house or on the pool deck.",
+ r3:"Quiet hours [[10 PM – 8 AM]], as required by the resort.", r4:"Pets: [[allowed / not allowed]]",
+ r5:"Please treat our home as your own, and let us know right away if anything breaks.", r6:"[[Other rules that matter most]]",
+ house_h:"How things work", h_pool:"Pool & spa heat", h_pool_t:"[[How to turn on the heat, how long it takes, any fee]]",
+ h_ac:"Air conditioning", h_ac_t:"[[Thermostat locations and tips. Keep doors closed while the AC is on.]]",
+ h_tv:"TVs & streaming", h_tv_t:"[[Remotes, apps, and how to sign in and out of your own accounts]]",
+ h_game:"Game room", h_game_t:"[[What's there and how to use it]]", h_kitchen:"Kitchen", h_kitchen_t:"[[Coffee maker, dishwasher pods, where things are]]",
+ h_laundry:"Washer & dryer", h_laundry_t:"[[Location and detergent]]", h_trash:"Trash & recycling", h_trash_t:"Pickup days: [[days]]. Bins are [[location]].",
+ resort_h:"The resort", resort_t:"Windsor Island is a gated resort. [[Gate instructions, guest passes, clubhouse and water park hours, parking rules]]",
+ around_h:"Getting around", address:"Address", ph_addr:"[[Street address, Davenport, FL]]", copy_addr:"Copy address", copied_addr:"Address copied",
+ open_maps:"Open in Maps", directions:"Directions", airport:"Orlando Airport (MCO)", grocery:"Grocery", pharmacy:"Pharmacy",
+ ph_drive:"[[Drive time]]", ph_grocery:"[[Nearest supermarket]]", ph_pharmacy:"[[Nearest pharmacy]]",
+ tips_h:"Our favorite tips", t1:"[[Favorite restaurants]]", t2:"[[Shopping and outlets]]", t3:"[[Theme park tips: best days, parking, rainy-day plans]]",
+ help_h:"Help & emergencies", emergency:"Emergency", emergency_s:"Police, fire, ambulance", call911:"Call 911",
+ manager:"Property manager", ph_manager:"[[Name and hours]]", call:"Call", hospital:"Hospital / urgent care", ph_hospital:"[[Nearest location]]",
+ nonurgent:"For anything non‑urgent, message us in the Airbnb app.", footer:"We hope you enjoy your stay."
+},
+es:{
+ nav_alerts:"Avisos", nav_wifi:"Wi‑Fi", nav_stay:"Entrada y salida", nav_rules:"Normas", nav_house:"La casa", nav_resort:"Resort",
+ nav_around:"Cómo llegar", nav_tips:"Recomendaciones", nav_help:"Ayuda",
+ kicker:"Windsor Island Resort", kicker2:"Orlando, Florida", title:"Guía del Huésped", tagline:"Todo lo que necesita para una estancia maravillosa",
+ welcome:"Bienvenidos a nuestra casa. Nos alegra mucho que hayan elegido pasar sus vacaciones en Orlando con nosotros. [[Una breve nota personal de la familia]]",
+ alerts_h:"Información importante", alert_pool:"<b>Seguridad en la piscina:</b> los niños deben estar siempre supervisados en la piscina y el jacuzzi. Prohibido tirarse de cabeza.",
+ alert_now:"[[Avisos actuales, como mantenimiento de la calefacción de la piscina, obras en el resort o clima]]",
+ wifi_h:"Manténgase conectado", wifi_net:"Red", wifi_pass:"Contraseña", ph_wifi_net:"[[Nombre de la red]]", ph_wifi_pass:"[[Contraseña]]",
+ copy_pass:"Copiar contraseña", copied_pass:"Contraseña copiada",
+ stay_h:"Llegada y salida", checkin:"Entrada desde", checkout:"Salida hasta", ph_in:"[[16:00]]", ph_out:"[[10:00]]",
+ door_code:"El código de la puerta se envía en privado por la app de Airbnb.", before_leave:"Antes de salir",
+ co1:"Cargue y encienda el lavavajillas", co2:"Embolse la basura y déjela en los contenedores de fuera", co3:"Ponga el aire acondicionado en [[78°F]] y apague luces y televisores",
+ co4:"Cierre con llave todas las puertas y ventanas, incluida la de la piscina", co5:"[[Otros: toallas, llaves, cubierta de la piscina]]",
+ rules_h:"Normas de la casa", r1:"Máximo <b>16 huéspedes</b>. No se permiten fiestas ni eventos.", r2:"Prohibido fumar o vapear dentro de la casa y en la zona de la piscina.",
+ r3:"Horario de silencio [[22:00 – 8:00]], según las normas del resort.", r4:"Mascotas: [[permitidas / no permitidas]]",
+ r5:"Por favor, cuiden nuestra casa como si fuera suya y avísennos enseguida si algo se rompe.", r6:"[[Otras normas importantes]]",
+ house_h:"Cómo funciona todo", h_pool:"Calefacción de piscina y jacuzzi", h_pool_t:"[[Cómo encenderla, cuánto tarda, si tiene costo]]",
+ h_ac:"Aire acondicionado", h_ac_t:"[[Ubicación de los termostatos y consejos. Mantenga las puertas cerradas con el aire encendido.]]",
+ h_tv:"Televisores y streaming", h_tv_t:"[[Mandos, aplicaciones y cómo iniciar y cerrar sesión en sus cuentas]]",
+ h_game:"Sala de juegos", h_game_t:"[[Qué hay y cómo usarlo]]", h_kitchen:"Cocina", h_kitchen_t:"[[Cafetera, pastillas del lavavajillas, dónde está cada cosa]]",
+ h_laundry:"Lavadora y secadora", h_laundry_t:"[[Ubicación y detergente]]", h_trash:"Basura y reciclaje", h_trash_t:"Días de recogida: [[días]]. Los contenedores están en [[ubicación]].",
+ resort_h:"El resort", resort_t:"Windsor Island es un resort con acceso controlado. [[Instrucciones de la entrada, pases de huésped, horarios del club y del parque acuático, normas de estacionamiento]]",
+ around_h:"Cómo llegar", address:"Dirección", ph_addr:"[[Dirección, Davenport, FL]]", copy_addr:"Copiar dirección", copied_addr:"Dirección copiada",
+ open_maps:"Abrir en Mapas", directions:"Ruta", airport:"Aeropuerto de Orlando (MCO)", grocery:"Supermercado", pharmacy:"Farmacia",
+ ph_drive:"[[Tiempo en coche]]", ph_grocery:"[[Supermercado más cercano]]", ph_pharmacy:"[[Farmacia más cercana]]",
+ tips_h:"Nuestras recomendaciones", t1:"[[Restaurantes favoritos]]", t2:"[[Compras y outlets]]", t3:"[[Consejos para los parques: mejores días, estacionamiento, planes para días de lluvia]]",
+ help_h:"Ayuda y emergencias", emergency:"Emergencias", emergency_s:"Policía, bomberos, ambulancia", call911:"Llamar al 911",
+ manager:"Administrador de la propiedad", ph_manager:"[[Nombre y horario]]", call:"Llamar", hospital:"Hospital / urgencias", ph_hospital:"[[Lugar más cercano]]",
+ nonurgent:"Para cualquier asunto no urgente, escríbanos por la app de Airbnb.", footer:"Esperamos que disfruten su estancia."
+},
+pt:{
+ nav_alerts:"Avisos", nav_wifi:"Wi‑Fi", nav_stay:"Entrada e saída", nav_rules:"Regras", nav_house:"A casa", nav_resort:"Resort",
+ nav_around:"Como chegar", nav_tips:"Dicas", nav_help:"Ajuda",
+ kicker:"Windsor Island Resort", kicker2:"Orlando, Flórida", title:"Guia do Hóspede", tagline:"Tudo o que você precisa para uma estadia maravilhosa",
+ welcome:"Bem-vindos à nossa casa. Ficamos muito felizes por vocês escolherem passar as férias em Orlando com a gente. [[Uma breve mensagem pessoal da família]]",
+ alerts_h:"Bom saber", alert_pool:"<b>Segurança na piscina:</b> crianças devem estar sempre acompanhadas na piscina e na jacuzzi. Proibido mergulhar de cabeça.",
+ alert_now:"[[Avisos atuais, como manutenção do aquecedor da piscina, obras no resort ou clima]]",
+ wifi_h:"Fique conectado", wifi_net:"Rede", wifi_pass:"Senha", ph_wifi_net:"[[Nome da rede]]", ph_wifi_pass:"[[Senha]]",
+ copy_pass:"Copiar senha", copied_pass:"Senha copiada",
+ stay_h:"Chegada e saída", checkin:"Check‑in a partir de", checkout:"Check‑out até", ph_in:"[[16h]]", ph_out:"[[10h]]",
+ door_code:"O código da porta é enviado de forma privada pelo app do Airbnb.", before_leave:"Antes de sair",
+ co1:"Coloque a louça e ligue a lava-louças", co2:"Ensaque o lixo e coloque nas lixeiras do lado de fora", co3:"Deixe o ar-condicionado em [[78°F]] e desligue luzes e TVs",
+ co4:"Feche e tranque todas as portas e janelas, inclusive a da piscina", co5:"[[Outros: toalhas, chaves, capa da piscina]]",
+ rules_h:"Regras da casa", r1:"Máximo de <b>16 hóspedes</b>. Proibido festas ou eventos.", r2:"Proibido fumar ou usar vape dentro da casa e na área da piscina.",
+ r3:"Horário de silêncio [[22h – 8h]], conforme as regras do resort.", r4:"Animais: [[permitidos / não permitidos]]",
+ r5:"Por favor, cuidem da nossa casa como se fosse de vocês e nos avisem logo se algo quebrar.", r6:"[[Outras regras importantes]]",
+ house_h:"Como tudo funciona", h_pool:"Aquecimento da piscina e jacuzzi", h_pool_t:"[[Como ligar, quanto tempo leva, se há taxa]]",
+ h_ac:"Ar-condicionado", h_ac_t:"[[Onde ficam os termostatos e dicas. Mantenha as portas fechadas com o ar ligado.]]",
+ h_tv:"TVs e streaming", h_tv_t:"[[Controles, aplicativos e como entrar e sair das suas contas]]",
+ h_game:"Sala de jogos", h_game_t:"[[O que tem e como usar]]", h_kitchen:"Cozinha", h_kitchen_t:"[[Cafeteira, pastilhas da lava-louças, onde fica cada coisa]]",
+ h_laundry:"Lavadora e secadora", h_laundry_t:"[[Local e sabão]]", h_trash:"Lixo e reciclagem", h_trash_t:"Dias de coleta: [[dias]]. As lixeiras ficam [[local]].",
+ resort_h:"O resort", resort_t:"Windsor Island é um condomínio fechado. [[Instruções da portaria, passes de hóspede, horários do clube e do parque aquático, regras de estacionamento]]",
+ around_h:"Como chegar", address:"Endereço", ph_addr:"[[Endereço, Davenport, FL]]", copy_addr:"Copiar endereço", copied_addr:"Endereço copiado",
+ open_maps:"Abrir no Mapas", directions:"Rota", airport:"Aeroporto de Orlando (MCO)", grocery:"Supermercado", pharmacy:"Farmácia",
+ ph_drive:"[[Tempo de carro]]", ph_grocery:"[[Supermercado mais próximo]]", ph_pharmacy:"[[Farmácia mais próxima]]",
+ tips_h:"Nossas dicas favoritas", t1:"[[Restaurantes favoritos]]", t2:"[[Compras e outlets]]", t3:"[[Dicas dos parques: melhores dias, estacionamento, planos para dias de chuva]]",
+ help_h:"Ajuda e emergências", emergency:"Emergência", emergency_s:"Polícia, bombeiros, ambulância", call911:"Ligar 911",
+ manager:"Administrador do imóvel", ph_manager:"[[Nome e horário]]", call:"Ligar", hospital:"Hospital / pronto atendimento", ph_hospital:"[[Local mais próximo]]",
+ nonurgent:"Para qualquer assunto não urgente, fale com a gente pelo app do Airbnb.", footer:"Esperamos que aproveitem a estadia."
+},
+fr:{
+ nav_alerts:"Alertes", nav_wifi:"Wi‑Fi", nav_stay:"Arrivée et départ", nav_rules:"Règlement", nav_house:"La maison", nav_resort:"Résidence",
+ nav_around:"Se déplacer", nav_tips:"Bonnes adresses", nav_help:"Aide",
+ kicker:"Windsor Island Resort", kicker2:"Orlando, Floride", title:"Guide du Voyageur", tagline:"Tout ce qu’il vous faut pour un séjour merveilleux",
+ welcome:"Bienvenue chez nous. Nous sommes ravis que vous ayez choisi notre maison pour vos vacances à Orlando. [[Un petit mot personnel de la famille]]",
+ alerts_h:"Bon à savoir", alert_pool:"<b>Sécurité piscine :</b> les enfants doivent être surveillés en permanence autour de la piscine et du spa. Plongeons interdits.",
+ alert_now:"[[Avis en cours : entretien du chauffage de la piscine, travaux dans la résidence, météo]]",
+ wifi_h:"Restez connecté", wifi_net:"Réseau", wifi_pass:"Mot de passe", ph_wifi_net:"[[Nom du réseau]]", ph_wifi_pass:"[[Mot de passe]]",
+ copy_pass:"Copier le mot de passe", copied_pass:"Mot de passe copié",
+ stay_h:"Arrivée et départ", checkin:"Arrivée à partir de", checkout:"Départ avant", ph_in:"[[16 h]]", ph_out:"[[10 h]]",
+ door_code:"Votre code d’accès vous est envoyé en privé via l’application Airbnb.", before_leave:"Avant de partir",
+ co1:"Remplissez et lancez le lave-vaisselle", co2:"Mettez les déchets en sac dans les poubelles extérieures", co3:"Réglez la climatisation sur [[78°F]] et éteignez lumières et télévisions",
+ co4:"Fermez à clé toutes les portes et fenêtres, y compris celle de la piscine", co5:"[[Autres : serviettes, clés, bâche de piscine]]",
+ rules_h:"Règlement intérieur", r1:"<b>16 voyageurs</b> maximum. Fêtes et événements interdits.", r2:"Interdiction de fumer ou de vapoter dans la maison et sur la terrasse de la piscine.",
+ r3:"Heures de calme [[22 h – 8 h]], selon le règlement de la résidence.", r4:"Animaux : [[acceptés / non acceptés]]",
+ r5:"Merci de prendre soin de notre maison comme de la vôtre et de nous prévenir rapidement en cas de casse.", r6:"[[Autres règles importantes]]",
+ house_h:"Mode d’emploi", h_pool:"Chauffage piscine et spa", h_pool_t:"[[Comment l’allumer, délai de chauffe, frais éventuels]]",
+ h_ac:"Climatisation", h_ac_t:"[[Emplacement des thermostats et conseils. Gardez les portes fermées quand la climatisation fonctionne.]]",
+ h_tv:"Télévisions et streaming", h_tv_t:"[[Télécommandes, applications, connexion et déconnexion de vos comptes]]",
+ h_game:"Salle de jeux", h_game_t:"[[Équipements et utilisation]]", h_kitchen:"Cuisine", h_kitchen_t:"[[Cafetière, pastilles de lave-vaisselle, rangements]]",
+ h_laundry:"Lave-linge et sèche-linge", h_laundry_t:"[[Emplacement et lessive]]", h_trash:"Déchets et recyclage", h_trash_t:"Jours de collecte : [[jours]]. Les poubelles se trouvent [[emplacement]].",
+ resort_h:"La résidence", resort_t:"Windsor Island est une résidence sécurisée. [[Accès au portail, badges visiteurs, horaires du club-house et du parc aquatique, stationnement]]",
+ around_h:"Se déplacer", address:"Adresse", ph_addr:"[[Adresse, Davenport, FL]]", copy_addr:"Copier l’adresse", copied_addr:"Adresse copiée",
+ open_maps:"Ouvrir dans Plans", directions:"Itinéraire", airport:"Aéroport d’Orlando (MCO)", grocery:"Supermarché", pharmacy:"Pharmacie",
+ ph_drive:"[[Temps de trajet]]", ph_grocery:"[[Supermarché le plus proche]]", ph_pharmacy:"[[Pharmacie la plus proche]]",
+ tips_h:"Nos bonnes adresses", t1:"[[Restaurants préférés]]", t2:"[[Shopping et outlets]]", t3:"[[Conseils parcs : meilleurs jours, parking, plans en cas de pluie]]",
+ help_h:"Aide et urgences", emergency:"Urgences", emergency_s:"Police, pompiers, ambulance", call911:"Appeler le 911",
+ manager:"Gestionnaire", ph_manager:"[[Nom et horaires]]", call:"Appeler", hospital:"Hôpital / soins urgents", ph_hospital:"[[Le plus proche]]",
+ nonurgent:"Pour toute demande non urgente, écrivez-nous via l’application Airbnb.", footer:"Nous vous souhaitons un excellent séjour."
+}};
+
+let lang = "en"; // always opens in English
+function fmt(s){ return s.replace(/\[\[(.+?)\]\]/g,'<span class="ph">$1</span>'); }
+function setLang(l){
+  lang = l; const d = T[l];
+  document.documentElement.lang = l === "pt" ? "pt-BR" : l;
+  document.querySelectorAll("[data-t]").forEach(el => { const v = d[el.dataset.t]; if (v != null) el.innerHTML = fmt(v); });
+  document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  document.title = d.title + " · Windsor Island";
+}
+document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+setLang("en");
+
+function copyText(id, msgKey){
+  const t = document.getElementById(id).innerText.trim();
+  const done = () => { const el = document.getElementById("toast"); el.textContent = T[lang][msgKey]; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1600); };
+  navigator.clipboard ? navigator.clipboard.writeText(t).then(done, done) : done();
 }
 </script>
 </body>
