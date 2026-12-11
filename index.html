@@ -117,6 +117,7 @@
   details h4:first-of-type{margin-top:0}
   .adlist{font-size:13.5px; padding-left:20px; margin:4px 0 8px} .adlist li{margin:4px 0}
   details .small{font-size:12.5px; color:var(--muted); margin:0 0 8px}
+  #around .small{font-size:12.5px; color:var(--muted); margin:-4px 0 4px}
   .picrow{display:grid; grid-template-columns:104px 1fr; gap:12px; margin:6px 0 12px; align-items:start}
   .picrow figure{margin:0} .picrow img{width:100%; aspect-ratio:1/1; object-fit:cover; display:block; border:1px solid var(--line)}
   .picrow figcaption{font-size:11px; color:var(--muted); padding-top:4px; line-height:1.3}
@@ -126,6 +127,11 @@
   .pics2 figcaption{font-size:11.5px; color:var(--muted); padding-top:5px; line-height:1.35}
   details p{font-size:14px}
   .signlist{color:var(--ink); font-size:11.5px; line-height:1.35; padding-left:14px; margin:0} .signlist li{margin:0 0 4px}
+  .ngrid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:8px 0 6px}
+  .ntile{display:block; border:1px solid var(--line); padding:10px 12px; text-decoration:none; color:var(--ink); background:#fff}
+  .ntile b{display:block; font:500 17px/1.2 var(--serif)}
+  .ntile small{display:block; font-size:11.5px; color:var(--muted); margin-top:2px}
+  .ntile:active{background:#f4efe6}
   .place{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line)}
   .place:first-of-type{border-top:0}
   .place b{display:block; font:500 20px/1.2 var(--serif)}
@@ -424,16 +430,33 @@
       <button class="btn ghost" onclick="copyText('addr','copied_addr')" data-t="copy_addr"></button>
       <a class="btn ghost dir" target="_blank" rel="noopener" data-dest="3763 Lana Ave, Davenport, FL 33897" data-q="1" data-t="open_maps"></a>
     </div>
+    <h3 data-t="g_near"></h3>
+    <p class="small" data-t="near_hint"></p>
+    <div class="ngrid">
+      <a class="ntile dir" target="_blank" rel="noopener" data-near="1" data-dest="Publix"><b>Publix</b><small data-t="nb_groc"></small></a>
+      <a class="ntile dir" target="_blank" rel="noopener" data-near="1" data-dest="CVS Pharmacy"><b>CVS</b><small data-t="nb_pharm"></small></a>
+      <a class="ntile dir" target="_blank" rel="noopener" data-near="1" data-dest="McDonald's"><b>McDonald's</b><small data-t="nb_fast"></small></a>
+      <a class="ntile dir" target="_blank" rel="noopener" data-near="1" data-dest="Wendy's"><b>Wendy's</b><small data-t="nb_fast"></small></a>
+      <a class="ntile dir" target="_blank" rel="noopener" data-near="1" data-dest="Chipotle"><b>Chipotle</b><small data-t="nb_mex"></small></a>
+      <a class="ntile dir" target="_blank" rel="noopener" data-near="1" data-dest="Chase Bank"><b>Chase Bank</b><small data-t="nb_bank"></small></a>
+      <a class="ntile dir" target="_blank" rel="noopener" data-near="1" data-dest="Giovanni's Pizzeria & Kitchen"><b>Giovanni's Pizzeria</b><small data-t="nb_pizza"></small></a>
+      <a class="ntile dir" target="_blank" rel="noopener" data-near="1" data-dest="Applebee's"><b>Applebee's</b><small data-t="nb_rest"></small></a>
+      <a class="ntile dir" target="_blank" rel="noopener" data-near="1" data-dest="IHOP"><b>IHOP</b><small data-t="nb_bfast"></small></a>
+      <a class="ntile dir" target="_blank" rel="noopener" data-near="1" data-dest="Jersey Mike's Subs"><b>Jersey Mike's</b><small data-t="nb_subs"></small></a>
+    </div>
     <h3 data-t="g_parks"></h3>
     <div class="place"><div><b>Walt Disney World</b><small>≈ 20–25 min</small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Walt Disney World Resort, Lake Buena Vista, FL" data-t="directions"></a></div>
     <div class="place"><div><b>Disney Springs</b><small>≈ 25–30 min · <span data-t="disney_springs_s"></span></small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Disney Springs, Lake Buena Vista, FL" data-t="directions"></a></div>
     <div class="place"><div><b>SeaWorld Orlando</b><small>≈ 30–35 min</small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="SeaWorld Orlando" data-t="directions"></a></div>
     <div class="place"><div><b>LEGOLAND Florida</b><small>≈ 35 min</small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="LEGOLAND Florida Resort, Winter Haven, FL" data-t="directions"></a></div>
     <div class="place"><div><b>Universal Orlando</b><small>≈ 35–40 min</small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Universal Orlando Resort" data-t="directions"></a></div>
-    <h3 data-t="g_daily"></h3>
-    <div class="place"><div><b>Publix · Berry Town Center</b><small>≈ 5 min · <span data-t="publix_s"></span></small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Publix Berry Town Center, Davenport, FL" data-t="directions"></a></div>
-    <div class="place"><div><b>Posner Park</b><small>≈ 15 min · <span data-t="posner_s"></span></small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Posner Park, Davenport, FL" data-t="directions"></a></div>
-    <div class="place"><div><b>Orlando Premium Outlets</b><small>≈ 30–35 min · <span data-t="outlets_s"></span></small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Orlando Vineland Premium Outlets" data-t="directions"></a></div>
+    <h3 data-t="g_trips"></h3>
+    <div class="place"><div><b>Busch Gardens Tampa Bay</b><small>≈ 1 h · <span data-t="lt_busch"></span></small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Busch Gardens Tampa Bay" data-t="directions"></a></div>
+    <div class="place"><div><b>Kennedy Space Center</b><small>≈ 1 h 30 · <span data-t="lt_ksc"></span></small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Kennedy Space Center Visitor Complex" data-t="directions"></a></div>
+    <div class="place"><div><b>Cocoa Beach</b><small>≈ 1 h 30 · <span data-t="lt_cocoa"></span></small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Cocoa Beach Pier, FL" data-t="directions"></a></div>
+    <div class="place"><div><b>Clearwater Beach</b><small>≈ 1 h 45 · <span data-t="lt_clear"></span></small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Pier 60, Clearwater Beach, FL" data-t="directions"></a></div>
+    <div class="place"><div><b>St. Augustine</b><small>≈ 2 h 30 · <span data-t="lt_staug"></span></small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="St. Augustine Historic District, FL" data-t="directions"></a></div>
+    <div class="place"><div><b>Miami</b><small>≈ 3 h 30 · <span data-t="lt_miami"></span></small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Miami Beach, FL" data-t="directions"></a></div>
     <h3 data-t="g_travel"></h3>
     <div class="place"><div><b data-t="airport"></b><small>≈ 40–45 min</small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Orlando International Airport (MCO)" data-t="directions"></a></div>
   </section>
@@ -537,12 +560,8 @@ en:{
  qr_note:"Friends can point their phone camera at this code to join the network automatically.",
  share_text:"Wi‑Fi at our Orlando vacation home\nNetwork: MasterVacationHomes\nPassword: welcometoorlando",
  g_parks:"Theme parks",
- g_daily:"Groceries & shopping",
  g_travel:"Airport",
  disney_springs_s:"shopping & dining",
- publix_s:"groceries & pharmacy",
- posner_s:"Target, shops & restaurants",
- outlets_s:"outlet shopping",
  text:"Text",
  t4:"Posner Park, about 15 minutes away, has a Target and many restaurants for supplies and easy dinners.",
  ai_k:"AI suggestions",
@@ -705,7 +724,25 @@ en:{
  ph_r16:"Playground",
  ph_r17:"Beach volleyball",
  ph_r18:"Pickleball",
- ph_r19:"Arcade"
+ ph_r19:"Arcade",
+ g_near:"Nearby",
+ near_hint:"Tap a place to open the closest one in Maps.",
+ nb_groc:"Groceries",
+ nb_pharm:"Pharmacy",
+ nb_fast:"Fast food",
+ nb_mex:"Mexican",
+ nb_bank:"Bank & ATM",
+ nb_pizza:"Pizza & Italian",
+ nb_rest:"Restaurant & bar",
+ nb_bfast:"Breakfast",
+ nb_subs:"Subs & sandwiches",
+ g_trips:"Long trips",
+ lt_busch:"theme park & zoo",
+ lt_ksc:"rockets & space history",
+ lt_cocoa:"Atlantic beach & surfing",
+ lt_clear:"Gulf beach & sunsets",
+ lt_staug:"oldest city in the US",
+ lt_miami:"beaches & nightlife"
 },
 es:{
  nav_wifi:"Wi‑Fi",
@@ -785,12 +822,8 @@ es:{
  qr_note:"Sus acompañantes pueden apuntar la cámara del teléfono a este código para conectarse automáticamente.",
  share_text:"Wi‑Fi de nuestra casa de vacaciones en Orlando\nRed: MasterVacationHomes\nContraseña: welcometoorlando",
  g_parks:"Parques temáticos",
- g_daily:"Supermercado y compras",
  g_travel:"Aeropuerto",
  disney_springs_s:"compras y restaurantes",
- publix_s:"supermercado y farmacia",
- posner_s:"Target, tiendas y restaurantes",
- outlets_s:"outlets",
  text:"SMS",
  t4:"Posner Park, a unos 15 minutos, tiene un Target y muchos restaurantes para compras y cenas fáciles.",
  ai_k:"Sugerencias de IA",
@@ -953,7 +986,25 @@ es:{
  ph_r16:"Parque infantil",
  ph_r17:"Vóley playa",
  ph_r18:"Pickleball",
- ph_r19:"Sala de juegos arcade"
+ ph_r19:"Sala de juegos arcade",
+ g_near:"Cerca de casa",
+ near_hint:"Toque un lugar para abrir el más cercano en Mapas.",
+ nb_groc:"Supermercado",
+ nb_pharm:"Farmacia",
+ nb_fast:"Comida rápida",
+ nb_mex:"Mexicana",
+ nb_bank:"Banco y cajero",
+ nb_pizza:"Pizza e italiana",
+ nb_rest:"Restaurante y bar",
+ nb_bfast:"Desayunos",
+ nb_subs:"Sándwiches",
+ g_trips:"Paseos más largos",
+ lt_busch:"parque temático y zoológico",
+ lt_ksc:"cohetes e historia espacial",
+ lt_cocoa:"playa del Atlántico y surf",
+ lt_clear:"playa del Golfo y atardeceres",
+ lt_staug:"la ciudad más antigua de EE. UU.",
+ lt_miami:"playas y vida nocturna"
 },
 pt:{
  nav_wifi:"Wi‑Fi",
@@ -1033,12 +1084,8 @@ pt:{
  qr_note:"Quem estiver com você pode apontar a câmera do celular para este código e conectar automaticamente.",
  share_text:"Wi‑Fi da nossa casa de férias em Orlando\nRede: MasterVacationHomes\nSenha: welcometoorlando",
  g_parks:"Parques temáticos",
- g_daily:"Mercado e compras",
  g_travel:"Aeroporto",
  disney_springs_s:"compras e restaurantes",
- publix_s:"mercado e farmácia",
- posner_s:"Target, lojas e restaurantes",
- outlets_s:"outlets",
  text:"SMS",
  t4:"O Posner Park, a uns 15 minutos, tem Target e vários restaurantes para compras e jantares práticos.",
  ai_k:"Sugestões de IA",
@@ -1201,7 +1248,25 @@ pt:{
  ph_r16:"Parquinho",
  ph_r17:"Vôlei de praia",
  ph_r18:"Pickleball",
- ph_r19:"Fliperama"
+ ph_r19:"Fliperama",
+ g_near:"Por perto",
+ near_hint:"Toque em um lugar para abrir o mais próximo no Mapas.",
+ nb_groc:"Mercado",
+ nb_pharm:"Farmácia",
+ nb_fast:"Fast food",
+ nb_mex:"Mexicano",
+ nb_bank:"Banco e caixa eletrônico",
+ nb_pizza:"Pizza e italiano",
+ nb_rest:"Restaurante e bar",
+ nb_bfast:"Café da manhã",
+ nb_subs:"Sanduíches",
+ g_trips:"Passeios mais longos",
+ lt_busch:"parque temático e zoológico",
+ lt_ksc:"foguetes e história espacial",
+ lt_cocoa:"praia do Atlântico e surfe",
+ lt_clear:"praia do Golfo e pôr do sol",
+ lt_staug:"a cidade mais antiga dos EUA",
+ lt_miami:"praias e vida noturna"
 },
 fr:{
  nav_wifi:"Wi‑Fi",
@@ -1281,12 +1346,8 @@ fr:{
  qr_note:"Vos proches peuvent pointer l’appareil photo de leur téléphone vers ce code pour se connecter automatiquement.",
  share_text:"Wi‑Fi de notre maison de vacances à Orlando\nRéseau : MasterVacationHomes\nMot de passe : welcometoorlando",
  g_parks:"Parcs à thème",
- g_daily:"Courses et shopping",
  g_travel:"Aéroport",
  disney_springs_s:"shopping et restaurants",
- publix_s:"supermarché et pharmacie",
- posner_s:"Target, boutiques et restaurants",
- outlets_s:"magasins d’usine",
  text:"SMS",
  t4:"Posner Park, à environ 15 minutes, compte un Target et de nombreux restaurants pour les courses et les dîners faciles.",
  ai_k:"Suggestions IA",
@@ -1449,7 +1510,25 @@ fr:{
  ph_r16:"Aire de jeux",
  ph_r17:"Beach-volley",
  ph_r18:"Pickleball",
- ph_r19:"Salle d'arcade"
+ ph_r19:"Salle d'arcade",
+ g_near:"À proximité",
+ near_hint:"Touchez un lieu pour ouvrir le plus proche dans Plans.",
+ nb_groc:"Supermarché",
+ nb_pharm:"Pharmacie",
+ nb_fast:"Restauration rapide",
+ nb_mex:"Mexicain",
+ nb_bank:"Banque et distributeur",
+ nb_pizza:"Pizza et italien",
+ nb_rest:"Restaurant et bar",
+ nb_bfast:"Petit-déjeuner",
+ nb_subs:"Sandwichs",
+ g_trips:"Excursions plus longues",
+ lt_busch:"parc à thème et zoo",
+ lt_ksc:"fusées et histoire spatiale",
+ lt_cocoa:"plage de l'Atlantique et surf",
+ lt_clear:"plage du Golfe et couchers de soleil",
+ lt_staug:"la plus ancienne ville des États-Unis",
+ lt_miami:"plages et vie nocturne"
 }};
 const HOME = { lat: 28.2525, lon: -81.6420 }; // Windsor Island Resort, Davenport FL
 const IOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -1471,6 +1550,7 @@ function setLang(l){
 /* Maps: Apple Maps on iPhone/iPad, Google Maps elsewhere */
 document.querySelectorAll("a.dir").forEach(a => {
   const q = encodeURIComponent(a.dataset.dest);
+  if (a.dataset.near) { a.href = IOS ? "https://maps.apple.com/?q=" + q + "&sll=28.2525,-81.6420" : "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(a.dataset.dest + " near 3763 Lana Ave, Davenport, FL 33897"); return; }
   a.href = IOS ? (a.dataset.q ? "https://maps.apple.com/?q=" + q : "https://maps.apple.com/?daddr=" + q)
                : (a.dataset.q ? "https://www.google.com/maps/search/?api=1&query=" + q : "https://www.google.com/maps/dir/?api=1&destination=" + q);
 });
