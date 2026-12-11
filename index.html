@@ -53,10 +53,9 @@
   ul{margin:4px 0 14px; padding-left:18px} li{margin:5px 0} li::marker{color:var(--gold)}
   .welcome .lead{font:italic 500 21px/1.45 var(--serif); margin:0 0 12px}
   .welcome .sign{font:italic 500 19px/1.4 var(--serif); color:var(--gold); text-align:right; margin:4px 0 16px}
-  .mosaic{display:grid; grid-template-columns:repeat(5,1fr); grid-template-rows:repeat(3,1fr); grid-auto-flow:dense; gap:3px; aspect-ratio:3/2; margin:0 -8px}
-  .mosaic figure{position:relative; margin:0; overflow:hidden; min-height:0}
-  .mosaic .big{grid-column:span 2; grid-row:span 2}
-  .mosaic .wide{grid-column:span 2}
+  .mosaic{display:grid; grid-template-columns:repeat(30,1fr); grid-template-rows:2fr 1fr; gap:3px; aspect-ratio:3/1; margin:0 -8px}
+  .mosaic figure{grid-column:span 5; position:relative; margin:0; overflow:hidden; min-height:0}
+  .mosaic .th{grid-column:span 6}
   .mosaic img{width:100%; height:100%; object-fit:cover; display:block}
   .mosaic figcaption{display:none}
 
@@ -213,17 +212,17 @@
     <p data-t="wel_p3"></p>
     <p class="sign" data-t="wel_sign"></p>
     <div class="mosaic">
-      <figure class="big"><img src="photos/living.jpg" alt="" loading="lazy"><figcaption data-t="ph_living"></figcaption></figure>
-      <figure class=""><img src="photos/kitchen.jpg" alt="" loading="lazy"><figcaption data-t="ph_kitchen"></figcaption></figure>
-      <figure class=""><img src="photos/dining.jpg" alt="" loading="lazy"><figcaption data-t="ph_dining"></figcaption></figure>
-      <figure class="wide"><img src="photos/pool.jpg" alt="" loading="lazy"><figcaption data-t="ph_pool"></figcaption></figure>
-      <figure class=""><img src="photos/theater.jpg" alt="" loading="lazy"><figcaption data-t="ph_theater"></figcaption></figure>
-      <figure class=""><img src="photos/gameroom.jpg" alt="" loading="lazy"><figcaption data-t="ph_game"></figcaption></figure>
-      <figure class=""><img src="photos/lanai.jpg" alt="" loading="lazy"><figcaption data-t="ph_lanai"></figcaption></figure>
-      <figure class=""><img src="photos/master.jpg" alt="" loading="lazy"><figcaption data-t="ph_master"></figcaption></figure>
-      <figure class=""><img src="photos/kids-mickey.jpg" alt="" loading="lazy"><figcaption data-t="ph_kids1"></figcaption></figure>
-      <figure class=""><img src="photos/kids-bunk.jpg" alt="" loading="lazy"><figcaption data-t="ph_kids2"></figcaption></figure>
-      <figure class=""><img src="photos/kids-yellow.jpg" alt="" loading="lazy"><figcaption data-t="ph_kids3"></figcaption></figure>
+      <figure class="th"><img src="photos/theater.jpg" alt="" loading="lazy"><figcaption data-t="ph_theater"></figcaption></figure>
+      <figure class="th"><img src="photos/gameroom.jpg" alt="" loading="lazy"><figcaption data-t="ph_game"></figcaption></figure>
+      <figure class="th"><img src="photos/kids-mickey.jpg" alt="" loading="lazy"><figcaption data-t="ph_kids1"></figcaption></figure>
+      <figure class="th"><img src="photos/kids-bunk.jpg" alt="" loading="lazy"><figcaption data-t="ph_kids2"></figcaption></figure>
+      <figure class="th"><img src="photos/kids-yellow.jpg" alt="" loading="lazy"><figcaption data-t="ph_kids3"></figcaption></figure>
+      <figure><img src="photos/living.jpg" alt="" loading="lazy"><figcaption data-t="ph_living"></figcaption></figure>
+      <figure><img src="photos/kitchen.jpg" alt="" loading="lazy"><figcaption data-t="ph_kitchen"></figcaption></figure>
+      <figure><img src="photos/dining.jpg" alt="" loading="lazy"><figcaption data-t="ph_dining"></figcaption></figure>
+      <figure><img src="photos/pool.jpg" alt="" loading="lazy"><figcaption data-t="ph_pool"></figcaption></figure>
+      <figure><img src="photos/lanai.jpg" alt="" loading="lazy"><figcaption data-t="ph_lanai"></figcaption></figure>
+      <figure><img src="photos/master.jpg" alt="" loading="lazy"><figcaption data-t="ph_master"></figcaption></figure>
     </div>
   </section>
 
