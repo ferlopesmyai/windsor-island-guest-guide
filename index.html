@@ -93,6 +93,7 @@
   .check input{appearance:none; -webkit-appearance:none; flex:0 0 auto; width:19px; height:19px; margin:0; border:1.5px solid var(--gold); background:#fff; display:grid; place-content:center; cursor:pointer}
   .check input:checked{background:var(--ink); border-color:var(--ink)}
   .check input:checked::after{content:""; width:5px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg) translate(-1px,-1px)}
+  a.hl{color:var(--ink); text-decoration-color:var(--gold); text-underline-offset:2px}
   .check span a{color:var(--ink); text-decoration-color:var(--gold)}
   .check input:checked + span{color:var(--muted); text-decoration:line-through; text-decoration-color:var(--gold-soft)}
   .review{margin:18px 0 6px; padding:18px 16px 8px; background:var(--bg); border:1px solid var(--line); text-align:center}
@@ -324,6 +325,8 @@
     <ul class="rl"><li data-t="rr_controllers"></li><li data-t="rr_locker"></li><li data-t="rr_buttons"></li><li data-t="rr_stand"></li></ul>
     <h3 data-t="rg_themed"></h3>
     <ul class="rl"><li data-t="rr_walls"></li><li data-t="rr_slides"></li></ul>
+    <div class="sharerow" style="margin-top:14px"><button class="sharebtn" onclick="shareSection('rules')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="share_info"></span></button></div>
+    <p class="sharehint" data-t="share_hint_rules"></p>
   </section>
 
   <section id="house">
@@ -429,7 +432,7 @@ en:{
  r5:"Please treat our home as you would your own.",
  house_h:"How things work",
  h_pool:"Pool & hot tub heat",
- h_pool_t:"Pool heat is available for $35 per day (2‑day minimum). Please don’t turn the heater on yourself: contact the property manager and they’ll set it up.",
+ h_pool_t:"Pool heat is available for $35 per day (2‑day minimum). Please don’t turn the heater on yourself: <a class=\"hl\" href=\"#help\">contact the property manager</a> and they’ll set it up.",
  h_ac:"Air conditioning",
  h_ac_t:"[[Thermostat locations and tips. Keep doors closed while the AC is on.]]",
  h_tv:"TVs & streaming",
@@ -557,15 +560,17 @@ en:{
  rr_trash:"Trash bags should be taken out to the bins every day.",
  rr_tv:"TVs must not be removed from the walls.",
  rr_net:"The child safety fence should be closed after each use of the pool.",
- rr_heater:"The pool heater should only be turned on by the property manager, who can be contacted at any time.",
+ rr_heater:"The pool heater should only be turned on by the <a class=\"hl\" href=\"#help\">property manager</a>, who can be contacted at any time.",
  rr_controllers:"Nintendo Switch controllers should be returned to the charger after playing.",
  rr_locker:"The Nintendo Switch locker should not be opened.",
  rr_walls:"Characters and decorations should not be removed from the walls.",
  rr_slides:"The slides are meant for kids only and should not be used by adults.",
  rg_golden:"The golden rule",
- rr_report:"Anything that breaks should be reported to us right away.",
+ rr_report:"Anything that breaks should be <a class=\"hl\" href=\"#help\">reported to us</a> right away.",
  rr_buttons:"The buttons on the Nintendo Switch console should not be pressed. The game is played only with the controllers outside the acrylic box.",
- rr_stand:"Tables and the basketball game should not be stood or climbed on."
+ rr_stand:"Tables and the basketball game should not be stood or climbed on.",
+ share_hint_rules:"Send the house rules to your group by iMessage or WhatsApp",
+ copied_text:"Copied"
 },
 es:{
  nav_wifi:"Wi‑Fi",
@@ -601,7 +606,7 @@ es:{
  r5:"Por favor, cuide nuestra casa como si fuera la suya.",
  house_h:"Cómo funciona todo",
  h_pool:"Calefacción de piscina y jacuzzi",
- h_pool_t:"La calefacción de la piscina cuesta $35 por día (mínimo 2 días). No la encienda usted mismo: contacte al administrador y él se encargará.",
+ h_pool_t:"La calefacción de la piscina cuesta $35 por día (mínimo 2 días). No la encienda usted mismo: <a class=\"hl\" href=\"#help\">contacte al administrador</a> y él se encargará.",
  h_ac:"Aire acondicionado",
  h_ac_t:"[[Ubicación de los termostatos y consejos. Mantenga las puertas cerradas con el aire encendido.]]",
  h_tv:"Televisores y streaming",
@@ -729,15 +734,17 @@ es:{
  rr_trash:"Las bolsas de basura deben ser llevadas a los contenedores todos los días.",
  rr_tv:"Los televisores no deben ser retirados de las paredes.",
  rr_net:"La valla de seguridad infantil debe ser cerrada después de cada uso de la piscina.",
- rr_heater:"La calefacción de la piscina solo debe ser encendida por el administrador, que puede ser contactado en cualquier momento.",
+ rr_heater:"La calefacción de la piscina solo debe ser encendida por el <a class=\"hl\" href=\"#help\">administrador</a>, que puede ser contactado en cualquier momento.",
  rr_controllers:"Los controles de la Nintendo Switch deben ser devueltos al cargador después de jugar.",
  rr_locker:"El armario de la Nintendo Switch no debe ser abierto.",
  rr_walls:"Los personajes y la decoración no deben ser retirados de las paredes.",
  rr_slides:"Los toboganes son solo para niños y no deben ser usados por adultos.",
  rg_golden:"La regla de oro",
- rr_report:"Cualquier daño debe ser comunicado de inmediato.",
+ rr_report:"Cualquier daño debe ser <a class=\"hl\" href=\"#help\">comunicado</a> de inmediato.",
  rr_buttons:"Los botones de la consola Nintendo Switch no deben ser presionados. Se juega solo con los controles, fuera de la caja de acrílico.",
- rr_stand:"No se debe subir ni pararse sobre las mesas ni sobre el juego de baloncesto."
+ rr_stand:"No se debe subir ni pararse sobre las mesas ni sobre el juego de baloncesto.",
+ share_hint_rules:"Envíe las normas de la casa a su grupo por iMessage o WhatsApp",
+ copied_text:"Copiado"
 },
 pt:{
  nav_wifi:"Wi‑Fi",
@@ -773,7 +780,7 @@ pt:{
  r5:"Por favor, cuide da nossa casa como se fosse a sua.",
  house_h:"Como tudo funciona",
  h_pool:"Aquecimento da piscina e jacuzzi",
- h_pool_t:"O aquecimento da piscina custa $35 por dia (mínimo de 2 dias). Não ligue o aquecedor por conta própria: fale com o administrador e ele cuida disso.",
+ h_pool_t:"O aquecimento da piscina custa $35 por dia (mínimo de 2 dias). Não ligue o aquecedor por conta própria: <a class=\"hl\" href=\"#help\">fale com o administrador</a> e ele cuida disso.",
  h_ac:"Ar-condicionado",
  h_ac_t:"[[Onde ficam os termostatos e dicas. Mantenha as portas fechadas com o ar ligado.]]",
  h_tv:"TVs e streaming",
@@ -901,15 +908,17 @@ pt:{
  rr_trash:"Os sacos de lixo devem ser levados para as lixeiras todos os dias.",
  rr_tv:"As TVs não devem ser retiradas das paredes.",
  rr_net:"A cerca de proteção infantil deve ser fechada depois de cada uso da piscina.",
- rr_heater:"O aquecedor da piscina só deve ser ligado pelo administrador, que pode ser contatado a qualquer momento.",
+ rr_heater:"O aquecedor da piscina só deve ser ligado pelo <a class=\"hl\" href=\"#help\">administrador</a>, que pode ser contatado a qualquer momento.",
  rr_controllers:"Os controles do Nintendo Switch devem ser devolvidos ao carregador depois de jogar.",
  rr_locker:"O armário do Nintendo Switch não deve ser aberto.",
  rr_walls:"Os personagens e a decoração não devem ser retirados das paredes.",
  rr_slides:"Os escorregadores são só para crianças e não devem ser usados por adultos.",
  rg_golden:"A regra de ouro",
- rr_report:"Qualquer dano deve ser comunicado a nós imediatamente.",
+ rr_report:"Qualquer dano deve ser <a class=\"hl\" href=\"#help\">comunicado a nós</a> imediatamente.",
  rr_buttons:"Os botões do console Nintendo Switch não devem ser apertados. O jogo é feito só com os controles, fora da caixa de acrílico.",
- rr_stand:"As mesas e o jogo de basquete não devem ser usados para subir ou ficar em pé."
+ rr_stand:"As mesas e o jogo de basquete não devem ser usados para subir ou ficar em pé.",
+ share_hint_rules:"Envie as regras da casa para o seu grupo por iMessage ou WhatsApp",
+ copied_text:"Copiado"
 },
 fr:{
  nav_wifi:"Wi‑Fi",
@@ -945,7 +954,7 @@ fr:{
  r5:"Merci de prendre soin de notre maison comme de la vôtre.",
  house_h:"Mode d’emploi",
  h_pool:"Chauffage piscine et jacuzzi",
- h_pool_t:"Le chauffage de la piscine coûte 35 $ par jour (2 jours minimum). Ne l’allumez pas vous-même : contactez le gestionnaire, il s’en occupera.",
+ h_pool_t:"Le chauffage de la piscine coûte 35 $ par jour (2 jours minimum). Ne l’allumez pas vous-même : <a class=\"hl\" href=\"#help\">contactez le gestionnaire</a>, il s’en occupera.",
  h_ac:"Climatisation",
  h_ac_t:"[[Emplacement des thermostats et conseils. Gardez les portes fermées quand la climatisation fonctionne.]]",
  h_tv:"Télévisions et streaming",
@@ -1073,15 +1082,17 @@ fr:{
  rr_trash:"Les sacs poubelle doivent être sortis dans les conteneurs chaque jour.",
  rr_tv:"Les télévisions ne doivent pas être décrochées des murs.",
  rr_net:"La barrière de sécurité enfants doit être refermée après chaque utilisation de la piscine.",
- rr_heater:"Le chauffage de la piscine ne doit être allumé que par le gestionnaire, qui peut être contacté à tout moment.",
+ rr_heater:"Le chauffage de la piscine ne doit être allumé que par le <a class=\"hl\" href=\"#help\">gestionnaire</a>, qui peut être contacté à tout moment.",
  rr_controllers:"Les manettes de la Nintendo Switch doivent être remises sur le chargeur après avoir joué.",
  rr_locker:"Le casier de la Nintendo Switch ne doit pas être ouvert.",
  rr_walls:"Les personnages et décorations ne doivent pas être retirés des murs.",
  rr_slides:"Les toboggans sont réservés aux enfants et ne doivent pas être utilisés par les adultes.",
  rg_golden:"La règle d’or",
- rr_report:"Toute casse doit nous être signalée immédiatement.",
+ rr_report:"Toute casse doit nous être <a class=\"hl\" href=\"#help\">signalée</a> immédiatement.",
  rr_buttons:"Les boutons de la console Nintendo Switch ne doivent pas être touchés. On joue uniquement avec les manettes, hors du boîtier en acrylique.",
- rr_stand:"Il ne faut ni monter ni se tenir debout sur les tables ou le jeu de basket."
+ rr_stand:"Il ne faut ni monter ni se tenir debout sur les tables ou le jeu de basket.",
+ share_hint_rules:"Envoyez le règlement à votre groupe par iMessage ou WhatsApp",
+ copied_text:"Copié"
 }};
 const HOME = { lat: 28.2525, lon: -81.6420 }; // Windsor Island Resort, Davenport FL
 const IOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -1203,6 +1214,18 @@ function shareChecklist(){
   const t = d.co_share_title.replace("{time}", d.ph_out) + "\n\n" + items.join("\n");
   if (navigator.share) { navigator.share({ text: t }).catch(() => {}); return; }
   if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast(d.copied_co), () => {});
+}
+/* Generic text share for a section: title, highlighted box, sub-headings and list items */
+function shareSection(id){
+  const sec = document.getElementById(id), out = [sec.querySelector("h2").innerText.trim() + " · Windsor Island", ""];
+  sec.querySelectorAll(".golden p, h3, li").forEach(el => {
+    if (el.matches(".golden p")) out.push("★ " + el.innerText.trim());
+    else if (el.tagName === "H3") out.push("", el.innerText.trim().toUpperCase());
+    else out.push("• " + el.innerText.trim());
+  });
+  const t = out.join("\n");
+  if (navigator.share) { navigator.share({ text: t }).catch(() => {}); return; }
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast(T[lang].copied_text), () => {});
 }
 function toast(msg){ const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1600); }
 
