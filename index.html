@@ -83,10 +83,10 @@
   .coprog{font:600 10.5px/1 var(--sans); letter-spacing:.12em; color:var(--gold); text-transform:uppercase}
   .check{list-style:none; padding:0; margin:6px 0 14px; border-top:1px solid var(--line)}
   .check li{margin:0; border-bottom:1px solid var(--line)}
-  .check label{display:flex; gap:12px; align-items:flex-start; padding:11px 2px; cursor:pointer; -webkit-tap-highlight-color:transparent}
-  .check input{appearance:none; -webkit-appearance:none; flex:0 0 auto; width:22px; height:22px; margin:1px 0 0; border:1.5px solid var(--gold); background:#fff; display:grid; place-content:center; cursor:pointer}
+  .check label{display:flex; gap:10px; align-items:flex-start; padding:8px 2px; font-size:13.5px; line-height:1.45; cursor:pointer; -webkit-tap-highlight-color:transparent}
+  .check input{appearance:none; -webkit-appearance:none; flex:0 0 auto; width:19px; height:19px; margin:0; border:1.5px solid var(--gold); background:#fff; display:grid; place-content:center; cursor:pointer}
   .check input:checked{background:var(--ink); border-color:var(--ink)}
-  .check input:checked::after{content:""; width:6px; height:11px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg) translate(-1px,-1px)}
+  .check input:checked::after{content:""; width:5px; height:10px; border:solid #fff; border-width:0 2px 2px 0; transform:rotate(45deg) translate(-1px,-1px)}
   .check input:checked + span{color:var(--muted); text-decoration:line-through; text-decoration-color:var(--gold-soft)}
   .review{margin:18px 0 6px; padding:18px 16px 8px; background:var(--bg); border:1px solid var(--line); text-align:center}
   .review h3{margin-top:0; font:500 24px/1.2 var(--serif); letter-spacing:0; text-transform:none}
@@ -277,7 +277,6 @@
       <li><label><input type="checkbox" data-k="co_tv"><span data-t="co_tv"></span></label></li>
       <li><label><input type="checkbox" data-k="co_rooms"><span data-t="co_rooms"></span></label></li>
       <li><label><input type="checkbox" data-k="co4"><span data-t="co4"></span></label></li>
-      <li><label><input type="checkbox" data-k="co5"><span data-t="co5"></span></label></li>
     </ul>
     <div class="sharerow"><button class="sharebtn" onclick="shareChecklist()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="share_info"></span></button></div>
     <p class="sharehint" data-t="share_hint_co"></p>
@@ -391,10 +390,9 @@ en:{
  ph_out:"10:00 AM",
  before_leave:"Before you leave",
  co1:"Load and start the dishwasher",
- co2:"Bag the trash and place it in the outside bins",
+ co2:"Bag the trash and take it to the outside bins",
  co3:"Set the AC to [[78°F]] and turn off lights and TVs",
  co4:"Close and lock all doors and windows, including the pool door",
- co5:"[[Anything else: towels, keys, pool cover]]",
  rules_h:"House rules",
  r1:"Maximum <b>16 guests</b>. No parties or events.",
  r2:"No smoking or vaping inside the house or on the pool deck.",
@@ -508,8 +506,8 @@ en:{
  copied_wifi:"Wi‑Fi details copied",
  share_hint_wifi:"Send the network and password by iMessage, WhatsApp or AirDrop",
  copied_net:"Network name copied",
- co_tv:"Sign out of your streaming accounts (Netflix, Disney+, etc.) on every TV",
- co_rooms:"Walk through every room for phones, chargers, toys, swimsuits and food in the fridge",
+ co_tv:"Sign out of streaming apps (Netflix, Disney+…) on every TV",
+ co_rooms:"Check every room for belongings and empty the fridge",
  co_prog:"{n} of {t} done",
  co_share_title:"Check-out checklist (by {time})",
  copied_co:"Checklist copied",
@@ -545,10 +543,9 @@ es:{
  ph_out:"10:00",
  before_leave:"Antes de salir",
  co1:"Cargue y encienda el lavavajillas",
- co2:"Embolse la basura y déjela en los contenedores de fuera",
+ co2:"Embolse la basura y llévela a los contenedores de fuera",
  co3:"Ponga el aire acondicionado en [[78°F]] y apague luces y televisores",
  co4:"Cierre con llave todas las puertas y ventanas, incluida la de la piscina",
- co5:"[[Otros: toallas, llaves, cubierta de la piscina]]",
  rules_h:"Normas de la casa",
  r1:"Máximo <b>16 huéspedes</b>. No se permiten fiestas ni eventos.",
  r2:"Prohibido fumar o vapear dentro de la casa y en la zona de la piscina.",
@@ -662,8 +659,8 @@ es:{
  copied_wifi:"Datos del Wi‑Fi copiados",
  share_hint_wifi:"Envíe la red y la contraseña por iMessage, WhatsApp o AirDrop",
  copied_net:"Nombre de la red copiado",
- co_tv:"Cierre sesión en sus cuentas de streaming (Netflix, Disney+, etc.) en todos los televisores",
- co_rooms:"Revise todas las habitaciones: teléfonos, cargadores, juguetes, trajes de baño y comida en la nevera",
+ co_tv:"Cierre sesión en las apps de streaming (Netflix, Disney+…) de cada TV",
+ co_rooms:"Revise todas las habitaciones y vacíe la nevera",
  co_prog:"{n} de {t} listas",
  co_share_title:"Lista de salida (antes de las {time})",
  copied_co:"Lista copiada",
@@ -699,10 +696,9 @@ pt:{
  ph_out:"10h",
  before_leave:"Antes de sair",
  co1:"Coloque a louça e ligue a lava-louças",
- co2:"Ensaque o lixo e coloque nas lixeiras do lado de fora",
+ co2:"Ensaque o lixo e leve até as lixeiras de fora",
  co3:"Deixe o ar-condicionado em [[78°F]] e desligue luzes e TVs",
  co4:"Feche e tranque todas as portas e janelas, inclusive a da piscina",
- co5:"[[Outros: toalhas, chaves, capa da piscina]]",
  rules_h:"Regras da casa",
  r1:"Máximo de <b>16 hóspedes</b>. Proibido festas ou eventos.",
  r2:"Proibido fumar ou usar vape dentro da casa e na área da piscina.",
@@ -816,8 +812,8 @@ pt:{
  copied_wifi:"Dados do Wi‑Fi copiados",
  share_hint_wifi:"Envie a rede e a senha por iMessage, WhatsApp ou AirDrop",
  copied_net:"Nome da rede copiado",
- co_tv:"Saia das suas contas de streaming (Netflix, Disney+ etc.) em todas as TVs",
- co_rooms:"Confira todos os quartos: celulares, carregadores, brinquedos, roupas de banho e comida na geladeira",
+ co_tv:"Saia dos apps de streaming (Netflix, Disney+…) em todas as TVs",
+ co_rooms:"Confira todos os quartos e esvazie a geladeira",
  co_prog:"{n} de {t} feitos",
  co_share_title:"Checklist de saída (até {time})",
  copied_co:"Checklist copiado",
@@ -856,7 +852,6 @@ fr:{
  co2:"Mettez les déchets en sac dans les poubelles extérieures",
  co3:"Réglez la climatisation sur [[78°F]] et éteignez lumières et télévisions",
  co4:"Fermez à clé toutes les portes et fenêtres, y compris celle de la piscine",
- co5:"[[Autres : serviettes, clés, bâche de piscine]]",
  rules_h:"Règlement intérieur",
  r1:"<b>16 voyageurs</b> maximum. Fêtes et événements interdits.",
  r2:"Interdiction de fumer ou de vapoter dans la maison et sur la terrasse de la piscine.",
@@ -970,8 +965,8 @@ fr:{
  copied_wifi:"Infos Wi‑Fi copiées",
  share_hint_wifi:"Envoyez le réseau et le mot de passe par iMessage, WhatsApp ou AirDrop",
  copied_net:"Nom du réseau copié",
- co_tv:"Déconnectez-vous de vos comptes de streaming (Netflix, Disney+, etc.) sur toutes les TV",
- co_rooms:"Faites le tour de toutes les pièces : téléphones, chargeurs, jouets, maillots et nourriture au frigo",
+ co_tv:"Déconnectez-vous des applis de streaming (Netflix, Disney+…) sur chaque TV",
+ co_rooms:"Vérifiez chaque pièce et videz le frigo",
  co_prog:"{n} sur {t} faits",
  co_share_title:"Liste de départ (avant {time})",
  copied_co:"Liste copiée",
