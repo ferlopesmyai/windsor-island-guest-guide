@@ -91,6 +91,31 @@
   .place small{display:block; color:var(--muted); font-size:13px}
   .place .btn{flex:0 0 auto; padding:0 14px}
 
+
+  /* 7-day planner */
+  .wx{list-style:none; padding:0; margin:4px 0 10px}
+  .wx li{display:grid; grid-template-columns:78px 34px 1fr auto; align-items:center; gap:10px; padding:10px 0; border-top:1px solid var(--line); margin:0}
+  .wx li:first-child{border-top:0}
+  .wx .d b{display:block; font:600 11px/1.3 var(--sans); letter-spacing:.14em; text-transform:uppercase}
+  .wx .d small{color:var(--muted); font-size:12.5px}
+  .wx svg{width:30px; height:30px}
+  .wx .t{font:600 16px/1.2 var(--sans)} .wx .t span{color:var(--muted); font-weight:500; font-size:14px}
+  .wx .t small{display:block; font:500 11.5px/1.3 var(--sans); color:var(--muted)}
+  .wx .p{text-align:center} .wx .p small{display:block; font-size:11.5px; color:var(--muted); margin-top:4px}
+  .chip{font:600 9.5px/1 var(--sans); letter-spacing:.12em; text-transform:uppercase; padding:7px 8px; border:1px solid; white-space:nowrap; text-align:center}
+  .chip.park{color:#0e3b43; border-color:#0e3b43; background:#eef4f4}
+  .chip.resort{color:#8a6a35; border-color:#b08d57; background:#fbf5ea}
+  .chip.house{color:#6b5a7a; border-color:#a597b3; background:#f5f2f8}
+  .legend{font-size:13px; color:var(--muted); margin:6px 0 10px}
+  .legend div{display:flex; gap:10px; align-items:flex-start; margin:6px 0}
+  .legend .chip{flex:0 0 auto; min-width:92px}
+  .wxload{color:var(--muted); font-style:italic; padding:10px 0}
+  /* wifi share */
+  .wqrbox{display:none; text-align:center; border:1px solid var(--line); padding:18px; margin:4px 0 14px}
+  .wqrbox.open{display:block}
+  .wqr{width:180px; height:180px; display:block; margin:0 auto 10px}
+  .wqrbox p{font-size:13px; color:var(--muted); margin:0}
+  .btn.wa{background:transparent; color:var(--ink)}
   .ph{color:var(--muted); font-style:italic; border-bottom:1px dashed var(--gold-soft)}
   footer{text-align:center; padding:8px 20px calc(36px + env(safe-area-inset-bottom))}
   footer p{font:italic 500 19px/1.4 var(--serif); margin:0}
@@ -106,7 +131,7 @@
     <button data-lang="en">EN</button><button data-lang="es">ES</button><button data-lang="pt">PT</button><button data-lang="fr">FR</button>
   </div>
   <nav class="toc">
-    <a href="#alerts" data-t="nav_alerts"></a><a href="#wifi" data-t="nav_wifi"></a><a href="#stay" data-t="nav_stay"></a>
+    <a href="#week" data-t="nav_week"></a><a href="#alerts" data-t="nav_alerts"></a><a href="#wifi" data-t="nav_wifi"></a><a href="#stay" data-t="nav_stay"></a>
     <a href="#rules" data-t="nav_rules"></a><a href="#house" data-t="nav_house"></a><a href="#resort" data-t="nav_resort"></a>
     <a href="#around" data-t="nav_around"></a><a href="#tips" data-t="nav_tips"></a><a href="#help" data-t="nav_help"></a>
   </nav>
@@ -125,6 +150,16 @@
 </header>
 
 <main>
+  <section id="week">
+    <div class="sk" data-t="nav_week"></div><h2 data-t="wx_h"></h2>
+    <ul class="wx" id="wx"><li class="wxload" data-t="wx_loading"></li></ul>
+    <div class="legend">
+      <div><span class="chip park" data-t="wx_park"></span><span data-t="wx_park_t"></span></div>
+      <div><span class="chip resort" data-t="wx_resort"></span><span data-t="wx_resort_t"></span></div>
+      <div><span class="chip house" data-t="wx_house"></span><span data-t="wx_house_t"></span></div>
+    </div>
+  </section>
+
   <section class="welcome"><p data-t="welcome"></p></section>
 
   <section id="alerts" class="alert">
@@ -134,9 +169,18 @@
 
   <section id="wifi">
     <div class="sk" data-t="nav_wifi"></div><h2 data-t="wifi_h"></h2>
-    <div class="kv"><span class="k" data-t="wifi_net"></span><span class="v" id="wifi-name" data-t="ph_wifi_net"></span></div>
-    <div class="kv"><span class="k" data-t="wifi_pass"></span><span class="v big" id="wifi-pass" data-t="ph_wifi_pass"></span></div>
+    <div class="kv"><span class="k" data-t="wifi_net"></span><span class="v" id="wifi-name">MasterVacationHomes</span></div>
+    <div class="kv"><span class="k" data-t="wifi_pass"></span><span class="v big" id="wifi-pass">welcometoorlando</span></div>
     <div class="btns"><button class="btn" onclick="copyText('wifi-pass','copied_pass')" data-t="copy_pass"></button></div>
+    <h3 data-t="share_h"></h3>
+    <div class="btns">
+      <button class="btn ghost" id="share-native" hidden onclick="shareWifi()" data-t="share"></button>
+      <a class="btn ghost" id="share-sms" data-t="share_sms"></a>
+      <a class="btn ghost" id="share-wa" target="_blank" rel="noopener">WhatsApp</a>
+      <button class="btn ghost" onclick="document.getElementById('wqrbox').classList.toggle('open')" data-t="show_qr"></button>
+    </div>
+    <div class="wqrbox" id="wqrbox"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 264 264" class="wqr" role="img" aria-label="Wi-Fi QR"><path transform="scale(8)" class="qrline" stroke="#0e3b43" d="M0 0.5h7m1 0h3m1 0h1m1 0h5m2 0h1m4 0h7m-33 1h1m5 0h1m2 0h4m3 0h4m1 0h2m1 0h1m1 0h1m5 0h1m-33 1h1m1 0h3m1 0h1m4 0h3m3 0h2m2 0h1m4 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m2 0h1m5 0h1m1 0h3m1 0h1m-33 1h1m1 0h3m1 0h1m1 0h3m3 0h1m3 0h1m1 0h4m2 0h1m1 0h3m1 0h1m-33 1h1m5 0h1m1 0h3m1 0h2m2 0h4m2 0h1m3 0h1m5 0h1m-33 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-25 1h4m2 0h6m1 0h1m2 0h1m-25 1h1m3 0h1m1 0h4m1 0h2m4 0h1m2 0h4m1 0h5m2 0h1m-32 1h1m2 0h2m2 0h1m1 0h2m1 0h4m1 0h1m4 0h2m1 0h2m4 0h1m-33 1h1m1 0h6m2 0h1m4 0h3m4 0h3m2 0h1m3 0h1m-32 1h2m3 0h1m3 0h1m4 0h4m1 0h4m2 0h3m3 0h2m-32 1h2m2 0h2m3 0h1m1 0h4m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m-31 1h2m2 0h1m2 0h3m1 0h2m2 0h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m2 0h3m-32 1h1m3 0h2m1 0h2m4 0h1m1 0h2m2 0h4m1 0h1m1 0h3m1 0h1m-32 1h3m2 0h1m3 0h1m1 0h1m1 0h1m3 0h5m1 0h4m2 0h1m1 0h2m-32 1h2m3 0h2m2 0h2m1 0h3m1 0h1m3 0h2m3 0h4m2 0h1m-33 1h1m2 0h1m3 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h2m3 0h1m2 0h2m-29 1h1m1 0h3m3 0h1m2 0h1m1 0h2m1 0h1m2 0h1m1 0h8m-31 1h5m2 0h2m1 0h2m1 0h2m4 0h1m1 0h2m2 0h2m1 0h1m2 0h2m-33 1h2m1 0h5m2 0h2m3 0h2m2 0h5m2 0h1m1 0h1m1 0h3m-33 1h1m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h2m3 0h1m4 0h1m1 0h1m1 0h1m4 0h1m-31 1h2m1 0h2m1 0h2m1 0h1m1 0h3m1 0h2m3 0h3m3 0h4m-28 1h1m3 0h3m1 0h2m1 0h3m2 0h2m1 0h2m3 0h1m2 0h1m-32 1h2m1 0h2m1 0h1m2 0h1m4 0h1m2 0h1m1 0h1m1 0h2m1 0h6m2 0h1m-25 1h1m2 0h3m1 0h2m1 0h1m3 0h3m3 0h1m-29 1h7m1 0h1m2 0h1m3 0h1m1 0h1m2 0h3m1 0h1m1 0h1m1 0h1m2 0h1m-32 1h1m5 0h1m2 0h1m2 0h3m2 0h2m1 0h2m1 0h2m3 0h2m1 0h1m-32 1h1m1 0h3m1 0h1m1 0h1m2 0h1m2 0h2m2 0h5m1 0h6m2 0h1m-33 1h1m1 0h3m1 0h1m3 0h1m1 0h1m3 0h2m5 0h2m1 0h2m1 0h2m-31 1h1m1 0h3m1 0h1m9 0h2m3 0h1m1 0h1m4 0h1m1 0h1m-31 1h1m5 0h1m2 0h1m7 0h11m-28 1h7m1 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h5m1 0h1m1 0h1m3 0h1"/></svg>
+<p data-t="qr_note"></p></div>
   </section>
 
   <section id="stay">
@@ -169,32 +213,41 @@
   <section id="resort">
     <div class="sk" data-t="nav_resort"></div><h2 data-t="resort_h"></h2>
     <p data-t="resort_t"></p>
+    <ul><li data-t="rs1"></li><li data-t="rs2"></li><li data-t="rs3"></li><li data-t="rs4"></li><li data-t="rs5"></li></ul>
   </section>
 
   <section id="around">
     <div class="sk" data-t="nav_around"></div><h2 data-t="around_h"></h2>
-    <div class="kv"><span class="k" data-t="address"></span><span class="v" id="addr" data-t="ph_addr"></span></div>
+    <div class="kv"><span class="k" data-t="address"></span><span class="v" id="addr">3763 Lana Ave, Davenport, FL 33897</span></div>
     <div class="btns">
       <button class="btn ghost" onclick="copyText('addr','copied_addr')" data-t="copy_addr"></button>
-      <a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?q=Windsor+Island+Resort+Davenport+FL" data-t="open_maps"></a>
+      <a class="btn ghost dir" target="_blank" rel="noopener" data-dest="3763 Lana Ave, Davenport, FL 33897" data-q="1" data-t="open_maps"></a>
     </div>
-    <div class="place"><div><b>Walt Disney World</b><small data-t="ph_drive"></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=Walt+Disney+World+Resort" data-t="directions"></a></div>
-    <div class="place"><div><b>Universal Orlando</b><small data-t="ph_drive"></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=Universal+Orlando+Resort" data-t="directions"></a></div>
-    <div class="place"><div><b data-t="airport"></b><small data-t="ph_drive"></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?daddr=Orlando+International+Airport" data-t="directions"></a></div>
-    <div class="place"><div><b data-t="grocery"></b><small data-t="ph_grocery"></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?q=grocery&amp;near=Windsor+Island+Resort+Davenport+FL" data-t="directions"></a></div>
-    <div class="place"><div><b data-t="pharmacy"></b><small data-t="ph_pharmacy"></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?q=pharmacy&amp;near=Windsor+Island+Resort+Davenport+FL" data-t="directions"></a></div>
+    <h3 data-t="g_parks"></h3>
+    <div class="place"><div><b>Walt Disney World</b><small>≈ 20–25 min</small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Walt Disney World Resort, Lake Buena Vista, FL" data-t="directions"></a></div>
+    <div class="place"><div><b>Disney Springs</b><small>≈ 25–30 min · <span data-t="disney_springs_s"></span></small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Disney Springs, Lake Buena Vista, FL" data-t="directions"></a></div>
+    <div class="place"><div><b>SeaWorld Orlando</b><small>≈ 30–35 min</small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="SeaWorld Orlando" data-t="directions"></a></div>
+    <div class="place"><div><b>LEGOLAND Florida</b><small>≈ 35 min</small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="LEGOLAND Florida Resort, Winter Haven, FL" data-t="directions"></a></div>
+    <div class="place"><div><b>Universal Orlando</b><small>≈ 35–40 min</small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Universal Orlando Resort" data-t="directions"></a></div>
+    <h3 data-t="g_daily"></h3>
+    <div class="place"><div><b>Publix · Berry Town Center</b><small>≈ 5 min · <span data-t="publix_s"></span></small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Publix Berry Town Center, Davenport, FL" data-t="directions"></a></div>
+    <div class="place"><div><b>Posner Park</b><small>≈ 15 min · <span data-t="posner_s"></span></small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Posner Park, Davenport, FL" data-t="directions"></a></div>
+    <div class="place"><div><b>Orlando Premium Outlets</b><small>≈ 30–35 min · <span data-t="outlets_s"></span></small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Orlando Vineland Premium Outlets" data-t="directions"></a></div>
+    <h3 data-t="g_travel"></h3>
+    <div class="place"><div><b data-t="airport"></b><small>≈ 40–45 min</small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="Orlando International Airport (MCO)" data-t="directions"></a></div>
   </section>
 
   <section id="tips">
     <div class="sk" data-t="nav_tips"></div><h2 data-t="tips_h"></h2>
-    <ul><li data-t="t1"></li><li data-t="t2"></li><li data-t="t3"></li></ul>
+    <ul><li data-t="t1"></li><li data-t="t2"></li><li data-t="t3"></li><li data-t="t4"></li></ul>
   </section>
 
   <section id="help">
     <div class="sk" data-t="nav_help"></div><h2 data-t="help_h"></h2>
     <div class="place"><div><b data-t="emergency"></b><small data-t="emergency_s"></small></div><a class="btn" href="tel:911" data-t="call911"></a></div>
-    <div class="place"><div><b data-t="manager"></b><small data-t="ph_manager"></small></div><a class="btn ghost" href="#" data-t="call"></a></div>
-    <div class="place"><div><b data-t="hospital"></b><small data-t="ph_hospital"></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://maps.apple.com/?q=urgent+care&amp;near=Windsor+Island+Resort+Davenport+FL" data-t="directions"></a></div>
+    <div class="place"><div><b>Master Vacation Homes</b><small><span data-t="manager"></span><br><span style="white-space:nowrap">+1 (407) 873‑0226</span></small></div>
+      <div class="btns" style="margin:0;flex-wrap:nowrap"><a class="btn ghost" href="tel:+14078730226" data-t="call"></a><a class="btn ghost" href="sms:+14078730226" data-t="text"></a></div></div>
+    <div class="place"><div><b>AdventHealth Celebration</b><small><span data-t="hospital"></span> · ≈ 25 min</small></div><a class="btn ghost dir" target="_blank" rel="noopener" data-dest="AdventHealth Celebration, 400 Celebration Pl, Celebration, FL" data-t="directions"></a></div>
     <p style="color:var(--muted);font-size:13.5px;margin-top:10px" data-t="nonurgent"></p>
   </section>
 </main>
@@ -206,127 +259,458 @@
 /* Text in [[double brackets]] is a placeholder still to be filled in. */
 const T = {
 en:{
- nav_alerts:"Alerts", nav_wifi:"Wi‑Fi", nav_stay:"Check‑in & out", nav_rules:"House rules", nav_house:"The house", nav_resort:"Resort",
- nav_around:"Getting around", nav_tips:"Local tips", nav_help:"Help",
- kicker:"Windsor Island Resort", kicker2:"Orlando, Florida", title:"Guest Guide", tagline:"Everything you need for a wonderful stay",
+ nav_alerts:"Alerts",
+ nav_wifi:"Wi‑Fi",
+ nav_stay:"Check‑in & out",
+ nav_rules:"House rules",
+ nav_house:"The house",
+ nav_resort:"Resort",
+ nav_around:"Getting around",
+ nav_tips:"Local tips",
+ nav_help:"Help",
+ kicker:"Windsor Island Resort",
+ kicker2:"Orlando, Florida",
+ title:"Guest Guide",
+ tagline:"Everything you need for a wonderful stay",
  welcome:"Welcome to our home. We're delighted you chose to spend your Orlando vacation with us. [[A short personal note from the family]]",
- alerts_h:"Good to know", alert_pool:"<b>Pool safety:</b> children must be supervised at all times around the pool and spa. No diving.",
+ alerts_h:"Good to know",
+ alert_pool:"<b>Pool safety:</b> children must be supervised at all times around the pool and spa. No diving.",
  alert_now:"[[Current notices, such as pool heater service, resort maintenance or weather]]",
- wifi_h:"Stay connected", wifi_net:"Network", wifi_pass:"Password", ph_wifi_net:"[[Network name]]", ph_wifi_pass:"[[Password]]",
- copy_pass:"Copy password", copied_pass:"Password copied",
- stay_h:"Arrival & departure", checkin:"Check‑in from", checkout:"Check‑out by", ph_in:"[[4:00 PM]]", ph_out:"[[10:00 AM]]",
- door_code:"Your door code is sent privately through the Airbnb app.", before_leave:"Before you leave",
- co1:"Load and start the dishwasher", co2:"Bag the trash and place it in the outside bins", co3:"Set the AC to [[78°F]] and turn off lights and TVs",
- co4:"Close and lock all doors and windows, including the pool door", co5:"[[Anything else: towels, keys, pool cover]]",
- rules_h:"House rules", r1:"Maximum <b>16 guests</b>. No parties or events.", r2:"No smoking or vaping inside the house or on the pool deck.",
- r3:"Quiet hours [[10 PM – 8 AM]], as required by the resort.", r4:"Pets: [[allowed / not allowed]]",
- r5:"Please treat our home as your own, and let us know right away if anything breaks.", r6:"[[Other rules that matter most]]",
- house_h:"How things work", h_pool:"Pool & spa heat", h_pool_t:"[[How to turn on the heat, how long it takes, any fee]]",
- h_ac:"Air conditioning", h_ac_t:"[[Thermostat locations and tips. Keep doors closed while the AC is on.]]",
- h_tv:"TVs & streaming", h_tv_t:"[[Remotes, apps, and how to sign in and out of your own accounts]]",
- h_game:"Game room", h_game_t:"[[What's there and how to use it]]", h_kitchen:"Kitchen", h_kitchen_t:"[[Coffee maker, dishwasher pods, where things are]]",
- h_laundry:"Washer & dryer", h_laundry_t:"[[Location and detergent]]", h_trash:"Trash & recycling", h_trash_t:"Pickup days: [[days]]. Bins are [[location]].",
- resort_h:"The resort", resort_t:"Windsor Island is a gated resort. [[Gate instructions, guest passes, clubhouse and water park hours, parking rules]]",
- around_h:"Getting around", address:"Address", ph_addr:"[[Street address, Davenport, FL]]", copy_addr:"Copy address", copied_addr:"Address copied",
- open_maps:"Open in Maps", directions:"Directions", airport:"Orlando Airport (MCO)", grocery:"Grocery", pharmacy:"Pharmacy",
- ph_drive:"[[Drive time]]", ph_grocery:"[[Nearest supermarket]]", ph_pharmacy:"[[Nearest pharmacy]]",
- tips_h:"Our favorite tips", t1:"[[Favorite restaurants]]", t2:"[[Shopping and outlets]]", t3:"[[Theme park tips: best days, parking, rainy-day plans]]",
- help_h:"Help & emergencies", emergency:"Emergency", emergency_s:"Police, fire, ambulance", call911:"Call 911",
- manager:"Property manager", ph_manager:"[[Name and hours]]", call:"Call", hospital:"Hospital / urgent care", ph_hospital:"[[Nearest location]]",
- nonurgent:"For anything non‑urgent, message us in the Airbnb app.", footer:"We hope you enjoy your stay."
+ wifi_h:"Stay connected",
+ wifi_net:"Network",
+ wifi_pass:"Password",
+ copy_pass:"Copy password",
+ copied_pass:"Password copied",
+ stay_h:"Arrival & departure",
+ checkin:"Check‑in from",
+ checkout:"Check‑out by",
+ ph_in:"4:00 PM",
+ ph_out:"10:00 AM",
+ door_code:"Your door code is sent privately through the Airbnb app.",
+ before_leave:"Before you leave",
+ co1:"Load and start the dishwasher",
+ co2:"Bag the trash and place it in the outside bins",
+ co3:"Set the AC to [[78°F]] and turn off lights and TVs",
+ co4:"Close and lock all doors and windows, including the pool door",
+ co5:"[[Anything else: towels, keys, pool cover]]",
+ rules_h:"House rules",
+ r1:"Maximum <b>16 guests</b>. No parties or events.",
+ r2:"No smoking or vaping inside the house or on the pool deck.",
+ r3:"Quiet hours 10 PM – 7 AM, as required by the resort.",
+ r4:"Pets: [[allowed / not allowed]]",
+ r5:"Please treat our home as your own, and let us know right away if anything breaks.",
+ r6:"[[Other rules that matter most]]",
+ house_h:"How things work",
+ h_pool:"Pool & spa heat",
+ h_pool_t:"[[How to turn on the heat, how long it takes, any fee]]",
+ h_ac:"Air conditioning",
+ h_ac_t:"[[Thermostat locations and tips. Keep doors closed while the AC is on.]]",
+ h_tv:"TVs & streaming",
+ h_tv_t:"[[Remotes, apps, and how to sign in and out of your own accounts]]",
+ h_game:"Game room",
+ h_game_t:"[[What's there and how to use it]]",
+ h_kitchen:"Kitchen",
+ h_kitchen_t:"[[Coffee maker, dishwasher pods, where things are]]",
+ h_laundry:"Washer & dryer",
+ h_laundry_t:"[[Location and detergent]]",
+ h_trash:"Trash & recycling",
+ h_trash_t:"Pickup days: [[days]]. Bins are [[location]].",
+ resort_h:"The resort",
+ resort_t:"Windsor Island is a gated resort with a staffed security gate. When you arrive, give the guard the reservation name and show a photo ID. The clubhouse facilities are included for our guests.",
+ around_h:"Getting around",
+ address:"Address",
+ copy_addr:"Copy address",
+ copied_addr:"Address copied",
+ open_maps:"Open in Maps",
+ directions:"Directions",
+ airport:"Orlando Airport (MCO)",
+ tips_h:"Our favorite tips",
+ t1:"[[Our favorite restaurants]]",
+ t2:"Start park days early: arriving 30–45 minutes before opening means shorter lines.",
+ t3:"Florida afternoons often bring short thunderstorms, especially in summer. Plan indoor rides or a break at the house.",
+ help_h:"Help & emergencies",
+ emergency:"Emergency",
+ emergency_s:"Police, fire, ambulance",
+ call911:"Call 911",
+ manager:"Guest support",
+ call:"Call",
+ hospital:"Hospital & emergency room",
+ nonurgent:"For anything non‑urgent, you can also message us in the Airbnb app.",
+ footer:"We hope you enjoy your stay.",
+ nav_week:"7‑day planner",
+ wx_h:"Plan your week",
+ wx_loading:"Loading the forecast…",
+ wx_err:"The forecast isn't available right now. Please try again later.",
+ wx_today:"Today",
+ wx_rain:"rain",
+ wx_park:"Park day",
+ wx_resort:"Resort day",
+ wx_house:"House day",
+ wx_park_t:"Low chance of rain: a great day for the theme parks.",
+ wx_resort_t:"Some showers possible: stay close and enjoy the resort pool and lazy river.",
+ wx_house_t:"Rain likely: a good day for the game room, movies and the private pool between showers.",
+ share_h:"Share the Wi‑Fi",
+ share:"Share…",
+ share_sms:"Message",
+ show_qr:"Wi‑Fi QR code",
+ qr_note:"Friends can point their phone camera at this code to join the network automatically.",
+ share_text:"Wi‑Fi at our Orlando vacation home\nNetwork: MasterVacationHomes\nPassword: welcometoorlando",
+ rs1:"Resort pool with waterslide, lazy river, pool bar and cabanas",
+ rs2:"Spa, fitness center and game room",
+ rs3:"Mini‑golf, beach volleyball and basketball courts",
+ rs4:"Café, hammock garden and a fire pit with views of the evening fireworks",
+ rs5:"[[Clubhouse hours and wristband or pass rules]]",
+ g_parks:"Theme parks",
+ g_daily:"Groceries & shopping",
+ g_travel:"Airport",
+ disney_springs_s:"shopping & dining",
+ publix_s:"groceries & pharmacy",
+ posner_s:"Target, shops & restaurants",
+ outlets_s:"outlet shopping",
+ text:"Text",
+ t4:"Posner Park, about 15 minutes away, has a Target and many restaurants for supplies and easy dinners."
 },
 es:{
- nav_alerts:"Avisos", nav_wifi:"Wi‑Fi", nav_stay:"Entrada y salida", nav_rules:"Normas", nav_house:"La casa", nav_resort:"Resort",
- nav_around:"Cómo llegar", nav_tips:"Recomendaciones", nav_help:"Ayuda",
- kicker:"Windsor Island Resort", kicker2:"Orlando, Florida", title:"Guía del Huésped", tagline:"Todo lo que necesita para una estancia maravillosa",
+ nav_alerts:"Avisos",
+ nav_wifi:"Wi‑Fi",
+ nav_stay:"Entrada y salida",
+ nav_rules:"Normas",
+ nav_house:"La casa",
+ nav_resort:"Resort",
+ nav_around:"Cómo llegar",
+ nav_tips:"Recomendaciones",
+ nav_help:"Ayuda",
+ kicker:"Windsor Island Resort",
+ kicker2:"Orlando, Florida",
+ title:"Guía del Huésped",
+ tagline:"Todo lo que necesita para una estancia maravillosa",
  welcome:"Bienvenidos a nuestra casa. Nos alegra mucho que hayan elegido pasar sus vacaciones en Orlando con nosotros. [[Una breve nota personal de la familia]]",
- alerts_h:"Información importante", alert_pool:"<b>Seguridad en la piscina:</b> los niños deben estar siempre supervisados en la piscina y el jacuzzi. Prohibido tirarse de cabeza.",
+ alerts_h:"Información importante",
+ alert_pool:"<b>Seguridad en la piscina:</b> los niños deben estar siempre supervisados en la piscina y el jacuzzi. Prohibido tirarse de cabeza.",
  alert_now:"[[Avisos actuales, como mantenimiento de la calefacción de la piscina, obras en el resort o clima]]",
- wifi_h:"Manténgase conectado", wifi_net:"Red", wifi_pass:"Contraseña", ph_wifi_net:"[[Nombre de la red]]", ph_wifi_pass:"[[Contraseña]]",
- copy_pass:"Copiar contraseña", copied_pass:"Contraseña copiada",
- stay_h:"Llegada y salida", checkin:"Entrada desde", checkout:"Salida hasta", ph_in:"[[16:00]]", ph_out:"[[10:00]]",
- door_code:"El código de la puerta se envía en privado por la app de Airbnb.", before_leave:"Antes de salir",
- co1:"Cargue y encienda el lavavajillas", co2:"Embolse la basura y déjela en los contenedores de fuera", co3:"Ponga el aire acondicionado en [[78°F]] y apague luces y televisores",
- co4:"Cierre con llave todas las puertas y ventanas, incluida la de la piscina", co5:"[[Otros: toallas, llaves, cubierta de la piscina]]",
- rules_h:"Normas de la casa", r1:"Máximo <b>16 huéspedes</b>. No se permiten fiestas ni eventos.", r2:"Prohibido fumar o vapear dentro de la casa y en la zona de la piscina.",
- r3:"Horario de silencio [[22:00 – 8:00]], según las normas del resort.", r4:"Mascotas: [[permitidas / no permitidas]]",
- r5:"Por favor, cuiden nuestra casa como si fuera suya y avísennos enseguida si algo se rompe.", r6:"[[Otras normas importantes]]",
- house_h:"Cómo funciona todo", h_pool:"Calefacción de piscina y jacuzzi", h_pool_t:"[[Cómo encenderla, cuánto tarda, si tiene costo]]",
- h_ac:"Aire acondicionado", h_ac_t:"[[Ubicación de los termostatos y consejos. Mantenga las puertas cerradas con el aire encendido.]]",
- h_tv:"Televisores y streaming", h_tv_t:"[[Mandos, aplicaciones y cómo iniciar y cerrar sesión en sus cuentas]]",
- h_game:"Sala de juegos", h_game_t:"[[Qué hay y cómo usarlo]]", h_kitchen:"Cocina", h_kitchen_t:"[[Cafetera, pastillas del lavavajillas, dónde está cada cosa]]",
- h_laundry:"Lavadora y secadora", h_laundry_t:"[[Ubicación y detergente]]", h_trash:"Basura y reciclaje", h_trash_t:"Días de recogida: [[días]]. Los contenedores están en [[ubicación]].",
- resort_h:"El resort", resort_t:"Windsor Island es un resort con acceso controlado. [[Instrucciones de la entrada, pases de huésped, horarios del club y del parque acuático, normas de estacionamiento]]",
- around_h:"Cómo llegar", address:"Dirección", ph_addr:"[[Dirección, Davenport, FL]]", copy_addr:"Copiar dirección", copied_addr:"Dirección copiada",
- open_maps:"Abrir en Mapas", directions:"Ruta", airport:"Aeropuerto de Orlando (MCO)", grocery:"Supermercado", pharmacy:"Farmacia",
- ph_drive:"[[Tiempo en coche]]", ph_grocery:"[[Supermercado más cercano]]", ph_pharmacy:"[[Farmacia más cercana]]",
- tips_h:"Nuestras recomendaciones", t1:"[[Restaurantes favoritos]]", t2:"[[Compras y outlets]]", t3:"[[Consejos para los parques: mejores días, estacionamiento, planes para días de lluvia]]",
- help_h:"Ayuda y emergencias", emergency:"Emergencias", emergency_s:"Policía, bomberos, ambulancia", call911:"Llamar al 911",
- manager:"Administrador de la propiedad", ph_manager:"[[Nombre y horario]]", call:"Llamar", hospital:"Hospital / urgencias", ph_hospital:"[[Lugar más cercano]]",
- nonurgent:"Para cualquier asunto no urgente, escríbanos por la app de Airbnb.", footer:"Esperamos que disfruten su estancia."
+ wifi_h:"Manténgase conectado",
+ wifi_net:"Red",
+ wifi_pass:"Contraseña",
+ copy_pass:"Copiar contraseña",
+ copied_pass:"Contraseña copiada",
+ stay_h:"Llegada y salida",
+ checkin:"Entrada desde",
+ checkout:"Salida hasta",
+ ph_in:"16:00",
+ ph_out:"10:00",
+ door_code:"El código de la puerta se envía en privado por la app de Airbnb.",
+ before_leave:"Antes de salir",
+ co1:"Cargue y encienda el lavavajillas",
+ co2:"Embolse la basura y déjela en los contenedores de fuera",
+ co3:"Ponga el aire acondicionado en [[78°F]] y apague luces y televisores",
+ co4:"Cierre con llave todas las puertas y ventanas, incluida la de la piscina",
+ co5:"[[Otros: toallas, llaves, cubierta de la piscina]]",
+ rules_h:"Normas de la casa",
+ r1:"Máximo <b>16 huéspedes</b>. No se permiten fiestas ni eventos.",
+ r2:"Prohibido fumar o vapear dentro de la casa y en la zona de la piscina.",
+ r3:"Horario de silencio de 22:00 a 7:00, según las normas del resort.",
+ r4:"Mascotas: [[permitidas / no permitidas]]",
+ r5:"Por favor, cuiden nuestra casa como si fuera suya y avísennos enseguida si algo se rompe.",
+ r6:"[[Otras normas importantes]]",
+ house_h:"Cómo funciona todo",
+ h_pool:"Calefacción de piscina y jacuzzi",
+ h_pool_t:"[[Cómo encenderla, cuánto tarda, si tiene costo]]",
+ h_ac:"Aire acondicionado",
+ h_ac_t:"[[Ubicación de los termostatos y consejos. Mantenga las puertas cerradas con el aire encendido.]]",
+ h_tv:"Televisores y streaming",
+ h_tv_t:"[[Mandos, aplicaciones y cómo iniciar y cerrar sesión en sus cuentas]]",
+ h_game:"Sala de juegos",
+ h_game_t:"[[Qué hay y cómo usarlo]]",
+ h_kitchen:"Cocina",
+ h_kitchen_t:"[[Cafetera, pastillas del lavavajillas, dónde está cada cosa]]",
+ h_laundry:"Lavadora y secadora",
+ h_laundry_t:"[[Ubicación y detergente]]",
+ h_trash:"Basura y reciclaje",
+ h_trash_t:"Días de recogida: [[días]]. Los contenedores están en [[ubicación]].",
+ resort_h:"El resort",
+ resort_t:"Windsor Island es un resort cerrado con caseta de seguridad. Al llegar, indique al guardia el nombre de la reserva y muestre un documento con foto. Las instalaciones del club están incluidas para nuestros huéspedes.",
+ around_h:"Cómo llegar",
+ address:"Dirección",
+ copy_addr:"Copiar dirección",
+ copied_addr:"Dirección copiada",
+ open_maps:"Abrir en Mapas",
+ directions:"Ruta",
+ airport:"Aeropuerto de Orlando (MCO)",
+ tips_h:"Nuestras recomendaciones",
+ t1:"[[Nuestros restaurantes favoritos]]",
+ t2:"Empiece temprano los días de parque: llegar 30–45 minutos antes de la apertura significa filas más cortas.",
+ t3:"En Florida las tardes suelen traer tormentas cortas, sobre todo en verano. Planee atracciones cubiertas o un descanso en la casa.",
+ help_h:"Ayuda y emergencias",
+ emergency:"Emergencias",
+ emergency_s:"Policía, bomberos, ambulancia",
+ call911:"Llamar al 911",
+ manager:"Atención al huésped",
+ call:"Llamar",
+ hospital:"Hospital y urgencias",
+ nonurgent:"Para asuntos no urgentes, también puede escribirnos por la app de Airbnb.",
+ footer:"Esperamos que disfruten su estancia.",
+ nav_week:"Plan de 7 días",
+ wx_h:"Planifique su semana",
+ wx_loading:"Cargando el pronóstico…",
+ wx_err:"El pronóstico no está disponible en este momento. Inténtelo más tarde.",
+ wx_today:"Hoy",
+ wx_rain:"lluvia",
+ wx_park:"Día de parque",
+ wx_resort:"Día de resort",
+ wx_house:"Día en casa",
+ wx_park_t:"Poca probabilidad de lluvia: un día ideal para los parques temáticos.",
+ wx_resort_t:"Posibles chubascos: quédese cerca y disfrute de la piscina y el río lento del resort.",
+ wx_house_t:"Probable lluvia: buen día para la sala de juegos, películas y la piscina privada entre chubascos.",
+ share_h:"Compartir el Wi‑Fi",
+ share:"Compartir…",
+ share_sms:"Mensaje",
+ show_qr:"Código QR del Wi‑Fi",
+ qr_note:"Sus acompañantes pueden apuntar la cámara del teléfono a este código para conectarse automáticamente.",
+ share_text:"Wi‑Fi de nuestra casa de vacaciones en Orlando\nRed: MasterVacationHomes\nContraseña: welcometoorlando",
+ rs1:"Piscina con tobogán, río lento, bar y cabañas",
+ rs2:"Spa, gimnasio y sala de juegos",
+ rs3:"Minigolf, vóley playa y canchas de baloncesto",
+ rs4:"Café, jardín de hamacas y fogata con vista a los fuegos artificiales nocturnos",
+ rs5:"[[Horario del club y normas de pulseras o pases]]",
+ g_parks:"Parques temáticos",
+ g_daily:"Supermercado y compras",
+ g_travel:"Aeropuerto",
+ disney_springs_s:"compras y restaurantes",
+ publix_s:"supermercado y farmacia",
+ posner_s:"Target, tiendas y restaurantes",
+ outlets_s:"outlets",
+ text:"SMS",
+ t4:"Posner Park, a unos 15 minutos, tiene un Target y muchos restaurantes para compras y cenas fáciles."
 },
 pt:{
- nav_alerts:"Avisos", nav_wifi:"Wi‑Fi", nav_stay:"Entrada e saída", nav_rules:"Regras", nav_house:"A casa", nav_resort:"Resort",
- nav_around:"Como chegar", nav_tips:"Dicas", nav_help:"Ajuda",
- kicker:"Windsor Island Resort", kicker2:"Orlando, Flórida", title:"Guia do Hóspede", tagline:"Tudo o que você precisa para uma estadia maravilhosa",
+ nav_alerts:"Avisos",
+ nav_wifi:"Wi‑Fi",
+ nav_stay:"Entrada e saída",
+ nav_rules:"Regras",
+ nav_house:"A casa",
+ nav_resort:"Resort",
+ nav_around:"Como chegar",
+ nav_tips:"Dicas",
+ nav_help:"Ajuda",
+ kicker:"Windsor Island Resort",
+ kicker2:"Orlando, Flórida",
+ title:"Guia do Hóspede",
+ tagline:"Tudo o que você precisa para uma estadia maravilhosa",
  welcome:"Bem-vindos à nossa casa. Ficamos muito felizes por vocês escolherem passar as férias em Orlando com a gente. [[Uma breve mensagem pessoal da família]]",
- alerts_h:"Bom saber", alert_pool:"<b>Segurança na piscina:</b> crianças devem estar sempre acompanhadas na piscina e na jacuzzi. Proibido mergulhar de cabeça.",
+ alerts_h:"Bom saber",
+ alert_pool:"<b>Segurança na piscina:</b> crianças devem estar sempre acompanhadas na piscina e na jacuzzi. Proibido mergulhar de cabeça.",
  alert_now:"[[Avisos atuais, como manutenção do aquecedor da piscina, obras no resort ou clima]]",
- wifi_h:"Fique conectado", wifi_net:"Rede", wifi_pass:"Senha", ph_wifi_net:"[[Nome da rede]]", ph_wifi_pass:"[[Senha]]",
- copy_pass:"Copiar senha", copied_pass:"Senha copiada",
- stay_h:"Chegada e saída", checkin:"Check‑in a partir de", checkout:"Check‑out até", ph_in:"[[16h]]", ph_out:"[[10h]]",
- door_code:"O código da porta é enviado de forma privada pelo app do Airbnb.", before_leave:"Antes de sair",
- co1:"Coloque a louça e ligue a lava-louças", co2:"Ensaque o lixo e coloque nas lixeiras do lado de fora", co3:"Deixe o ar-condicionado em [[78°F]] e desligue luzes e TVs",
- co4:"Feche e tranque todas as portas e janelas, inclusive a da piscina", co5:"[[Outros: toalhas, chaves, capa da piscina]]",
- rules_h:"Regras da casa", r1:"Máximo de <b>16 hóspedes</b>. Proibido festas ou eventos.", r2:"Proibido fumar ou usar vape dentro da casa e na área da piscina.",
- r3:"Horário de silêncio [[22h – 8h]], conforme as regras do resort.", r4:"Animais: [[permitidos / não permitidos]]",
- r5:"Por favor, cuidem da nossa casa como se fosse de vocês e nos avisem logo se algo quebrar.", r6:"[[Outras regras importantes]]",
- house_h:"Como tudo funciona", h_pool:"Aquecimento da piscina e jacuzzi", h_pool_t:"[[Como ligar, quanto tempo leva, se há taxa]]",
- h_ac:"Ar-condicionado", h_ac_t:"[[Onde ficam os termostatos e dicas. Mantenha as portas fechadas com o ar ligado.]]",
- h_tv:"TVs e streaming", h_tv_t:"[[Controles, aplicativos e como entrar e sair das suas contas]]",
- h_game:"Sala de jogos", h_game_t:"[[O que tem e como usar]]", h_kitchen:"Cozinha", h_kitchen_t:"[[Cafeteira, pastilhas da lava-louças, onde fica cada coisa]]",
- h_laundry:"Lavadora e secadora", h_laundry_t:"[[Local e sabão]]", h_trash:"Lixo e reciclagem", h_trash_t:"Dias de coleta: [[dias]]. As lixeiras ficam [[local]].",
- resort_h:"O resort", resort_t:"Windsor Island é um condomínio fechado. [[Instruções da portaria, passes de hóspede, horários do clube e do parque aquático, regras de estacionamento]]",
- around_h:"Como chegar", address:"Endereço", ph_addr:"[[Endereço, Davenport, FL]]", copy_addr:"Copiar endereço", copied_addr:"Endereço copiado",
- open_maps:"Abrir no Mapas", directions:"Rota", airport:"Aeroporto de Orlando (MCO)", grocery:"Supermercado", pharmacy:"Farmácia",
- ph_drive:"[[Tempo de carro]]", ph_grocery:"[[Supermercado mais próximo]]", ph_pharmacy:"[[Farmácia mais próxima]]",
- tips_h:"Nossas dicas favoritas", t1:"[[Restaurantes favoritos]]", t2:"[[Compras e outlets]]", t3:"[[Dicas dos parques: melhores dias, estacionamento, planos para dias de chuva]]",
- help_h:"Ajuda e emergências", emergency:"Emergência", emergency_s:"Polícia, bombeiros, ambulância", call911:"Ligar 911",
- manager:"Administrador do imóvel", ph_manager:"[[Nome e horário]]", call:"Ligar", hospital:"Hospital / pronto atendimento", ph_hospital:"[[Local mais próximo]]",
- nonurgent:"Para qualquer assunto não urgente, fale com a gente pelo app do Airbnb.", footer:"Esperamos que aproveitem a estadia."
+ wifi_h:"Fique conectado",
+ wifi_net:"Rede",
+ wifi_pass:"Senha",
+ copy_pass:"Copiar senha",
+ copied_pass:"Senha copiada",
+ stay_h:"Chegada e saída",
+ checkin:"Check‑in a partir de",
+ checkout:"Check‑out até",
+ ph_in:"16h",
+ ph_out:"10h",
+ door_code:"O código da porta é enviado de forma privada pelo app do Airbnb.",
+ before_leave:"Antes de sair",
+ co1:"Coloque a louça e ligue a lava-louças",
+ co2:"Ensaque o lixo e coloque nas lixeiras do lado de fora",
+ co3:"Deixe o ar-condicionado em [[78°F]] e desligue luzes e TVs",
+ co4:"Feche e tranque todas as portas e janelas, inclusive a da piscina",
+ co5:"[[Outros: toalhas, chaves, capa da piscina]]",
+ rules_h:"Regras da casa",
+ r1:"Máximo de <b>16 hóspedes</b>. Proibido festas ou eventos.",
+ r2:"Proibido fumar ou usar vape dentro da casa e na área da piscina.",
+ r3:"Horário de silêncio das 22h às 7h, conforme as regras do resort.",
+ r4:"Animais: [[permitidos / não permitidos]]",
+ r5:"Por favor, cuidem da nossa casa como se fosse de vocês e nos avisem logo se algo quebrar.",
+ r6:"[[Outras regras importantes]]",
+ house_h:"Como tudo funciona",
+ h_pool:"Aquecimento da piscina e jacuzzi",
+ h_pool_t:"[[Como ligar, quanto tempo leva, se há taxa]]",
+ h_ac:"Ar-condicionado",
+ h_ac_t:"[[Onde ficam os termostatos e dicas. Mantenha as portas fechadas com o ar ligado.]]",
+ h_tv:"TVs e streaming",
+ h_tv_t:"[[Controles, aplicativos e como entrar e sair das suas contas]]",
+ h_game:"Sala de jogos",
+ h_game_t:"[[O que tem e como usar]]",
+ h_kitchen:"Cozinha",
+ h_kitchen_t:"[[Cafeteira, pastilhas da lava-louças, onde fica cada coisa]]",
+ h_laundry:"Lavadora e secadora",
+ h_laundry_t:"[[Local e sabão]]",
+ h_trash:"Lixo e reciclagem",
+ h_trash_t:"Dias de coleta: [[dias]]. As lixeiras ficam [[local]].",
+ resort_h:"O resort",
+ resort_t:"Windsor Island é um condomínio fechado com portaria e segurança. Ao chegar, informe ao segurança o nome da reserva e mostre um documento com foto. As áreas do clube estão incluídas para nossos hóspedes.",
+ around_h:"Como chegar",
+ address:"Endereço",
+ copy_addr:"Copiar endereço",
+ copied_addr:"Endereço copiado",
+ open_maps:"Abrir no Mapas",
+ directions:"Rota",
+ airport:"Aeroporto de Orlando (MCO)",
+ tips_h:"Nossas dicas favoritas",
+ t1:"[[Nossos restaurantes favoritos]]",
+ t2:"Comece cedo nos dias de parque: chegar 30–45 minutos antes da abertura significa filas menores.",
+ t3:"Na Flórida, as tardes costumam ter tempestades rápidas, principalmente no verão. Planeje atrações cobertas ou uma pausa em casa.",
+ help_h:"Ajuda e emergências",
+ emergency:"Emergência",
+ emergency_s:"Polícia, bombeiros, ambulância",
+ call911:"Ligar 911",
+ manager:"Atendimento ao hóspede",
+ call:"Ligar",
+ hospital:"Hospital e pronto-socorro",
+ nonurgent:"Para assuntos não urgentes, você também pode falar com a gente pelo app do Airbnb.",
+ footer:"Esperamos que aproveitem a estadia.",
+ nav_week:"Plano de 7 dias",
+ wx_h:"Planeje sua semana",
+ wx_loading:"Carregando a previsão…",
+ wx_err:"A previsão não está disponível agora. Tente novamente mais tarde.",
+ wx_today:"Hoje",
+ wx_rain:"chuva",
+ wx_park:"Dia de parque",
+ wx_resort:"Dia no resort",
+ wx_house:"Dia em casa",
+ wx_park_t:"Pouca chance de chuva: ótimo dia para os parques temáticos.",
+ wx_resort_t:"Possíveis pancadas de chuva: fique por perto e aproveite a piscina e o rio lento do resort.",
+ wx_house_t:"Chuva provável: bom dia para a sala de jogos, filmes e a piscina privativa entre as chuvas.",
+ share_h:"Compartilhar o Wi‑Fi",
+ share:"Compartilhar…",
+ share_sms:"Mensagem",
+ show_qr:"QR code do Wi‑Fi",
+ qr_note:"Quem estiver com você pode apontar a câmera do celular para este código e conectar automaticamente.",
+ share_text:"Wi‑Fi da nossa casa de férias em Orlando\nRede: MasterVacationHomes\nSenha: welcometoorlando",
+ rs1:"Piscina com tobogã, rio lento, bar e cabanas",
+ rs2:"Spa, academia e sala de jogos",
+ rs3:"Minigolfe, vôlei de praia e quadras de basquete",
+ rs4:"Café, jardim de redes e fogueira com vista para os fogos noturnos",
+ rs5:"[[Horário do clube e regras de pulseiras ou passes]]",
+ g_parks:"Parques temáticos",
+ g_daily:"Mercado e compras",
+ g_travel:"Aeroporto",
+ disney_springs_s:"compras e restaurantes",
+ publix_s:"mercado e farmácia",
+ posner_s:"Target, lojas e restaurantes",
+ outlets_s:"outlets",
+ text:"SMS",
+ t4:"O Posner Park, a uns 15 minutos, tem Target e vários restaurantes para compras e jantares práticos."
 },
 fr:{
- nav_alerts:"Alertes", nav_wifi:"Wi‑Fi", nav_stay:"Arrivée et départ", nav_rules:"Règlement", nav_house:"La maison", nav_resort:"Résidence",
- nav_around:"Se déplacer", nav_tips:"Bonnes adresses", nav_help:"Aide",
- kicker:"Windsor Island Resort", kicker2:"Orlando, Floride", title:"Guide du Voyageur", tagline:"Tout ce qu’il vous faut pour un séjour merveilleux",
+ nav_alerts:"Alertes",
+ nav_wifi:"Wi‑Fi",
+ nav_stay:"Arrivée et départ",
+ nav_rules:"Règlement",
+ nav_house:"La maison",
+ nav_resort:"Résidence",
+ nav_around:"Se déplacer",
+ nav_tips:"Bonnes adresses",
+ nav_help:"Aide",
+ kicker:"Windsor Island Resort",
+ kicker2:"Orlando, Floride",
+ title:"Guide du Voyageur",
+ tagline:"Tout ce qu’il vous faut pour un séjour merveilleux",
  welcome:"Bienvenue chez nous. Nous sommes ravis que vous ayez choisi notre maison pour vos vacances à Orlando. [[Un petit mot personnel de la famille]]",
- alerts_h:"Bon à savoir", alert_pool:"<b>Sécurité piscine :</b> les enfants doivent être surveillés en permanence autour de la piscine et du spa. Plongeons interdits.",
+ alerts_h:"Bon à savoir",
+ alert_pool:"<b>Sécurité piscine :</b> les enfants doivent être surveillés en permanence autour de la piscine et du spa. Plongeons interdits.",
  alert_now:"[[Avis en cours : entretien du chauffage de la piscine, travaux dans la résidence, météo]]",
- wifi_h:"Restez connecté", wifi_net:"Réseau", wifi_pass:"Mot de passe", ph_wifi_net:"[[Nom du réseau]]", ph_wifi_pass:"[[Mot de passe]]",
- copy_pass:"Copier le mot de passe", copied_pass:"Mot de passe copié",
- stay_h:"Arrivée et départ", checkin:"Arrivée à partir de", checkout:"Départ avant", ph_in:"[[16 h]]", ph_out:"[[10 h]]",
- door_code:"Votre code d’accès vous est envoyé en privé via l’application Airbnb.", before_leave:"Avant de partir",
- co1:"Remplissez et lancez le lave-vaisselle", co2:"Mettez les déchets en sac dans les poubelles extérieures", co3:"Réglez la climatisation sur [[78°F]] et éteignez lumières et télévisions",
- co4:"Fermez à clé toutes les portes et fenêtres, y compris celle de la piscine", co5:"[[Autres : serviettes, clés, bâche de piscine]]",
- rules_h:"Règlement intérieur", r1:"<b>16 voyageurs</b> maximum. Fêtes et événements interdits.", r2:"Interdiction de fumer ou de vapoter dans la maison et sur la terrasse de la piscine.",
- r3:"Heures de calme [[22 h – 8 h]], selon le règlement de la résidence.", r4:"Animaux : [[acceptés / non acceptés]]",
- r5:"Merci de prendre soin de notre maison comme de la vôtre et de nous prévenir rapidement en cas de casse.", r6:"[[Autres règles importantes]]",
- house_h:"Mode d’emploi", h_pool:"Chauffage piscine et spa", h_pool_t:"[[Comment l’allumer, délai de chauffe, frais éventuels]]",
- h_ac:"Climatisation", h_ac_t:"[[Emplacement des thermostats et conseils. Gardez les portes fermées quand la climatisation fonctionne.]]",
- h_tv:"Télévisions et streaming", h_tv_t:"[[Télécommandes, applications, connexion et déconnexion de vos comptes]]",
- h_game:"Salle de jeux", h_game_t:"[[Équipements et utilisation]]", h_kitchen:"Cuisine", h_kitchen_t:"[[Cafetière, pastilles de lave-vaisselle, rangements]]",
- h_laundry:"Lave-linge et sèche-linge", h_laundry_t:"[[Emplacement et lessive]]", h_trash:"Déchets et recyclage", h_trash_t:"Jours de collecte : [[jours]]. Les poubelles se trouvent [[emplacement]].",
- resort_h:"La résidence", resort_t:"Windsor Island est une résidence sécurisée. [[Accès au portail, badges visiteurs, horaires du club-house et du parc aquatique, stationnement]]",
- around_h:"Se déplacer", address:"Adresse", ph_addr:"[[Adresse, Davenport, FL]]", copy_addr:"Copier l’adresse", copied_addr:"Adresse copiée",
- open_maps:"Ouvrir dans Plans", directions:"Itinéraire", airport:"Aéroport d’Orlando (MCO)", grocery:"Supermarché", pharmacy:"Pharmacie",
- ph_drive:"[[Temps de trajet]]", ph_grocery:"[[Supermarché le plus proche]]", ph_pharmacy:"[[Pharmacie la plus proche]]",
- tips_h:"Nos bonnes adresses", t1:"[[Restaurants préférés]]", t2:"[[Shopping et outlets]]", t3:"[[Conseils parcs : meilleurs jours, parking, plans en cas de pluie]]",
- help_h:"Aide et urgences", emergency:"Urgences", emergency_s:"Police, pompiers, ambulance", call911:"Appeler le 911",
- manager:"Gestionnaire", ph_manager:"[[Nom et horaires]]", call:"Appeler", hospital:"Hôpital / soins urgents", ph_hospital:"[[Le plus proche]]",
- nonurgent:"Pour toute demande non urgente, écrivez-nous via l’application Airbnb.", footer:"Nous vous souhaitons un excellent séjour."
+ wifi_h:"Restez connecté",
+ wifi_net:"Réseau",
+ wifi_pass:"Mot de passe",
+ copy_pass:"Copier le mot de passe",
+ copied_pass:"Mot de passe copié",
+ stay_h:"Arrivée et départ",
+ checkin:"Arrivée à partir de",
+ checkout:"Départ avant",
+ ph_in:"16 h",
+ ph_out:"10 h",
+ door_code:"Votre code d’accès vous est envoyé en privé via l’application Airbnb.",
+ before_leave:"Avant de partir",
+ co1:"Remplissez et lancez le lave-vaisselle",
+ co2:"Mettez les déchets en sac dans les poubelles extérieures",
+ co3:"Réglez la climatisation sur [[78°F]] et éteignez lumières et télévisions",
+ co4:"Fermez à clé toutes les portes et fenêtres, y compris celle de la piscine",
+ co5:"[[Autres : serviettes, clés, bâche de piscine]]",
+ rules_h:"Règlement intérieur",
+ r1:"<b>16 voyageurs</b> maximum. Fêtes et événements interdits.",
+ r2:"Interdiction de fumer ou de vapoter dans la maison et sur la terrasse de la piscine.",
+ r3:"Heures de calme de 22 h à 7 h, selon le règlement de la résidence.",
+ r4:"Animaux : [[acceptés / non acceptés]]",
+ r5:"Merci de prendre soin de notre maison comme de la vôtre et de nous prévenir rapidement en cas de casse.",
+ r6:"[[Autres règles importantes]]",
+ house_h:"Mode d’emploi",
+ h_pool:"Chauffage piscine et spa",
+ h_pool_t:"[[Comment l’allumer, délai de chauffe, frais éventuels]]",
+ h_ac:"Climatisation",
+ h_ac_t:"[[Emplacement des thermostats et conseils. Gardez les portes fermées quand la climatisation fonctionne.]]",
+ h_tv:"Télévisions et streaming",
+ h_tv_t:"[[Télécommandes, applications, connexion et déconnexion de vos comptes]]",
+ h_game:"Salle de jeux",
+ h_game_t:"[[Équipements et utilisation]]",
+ h_kitchen:"Cuisine",
+ h_kitchen_t:"[[Cafetière, pastilles de lave-vaisselle, rangements]]",
+ h_laundry:"Lave-linge et sèche-linge",
+ h_laundry_t:"[[Emplacement et lessive]]",
+ h_trash:"Déchets et recyclage",
+ h_trash_t:"Jours de collecte : [[jours]]. Les poubelles se trouvent [[emplacement]].",
+ resort_h:"La résidence",
+ resort_t:"Windsor Island est une résidence fermée avec poste de sécurité. À votre arrivée, donnez au gardien le nom de la réservation et présentez une pièce d’identité avec photo. Les installations du club-house sont incluses pour nos voyageurs.",
+ around_h:"Se déplacer",
+ address:"Adresse",
+ copy_addr:"Copier l’adresse",
+ copied_addr:"Adresse copiée",
+ open_maps:"Ouvrir dans Plans",
+ directions:"Itinéraire",
+ airport:"Aéroport d’Orlando (MCO)",
+ tips_h:"Nos bonnes adresses",
+ t1:"[[Nos restaurants préférés]]",
+ t2:"Commencez tôt les jours de parc : arriver 30 à 45 minutes avant l’ouverture, c’est moins de file d’attente.",
+ t3:"En Floride, les après-midi apportent souvent de courts orages, surtout en été. Prévoyez des attractions couvertes ou une pause à la maison.",
+ help_h:"Aide et urgences",
+ emergency:"Urgences",
+ emergency_s:"Police, pompiers, ambulance",
+ call911:"Appeler le 911",
+ manager:"Assistance voyageurs",
+ call:"Appeler",
+ hospital:"Hôpital et urgences",
+ nonurgent:"Pour toute demande non urgente, vous pouvez aussi nous écrire via l’application Airbnb.",
+ footer:"Nous vous souhaitons un excellent séjour.",
+ nav_week:"Prévisions 7 jours",
+ wx_h:"Planifiez votre semaine",
+ wx_loading:"Chargement des prévisions…",
+ wx_err:"Les prévisions ne sont pas disponibles pour le moment. Réessayez plus tard.",
+ wx_today:"Aujourd’hui",
+ wx_rain:"pluie",
+ wx_park:"Journée parc",
+ wx_resort:"Journée résidence",
+ wx_house:"Journée maison",
+ wx_park_t:"Peu de risque de pluie : une journée idéale pour les parcs à thème.",
+ wx_resort_t:"Averses possibles : restez à proximité et profitez de la piscine et de la rivière lente de la résidence.",
+ wx_house_t:"Pluie probable : une bonne journée pour la salle de jeux, les films et la piscine privée entre deux averses.",
+ share_h:"Partager le Wi‑Fi",
+ share:"Partager…",
+ share_sms:"Message",
+ show_qr:"QR code Wi‑Fi",
+ qr_note:"Vos proches peuvent pointer l’appareil photo de leur téléphone vers ce code pour se connecter automatiquement.",
+ share_text:"Wi‑Fi de notre maison de vacances à Orlando\nRéseau : MasterVacationHomes\nMot de passe : welcometoorlando",
+ rs1:"Piscine avec toboggan, rivière lente, bar et cabanas",
+ rs2:"Spa, salle de sport et salle de jeux",
+ rs3:"Minigolf, beach-volley et terrains de basket",
+ rs4:"Café, jardin de hamacs et feu de camp avec vue sur les feux d’artifice du soir",
+ rs5:"[[Horaires du club-house et règles des bracelets ou badges]]",
+ g_parks:"Parcs à thème",
+ g_daily:"Courses et shopping",
+ g_travel:"Aéroport",
+ disney_springs_s:"shopping et restaurants",
+ publix_s:"supermarché et pharmacie",
+ posner_s:"Target, boutiques et restaurants",
+ outlets_s:"magasins d’usine",
+ text:"SMS",
+ t4:"Posner Park, à environ 15 minutes, compte un Target et de nombreux restaurants pour les courses et les dîners faciles."
 }};
-
+const HOME = { lat: 28.2525, lon: -81.6420 }; // Windsor Island Resort, Davenport FL
+const IOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
 let lang = "en"; // always opens in English
+let wxData = null, wxFailed = false;
+
 function fmt(s){ return s.replace(/\[\[(.+?)\]\]/g,'<span class="ph">$1</span>'); }
 function setLang(l){
   lang = l; const d = T[l];
@@ -334,7 +718,67 @@ function setLang(l){
   document.querySelectorAll("[data-t]").forEach(el => { const v = d[el.dataset.t]; if (v != null) el.innerHTML = fmt(v); });
   document.querySelectorAll(".langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
   document.title = d.title + " · Windsor Island";
+  const txt = encodeURIComponent(d.share_text);
+  document.getElementById("share-sms").href = "sms:" + (IOS ? "&" : "?") + "body=" + txt;
+  document.getElementById("share-wa").href = "https://wa.me/?text=" + txt;
+  renderWeather();
 }
+
+/* Maps: Apple Maps on iPhone/iPad, Google Maps elsewhere */
+document.querySelectorAll("a.dir").forEach(a => {
+  const q = encodeURIComponent(a.dataset.dest);
+  a.href = IOS ? (a.dataset.q ? "https://maps.apple.com/?q=" + q : "https://maps.apple.com/?daddr=" + q)
+               : (a.dataset.q ? "https://www.google.com/maps/search/?api=1&query=" + q : "https://www.google.com/maps/dir/?api=1&destination=" + q);
+});
+
+/* Wi-Fi sharing */
+if (navigator.share) document.getElementById("share-native").hidden = false;
+function shareWifi(){ navigator.share({ text: T[lang].share_text }).catch(() => {}); }
+
+/* 7-day planner (Open-Meteo, no key needed) */
+const ICON = {
+  sun:'<svg viewBox="0 0 32 32" fill="none" stroke="#b08d57" stroke-width="1.5" stroke-linecap="round"><circle cx="16" cy="16" r="6"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1"/></svg>',
+  part:'<svg viewBox="0 0 32 32" fill="none" stroke-width="1.5" stroke-linecap="round"><g stroke="#b08d57"><circle cx="12" cy="12" r="5"/><path d="M12 3v2M3 12h2M5.6 5.6l1.4 1.4M18.4 5.6L17 7"/></g><path stroke="#0e3b43" d="M10 25h14a5 5 0 0 0 0-10 7 7 0 0 0-13 2.5A4 4 0 0 0 10 25z" fill="#fff"/></svg>',
+  cloud:'<svg viewBox="0 0 32 32" fill="none" stroke="#0e3b43" stroke-width="1.5" stroke-linecap="round"><path d="M9 24h15a5.5 5.5 0 0 0 0-11 8 8 0 0 0-15 3A4 4 0 0 0 9 24z"/></svg>',
+  rain:'<svg viewBox="0 0 32 32" fill="none" stroke="#0e3b43" stroke-width="1.5" stroke-linecap="round"><path d="M9 19h15a5.5 5.5 0 0 0 0-11 8 8 0 0 0-15 3A4 4 0 0 0 9 19z"/><path stroke="#5b8fa0" d="M11 23l-1.5 4M17 23l-1.5 4M23 23l-1.5 4"/></svg>',
+  storm:'<svg viewBox="0 0 32 32" fill="none" stroke="#0e3b43" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19h15a5.5 5.5 0 0 0 0-11 8 8 0 0 0-15 3A4 4 0 0 0 9 19z"/><path stroke="#b08d57" d="M17 20l-3 5h4l-3 5"/></svg>'
+};
+function iconFor(code){
+  if (code <= 1) return ICON.sun; if (code === 2) return ICON.part; if (code <= 48) return ICON.cloud;
+  if (code >= 95) return ICON.storm; return ICON.rain;
+}
+function planFor(rain, code){
+  if (rain >= 60 || code >= 95) return "house";
+  if (rain >= 30) return "resort";
+  return "park";
+}
+function renderWeather(){
+  const ul = document.getElementById("wx"), d = T[lang];
+  if (wxFailed){ ul.innerHTML = '<li class="wxload">' + d.wx_err + '</li>'; return; }
+  if (!wxData){ ul.innerHTML = '<li class="wxload">' + d.wx_loading + '</li>'; return; }
+  const loc = lang === "pt" ? "pt-BR" : lang;
+  const dfW = new Intl.DateTimeFormat(loc, { weekday: "short", timeZone: "UTC" });
+  const dfD = new Intl.DateTimeFormat(loc, { month: "short", day: "numeric", timeZone: "UTC" });
+  const w = wxData.daily;
+  ul.innerHTML = w.time.map((t, i) => {
+    const dt = new Date(t + "T12:00:00Z");
+    const hi = Math.round(w.temperature_2m_max[i]), lo = Math.round(w.temperature_2m_min[i]);
+    const hiC = Math.round((hi - 32) * 5 / 9), loC = Math.round((lo - 32) * 5 / 9);
+    const rain = w.precipitation_probability_max[i] ?? 0, code = w.weather_code[i];
+    const plan = planFor(rain, code);
+    return '<li><div class="d"><b>' + (i === 0 ? d.wx_today : dfW.format(dt).replace(".", "")) + '</b><small>' + dfD.format(dt) + '</small></div>' +
+      iconFor(code) +
+      '<div class="t">' + hi + '° <span>/ ' + lo + '°F</span><small>' + hiC + '° / ' + loC + '°C</small></div>' +
+      '<div class="p"><span class="chip ' + plan + '">' + d["wx_" + plan] + '</span><small>' + rain + '% ' + d.wx_rain + '</small></div></li>';
+  }).join("");
+}
+fetch("https://api.open-meteo.com/v1/forecast?latitude=" + HOME.lat + "&longitude=" + HOME.lon +
+      "&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max" +
+      "&temperature_unit=fahrenheit&timezone=America%2FNew_York&forecast_days=7")
+  .then(r => r.ok ? r.json() : Promise.reject())
+  .then(j => { wxData = j; renderWeather(); })
+  .catch(() => { wxFailed = true; renderWeather(); });
+
 document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 setLang("en");
 
@@ -344,5 +788,6 @@ function copyText(id, msgKey){
   navigator.clipboard ? navigator.clipboard.writeText(t).then(done, done) : done();
 }
 </script>
+
 </body>
 </html>
