@@ -92,7 +92,11 @@
   .review{margin:18px 0 6px; padding:18px 16px 8px; background:var(--bg); border:1px solid var(--line); text-align:center}
   .review h3{margin-top:0; font:500 24px/1.2 var(--serif); letter-spacing:0; text-transform:none}
   .review p{font-size:14.5px}
-  .review .revnote{font-size:12.5px; color:var(--muted)}
+  .revpart{border-top:1px solid var(--line); padding:14px 0 6px; text-align:left}
+  .revpart p{font-size:13.5px; margin:6px 0 10px}
+  .revbtns{display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:6px}
+  .revbtns .btn{padding:0 6px; font-size:10px; letter-spacing:.1em; min-height:40px}
+  .revbtns .ghost{grid-column:1/-1}
 
   details{border-top:1px solid var(--line)}
   details:first-of-type{border-top:0}
@@ -286,10 +290,20 @@
     <div class="review">
       <h3 data-t="rev_h"></h3>
       <p data-t="rev_p"></p>
-      <div class="btns" style="justify-content:center">
-        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Windsor+Island+Resort+Davenport+FL" target="_blank" rel="noopener" data-t="rev_google"></a>
+      <div class="revpart">
+        <div class="sk" data-t="rev_house_k"></div>
+        <p data-t="rev_house_p"></p>
+        <div class="revbtns">
+          <a class="btn" href="https://www.airbnb.com/trips" target="_blank" rel="noopener">Airbnb</a>
+          <a class="btn" href="https://www.vrbo.com/trips" target="_blank" rel="noopener">Vrbo</a>
+          <a class="btn" href="https://secure.booking.com/myreservations.html" target="_blank" rel="noopener">Booking.com</a>
+        </div>
       </div>
-      <p class="revnote" data-t="rev_g_note"></p>
+      <div class="revpart">
+        <div class="sk" data-t="rev_resort_k"></div>
+        <p data-t="rev_resort_p"></p>
+        <div class="revbtns"><a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Windsor+Island+Resort+Davenport+FL" target="_blank" rel="noopener" data-t="rev_google"></a></div>
+      </div>
     </div>
   </section>
 
@@ -515,11 +529,14 @@ en:{
  copied_co:"Checklist copied",
  share_hint_co:"Split the tasks with your group by iMessage or WhatsApp",
  rev_h:"Loved your stay?",
- rev_p:"We’re a small family host, and every review makes a real difference to us. If we earned it, we’d be truly grateful for a 5‑star review on the platform you booked with.",
- rev_google:"Review the resort",
- rev_g_note:"You can also review Windsor Island Resort on Google Maps, for the amenities and the gate check‑in.",
+ rev_p:"We’re a small family host, and every review makes a real difference. The house and the resort are reviewed separately:",
+ rev_google:"Review the resort on Google Maps",
  co_rev:"Review us on the platform you booked with (Airbnb, Vrbo, Booking.com…)",
- co_gmaps:"Review Windsor Island Resort on <a href=\"https://www.google.com/maps/search/?api=1&query=Windsor+Island+Resort+Davenport+FL\" target=\"_blank\" rel=\"noopener\">Google Maps</a>"
+ co_gmaps:"Review Windsor Island Resort on <a href=\"https://www.google.com/maps/search/?api=1&query=Windsor+Island+Resort+Davenport+FL\" target=\"_blank\" rel=\"noopener\">Google Maps</a>",
+ rev_house_k:"The house · hosted by us",
+ rev_house_p:"Rate the home itself: cleanliness, comfort, the themed rooms, the private pool and how we hosted you. If we earned it, a 5‑star review means the world to us.",
+ rev_resort_k:"The resort · Windsor Island",
+ rev_resort_p:"Rate the shared resort on Google Maps: the clubhouse, pools, water slides, lazy river and the gate check‑in."
 },
 es:{
  nav_wifi:"Wi‑Fi",
@@ -669,11 +686,14 @@ es:{
  copied_co:"Lista copiada",
  share_hint_co:"Repártanse las tareas por iMessage o WhatsApp",
  rev_h:"¿Disfrutó su estancia?",
- rev_p:"Somos un pequeño anfitrión familiar y cada reseña marca una gran diferencia para nosotros. Si lo merecemos, le agradeceríamos de corazón una reseña de 5 estrellas en la plataforma donde reservó.",
- rev_google:"Reseñar el resort",
- rev_g_note:"También puede reseñar Windsor Island Resort en Google Maps, por sus instalaciones y la entrada en la caseta.",
+ rev_p:"Somos un pequeño anfitrión familiar y cada reseña marca una gran diferencia. La casa y el resort se evalúan por separado:",
+ rev_google:"Reseñar el resort en Google Maps",
  co_rev:"Déjenos una reseña en la plataforma donde reservó (Airbnb, Vrbo, Booking.com…)",
- co_gmaps:"Reseñe Windsor Island Resort en <a href=\"https://www.google.com/maps/search/?api=1&query=Windsor+Island+Resort+Davenport+FL\" target=\"_blank\" rel=\"noopener\">Google Maps</a>"
+ co_gmaps:"Reseñe Windsor Island Resort en <a href=\"https://www.google.com/maps/search/?api=1&query=Windsor+Island+Resort+Davenport+FL\" target=\"_blank\" rel=\"noopener\">Google Maps</a>",
+ rev_house_k:"La casa · anfitriones: nosotros",
+ rev_house_p:"Evalúe la casa: limpieza, comodidad, las habitaciones temáticas, la piscina privada y nuestra atención. Si lo merecemos, una reseña de 5 estrellas significa muchísimo para nosotros.",
+ rev_resort_k:"El resort · Windsor Island",
+ rev_resort_p:"Evalúe el resort en Google Maps: el club, las piscinas, los toboganes, el río lento y la entrada en la caseta."
 },
 pt:{
  nav_wifi:"Wi‑Fi",
@@ -823,11 +843,14 @@ pt:{
  copied_co:"Checklist copiado",
  share_hint_co:"Divida as tarefas com o grupo por iMessage ou WhatsApp",
  rev_h:"Gostou da estadia?",
- rev_p:"Somos um pequeno anfitrião familiar, e cada avaliação faz muita diferença para nós. Se merecermos, ficaremos muito gratos por uma avaliação 5 estrelas na plataforma em que você reservou.",
- rev_google:"Avaliar o resort",
- rev_g_note:"Você também pode avaliar o Windsor Island Resort no Google Maps, pelas áreas de lazer e pela entrada na portaria.",
+ rev_p:"Somos um pequeno anfitrião familiar, e cada avaliação faz muita diferença. A casa e o resort são avaliados separadamente:",
+ rev_google:"Avaliar o resort no Google Maps",
  co_rev:"Avalie a gente na plataforma em que você reservou (Airbnb, Vrbo, Booking.com…)",
- co_gmaps:"Avalie o Windsor Island Resort no <a href=\"https://www.google.com/maps/search/?api=1&query=Windsor+Island+Resort+Davenport+FL\" target=\"_blank\" rel=\"noopener\">Google Maps</a>"
+ co_gmaps:"Avalie o Windsor Island Resort no <a href=\"https://www.google.com/maps/search/?api=1&query=Windsor+Island+Resort+Davenport+FL\" target=\"_blank\" rel=\"noopener\">Google Maps</a>",
+ rev_house_k:"A casa · anfitriões: nós",
+ rev_house_p:"Avalie a casa: limpeza, conforto, os quartos temáticos, a piscina privativa e o nosso atendimento. Se merecermos, uma avaliação 5 estrelas significa muito para nós.",
+ rev_resort_k:"O resort · Windsor Island",
+ rev_resort_p:"Avalie o resort no Google Maps: o clube, as piscinas, os toboáguas, o rio lento e a entrada na portaria."
 },
 fr:{
  nav_wifi:"Wi‑Fi",
@@ -977,11 +1000,14 @@ fr:{
  copied_co:"Liste copiée",
  share_hint_co:"Répartissez les tâches avec votre groupe par iMessage ou WhatsApp",
  rev_h:"Vous avez aimé votre séjour ?",
- rev_p:"Nous sommes de petits hôtes en famille, et chaque avis compte énormément pour nous. Si nous l’avons mérité, un avis 5 étoiles sur votre plateforme de réservation nous ferait vraiment plaisir.",
- rev_google:"Noter la résidence",
- rev_g_note:"Vous pouvez aussi noter Windsor Island Resort sur Google Maps, pour les équipements et l’accueil au portail.",
+ rev_p:"Nous sommes de petits hôtes en famille, et chaque avis compte énormément. La maison et la résidence s’évaluent séparément :",
+ rev_google:"Noter la résidence sur Google Maps",
  co_rev:"Laissez-nous un avis sur la plateforme de réservation (Airbnb, Vrbo, Booking.com…)",
- co_gmaps:"Notez Windsor Island Resort sur <a href=\"https://www.google.com/maps/search/?api=1&query=Windsor+Island+Resort+Davenport+FL\" target=\"_blank\" rel=\"noopener\">Google Maps</a>"
+ co_gmaps:"Notez Windsor Island Resort sur <a href=\"https://www.google.com/maps/search/?api=1&query=Windsor+Island+Resort+Davenport+FL\" target=\"_blank\" rel=\"noopener\">Google Maps</a>",
+ rev_house_k:"La maison · vos hôtes",
+ rev_house_p:"Notez la maison : propreté, confort, chambres à thème, piscine privée et notre accueil. Si nous l’avons mérité, un avis 5 étoiles compte énormément pour nous.",
+ rev_resort_k:"La résidence · Windsor Island",
+ rev_resort_p:"Notez la résidence sur Google Maps : club-house, piscines, toboggans, rivière lente et accueil au portail."
 }};
 const HOME = { lat: 28.2525, lon: -81.6420 }; // Windsor Island Resort, Davenport FL
 const IOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
