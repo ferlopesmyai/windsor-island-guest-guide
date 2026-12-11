@@ -113,6 +113,15 @@
   summary::after{content:"+"; font:400 22px/1 var(--serif); color:var(--gold)}
   details[open] summary::after{content:"–"}
 
+  details h4{font:600 10.5px/1.4 var(--sans); letter-spacing:.16em; text-transform:uppercase; color:var(--gold); margin:14px 0 6px}
+  details h4:first-of-type{margin-top:0}
+  .adlist{font-size:13.5px; padding-left:20px; margin:4px 0 8px} .adlist li{margin:4px 0}
+  details .small{font-size:12.5px; color:var(--muted); margin:0 0 8px}
+  .pics2{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:6px 0 12px; align-items:start}
+  .pics2 figure{margin:0} .pics2 img{width:100%; aspect-ratio:4/5; object-fit:cover; display:block; border:1px solid var(--line)}
+  .pics2 figcaption{font-size:11.5px; color:var(--muted); padding-top:5px; line-height:1.35}
+  details p{font-size:14px}
+  .signlist{color:var(--ink); font-size:11.5px; line-height:1.35; padding-left:14px; margin:0} .signlist li{margin:0 0 4px}
   .place{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line)}
   .place:first-of-type{border-top:0}
   .place b{display:block; font:500 20px/1.2 var(--serif)}
@@ -331,7 +340,20 @@
 
   <section id="house">
     <div class="sk" data-t="nav_house"></div><h2 data-t="house_h"></h2>
-    <details><summary data-t="h_pool"></summary><p data-t="h_pool_t"></p></details>
+    <details><summary data-t="h_pool"></summary>
+      <h4 data-t="hp_heat_h"></h4>
+      <ol class="adlist"><li data-t="hp1"></li><li data-t="hp2"></li><li data-t="hp3"></li><li data-t="hp4"></li><li data-t="hp5"></li><li data-t="hp6"></li></ol>
+      <p class="small" data-t="hp_safety"></p>
+      <p class="small" data-t="hp_optional"></p>
+      <p class="small" data-t="hp_request"></p>
+      <h4 data-t="hp_jets_h"></h4>
+      <p data-t="hp_jets_t"></p>
+      <div class="pics2"><figure><img src="photos/jets-timer-indoor.jpg" alt="" loading="lazy"><figcaption data-t="hp_jets_c1"></figcaption></figure><figure><img src="photos/jets-timer-lanai.jpg" alt="" loading="lazy"><figcaption data-t="hp_jets_c2"></figcaption></figure></div>
+      <h4 data-t="hp_rules_h"></h4>
+      <p data-t="hp_rules_t"></p>
+      <div class="pics2"><figure><img src="photos/pool-rules-sign.jpg" alt="" loading="lazy"></figure>
+        <ul class="signlist"><li data-t="ps1"></li><li data-t="ps2"></li><li data-t="ps3"></li><li data-t="ps4"></li><li data-t="ps5"></li><li data-t="ps6"></li><li data-t="ps7"></li><li data-t="ps8"></li><li data-t="ps9"></li><li data-t="ps10"></li><li data-t="ps11"></li><li data-t="ps12"></li><li data-t="ps13"></li></ul></div>
+    </details>
     <details><summary data-t="h_ac"></summary><p data-t="h_ac_t"></p></details>
     <details><summary data-t="h_tv"></summary><p data-t="h_tv_t"></p></details>
     <details><summary data-t="h_game"></summary><p data-t="h_game_t"></p></details>
@@ -431,8 +453,7 @@ en:{
  r3:"Quiet hours are observed from 10 PM to 7 AM, as required by the resort.",
  r5:"Please treat our home as you would your own.",
  house_h:"How things work",
- h_pool:"Pool & hot tub heat",
- h_pool_t:"Pool heat is available for $35 per day (2‑day minimum). Please don’t turn the heater on yourself: <a class=\"hl\" href=\"#help\">contact the property manager</a> and they’ll set it up.",
+ h_pool:"Pool & hot tub",
  h_ac:"Air conditioning",
  h_ac_t:"[[Thermostat locations and tips. Keep doors closed while the AC is on.]]",
  h_tv:"TVs & streaming",
@@ -570,7 +591,36 @@ en:{
  rr_buttons:"The buttons on the Nintendo Switch console should not be pressed. The game is played only with the controllers outside the acrylic box.",
  rr_stand:"Tables and the basketball game should not be stood or climbed on.",
  share_hint_rules:"Send the house rules to your group by iMessage or WhatsApp",
- copied_text:"Copied"
+ copied_text:"Copied",
+ hp_heat_h:"Pool heat · optional",
+ hp1:"Cost: $35 per day.",
+ hp2:"Notice: Must be requested 48 hours in advance.",
+ hp3:"Minimum Duration: 2 consecutive days.",
+ hp4:"Maximum Temperature: 95°F.",
+ hp5:"Cold Weather Limitations: The pool heater operates via heat exchange and will not work effectively in cold weather. If you choose to heat the pool during cold conditions and it fails to reach the desired temperature, refunds will not be issued.",
+ hp6:"Pool & Spa: The attached spa is part of the main pool system and cannot be heated independently. Both share the same water temperature.",
+ hp_safety:"Pool heater pumps have a built-in safety mechanism to prevent the system from overheating when working overtime in freezing conditions. They will shut off temporarily to recover their efficiency.",
+ hp_optional:"Please keep in mind that this service is optional and subject to availability.",
+ hp_request:"To request pool heat, <a class=\"hl\" href=\"#help\">contact the property manager</a>.",
+ hp_jets_h:"Hot tub jets",
+ hp_jets_t:"The hot tub jets run on a timer. Turn the timer dial clockwise to set how long you want them on. The jets start right away and switch off on their own when the time runs out.",
+ hp_jets_c1:"Jet timer, inside by the pool door",
+ hp_jets_c2:"Timer box on the lanai, next to the hose",
+ hp_rules_h:"Pool rules",
+ hp_rules_t:"Please read the pool rules sign on the lanai before swimming.",
+ ps1:"No diving.",
+ ps2:"No running.",
+ ps3:"Shower before entering the pool.",
+ ps4:"No spitting or bodily fluids in the pool.",
+ ps5:"No one should swim alone.",
+ ps6:"Children must be accompanied by an adult.",
+ ps7:"Children who are not potty‑trained must wear a swim diaper.",
+ ps8:"Do not enter the pool in dangerous weather.",
+ ps9:"No glass, sharp objects or hazardous materials in or around the pool.",
+ ps10:"No animals in the pool or enclosure (service animals allowed on the deck).",
+ ps11:"Pregnant women should consult a doctor before using the pool or hot tub.",
+ ps12:"Chemicals may cause reactions on sensitive skin.",
+ ps13:"Swim at your own risk. No lifeguard on duty."
 },
 es:{
  nav_wifi:"Wi‑Fi",
@@ -605,8 +655,7 @@ es:{
  r3:"El horario de silencio se respeta de 22:00 a 7:00, según las normas del resort.",
  r5:"Por favor, cuide nuestra casa como si fuera la suya.",
  house_h:"Cómo funciona todo",
- h_pool:"Calefacción de piscina y jacuzzi",
- h_pool_t:"La calefacción de la piscina cuesta $35 por día (mínimo 2 días). No la encienda usted mismo: <a class=\"hl\" href=\"#help\">contacte al administrador</a> y él se encargará.",
+ h_pool:"Piscina y jacuzzi",
  h_ac:"Aire acondicionado",
  h_ac_t:"[[Ubicación de los termostatos y consejos. Mantenga las puertas cerradas con el aire encendido.]]",
  h_tv:"Televisores y streaming",
@@ -744,7 +793,36 @@ es:{
  rr_buttons:"Los botones de la consola Nintendo Switch no deben ser presionados. Se juega solo con los controles, fuera de la caja de acrílico.",
  rr_stand:"No se debe subir ni pararse sobre las mesas ni sobre el juego de baloncesto.",
  share_hint_rules:"Envíe las normas de la casa a su grupo por iMessage o WhatsApp",
- copied_text:"Copiado"
+ copied_text:"Copiado",
+ hp_heat_h:"Calefacción de la piscina · opcional",
+ hp1:"Costo: $35 por día.",
+ hp2:"Aviso: debe solicitarse con 48 horas de antelación.",
+ hp3:"Duración mínima: 2 días consecutivos.",
+ hp4:"Temperatura máxima: 95°F.",
+ hp5:"Limitaciones con frío: la calefacción funciona por intercambio de calor y no es eficaz con clima frío. Si elige calentar la piscina en condiciones de frío y no alcanza la temperatura deseada, no se harán reembolsos.",
+ hp6:"Piscina y jacuzzi: el jacuzzi forma parte del sistema de la piscina principal y no puede calentarse por separado. Ambos comparten la misma temperatura del agua.",
+ hp_safety:"Las bombas de calor tienen un mecanismo de seguridad que evita el sobrecalentamiento cuando trabajan de más en condiciones de helada. Se apagan temporalmente para recuperar su eficiencia.",
+ hp_optional:"Tenga en cuenta que este servicio es opcional y está sujeto a disponibilidad.",
+ hp_request:"Para solicitar la calefacción, <a class=\"hl\" href=\"#help\">contacte al administrador</a>.",
+ hp_jets_h:"Chorros del jacuzzi",
+ hp_jets_t:"Los chorros del jacuzzi funcionan con temporizador. Gire la perilla en el sentido de las agujas del reloj para elegir cuánto tiempo los quiere encendidos. Arrancan de inmediato y se apagan solos al terminar el tiempo.",
+ hp_jets_c1:"Temporizador de los chorros, dentro junto a la puerta de la piscina",
+ hp_jets_c2:"Caja del temporizador en la terraza, junto a la manguera",
+ hp_rules_h:"Normas de la piscina",
+ hp_rules_t:"Por favor, lea el cartel de normas de la piscina en la terraza antes de bañarse.",
+ ps1:"Prohibido tirarse de cabeza.",
+ ps2:"Prohibido correr.",
+ ps3:"Dúchese antes de entrar a la piscina.",
+ ps4:"Prohibido escupir o fluidos corporales en la piscina.",
+ ps5:"Nadie debe nadar solo.",
+ ps6:"Los niños deben estar acompañados por un adulto.",
+ ps7:"Los niños que aún usan pañal deben llevar pañal de agua.",
+ ps8:"No entre a la piscina con clima peligroso.",
+ ps9:"Prohibido vidrio, objetos punzantes o materiales peligrosos en o cerca de la piscina.",
+ ps10:"Prohibidos los animales en la piscina o el recinto (animales de servicio permitidos en la terraza).",
+ ps11:"Las embarazadas deben consultar a un médico antes de usar la piscina o el jacuzzi.",
+ ps12:"Los químicos pueden causar reacciones en pieles sensibles.",
+ ps13:"Nade bajo su propio riesgo. No hay socorrista."
 },
 pt:{
  nav_wifi:"Wi‑Fi",
@@ -779,8 +857,7 @@ pt:{
  r3:"O horário de silêncio é respeitado das 22h às 7h, conforme as regras do resort.",
  r5:"Por favor, cuide da nossa casa como se fosse a sua.",
  house_h:"Como tudo funciona",
- h_pool:"Aquecimento da piscina e jacuzzi",
- h_pool_t:"O aquecimento da piscina custa $35 por dia (mínimo de 2 dias). Não ligue o aquecedor por conta própria: <a class=\"hl\" href=\"#help\">fale com o administrador</a> e ele cuida disso.",
+ h_pool:"Piscina e jacuzzi",
  h_ac:"Ar-condicionado",
  h_ac_t:"[[Onde ficam os termostatos e dicas. Mantenha as portas fechadas com o ar ligado.]]",
  h_tv:"TVs e streaming",
@@ -918,7 +995,36 @@ pt:{
  rr_buttons:"Os botões do console Nintendo Switch não devem ser apertados. O jogo é feito só com os controles, fora da caixa de acrílico.",
  rr_stand:"As mesas e o jogo de basquete não devem ser usados para subir ou ficar em pé.",
  share_hint_rules:"Envie as regras da casa para o seu grupo por iMessage ou WhatsApp",
- copied_text:"Copiado"
+ copied_text:"Copiado",
+ hp_heat_h:"Aquecimento da piscina · opcional",
+ hp1:"Custo: $35 por dia.",
+ hp2:"Aviso: deve ser solicitado com 48 horas de antecedência.",
+ hp3:"Duração mínima: 2 dias consecutivos.",
+ hp4:"Temperatura máxima: 95°F.",
+ hp5:"Limitações no frio: o aquecedor funciona por troca de calor e não é eficiente no frio. Se você optar por aquecer a piscina em dias frios e ela não atingir a temperatura desejada, não haverá reembolso.",
+ hp6:"Piscina e jacuzzi: a jacuzzi faz parte do sistema da piscina principal e não pode ser aquecida separadamente. As duas têm a mesma temperatura da água.",
+ hp_safety:"As bombas do aquecedor têm um mecanismo de segurança que evita o superaquecimento quando trabalham demais em temperaturas congelantes. Elas desligam temporariamente para recuperar a eficiência.",
+ hp_optional:"Lembre-se de que este serviço é opcional e está sujeito à disponibilidade.",
+ hp_request:"Para solicitar o aquecimento, <a class=\"hl\" href=\"#help\">fale com o administrador</a>.",
+ hp_jets_h:"Hidromassagem da jacuzzi",
+ hp_jets_t:"A hidromassagem da jacuzzi funciona com timer. Gire o botão do timer no sentido horário para escolher por quanto tempo quer ligada. Ela liga na hora e desliga sozinha quando o tempo acaba.",
+ hp_jets_c1:"Timer da hidromassagem, dentro de casa perto da porta da piscina",
+ hp_jets_c2:"Caixa do timer na varanda, ao lado da mangueira",
+ hp_rules_h:"Regras da piscina",
+ hp_rules_t:"Por favor, leia a placa de regras da piscina na varanda antes de nadar.",
+ ps1:"Proibido mergulhar de cabeça.",
+ ps2:"Proibido correr.",
+ ps3:"Tome uma ducha antes de entrar na piscina.",
+ ps4:"Proibido cuspir ou fluidos corporais na piscina.",
+ ps5:"Ninguém deve nadar sozinho.",
+ ps6:"Crianças devem estar acompanhadas por um adulto.",
+ ps7:"Crianças que ainda usam fralda devem usar fralda de piscina.",
+ ps8:"Não entre na piscina com tempo perigoso.",
+ ps9:"Proibido vidro, objetos cortantes ou materiais perigosos na piscina ou perto dela.",
+ ps10:"Proibidos animais na piscina ou na área cercada (animais de serviço permitidos no deck).",
+ ps11:"Gestantes devem consultar um médico antes de usar a piscina ou a jacuzzi.",
+ ps12:"Os produtos químicos podem causar reações em peles sensíveis.",
+ ps13:"Nade por sua conta e risco. Não há salva-vidas."
 },
 fr:{
  nav_wifi:"Wi‑Fi",
@@ -953,8 +1059,7 @@ fr:{
  r3:"Les heures de calme sont respectées de 22 h à 7 h, selon le règlement de la résidence.",
  r5:"Merci de prendre soin de notre maison comme de la vôtre.",
  house_h:"Mode d’emploi",
- h_pool:"Chauffage piscine et jacuzzi",
- h_pool_t:"Le chauffage de la piscine coûte 35 $ par jour (2 jours minimum). Ne l’allumez pas vous-même : <a class=\"hl\" href=\"#help\">contactez le gestionnaire</a>, il s’en occupera.",
+ h_pool:"Piscine et jacuzzi",
  h_ac:"Climatisation",
  h_ac_t:"[[Emplacement des thermostats et conseils. Gardez les portes fermées quand la climatisation fonctionne.]]",
  h_tv:"Télévisions et streaming",
@@ -1092,7 +1197,36 @@ fr:{
  rr_buttons:"Les boutons de la console Nintendo Switch ne doivent pas être touchés. On joue uniquement avec les manettes, hors du boîtier en acrylique.",
  rr_stand:"Il ne faut ni monter ni se tenir debout sur les tables ou le jeu de basket.",
  share_hint_rules:"Envoyez le règlement à votre groupe par iMessage ou WhatsApp",
- copied_text:"Copié"
+ copied_text:"Copié",
+ hp_heat_h:"Chauffage de la piscine · en option",
+ hp1:"Coût : 35 $ par jour.",
+ hp2:"Préavis : à demander 48 heures à l’avance.",
+ hp3:"Durée minimale : 2 jours consécutifs.",
+ hp4:"Température maximale : 95°F.",
+ hp5:"Limites par temps froid : le chauffage fonctionne par échange thermique et n’est pas efficace par temps froid. Si vous choisissez de chauffer la piscine par temps froid et qu’elle n’atteint pas la température souhaitée, aucun remboursement ne sera effectué.",
+ hp6:"Piscine et jacuzzi : le jacuzzi fait partie du système de la piscine principale et ne peut pas être chauffé séparément. Les deux partagent la même température d’eau.",
+ hp_safety:"Les pompes à chaleur disposent d’une sécurité qui empêche la surchauffe lorsqu’elles fonctionnent trop longtemps par grand froid. Elles s’arrêtent temporairement pour retrouver leur efficacité.",
+ hp_optional:"Ce service est optionnel et selon disponibilité.",
+ hp_request:"Pour demander le chauffage, <a class=\"hl\" href=\"#help\">contactez le gestionnaire</a>.",
+ hp_jets_h:"Jets du jacuzzi",
+ hp_jets_t:"Les jets du jacuzzi fonctionnent avec une minuterie. Tournez le bouton dans le sens des aiguilles d’une montre pour régler la durée. Les jets démarrent aussitôt et s’arrêtent seuls à la fin du temps.",
+ hp_jets_c1:"Minuterie des jets, à l’intérieur près de la porte de la piscine",
+ hp_jets_c2:"Boîtier de minuterie sur la terrasse, près du tuyau d’arrosage",
+ hp_rules_h:"Règles de la piscine",
+ hp_rules_t:"Merci de lire le panneau des règles de la piscine sur la terrasse avant de vous baigner.",
+ ps1:"Plongeons interdits.",
+ ps2:"Ne pas courir.",
+ ps3:"Douche obligatoire avant d’entrer dans la piscine.",
+ ps4:"Interdit de cracher ou de laisser des fluides corporels dans la piscine.",
+ ps5:"Personne ne doit nager seul.",
+ ps6:"Les enfants doivent être accompagnés d’un adulte.",
+ ps7:"Les enfants qui ne sont pas propres doivent porter une couche de bain.",
+ ps8:"Ne pas entrer dans la piscine par temps dangereux.",
+ ps9:"Pas de verre, d’objets tranchants ni de produits dangereux dans ou autour de la piscine.",
+ ps10:"Animaux interdits dans la piscine et l’enclos (animaux d’assistance admis sur la terrasse).",
+ ps11:"Les femmes enceintes doivent consulter un médecin avant d’utiliser la piscine ou le jacuzzi.",
+ ps12:"Les produits chimiques peuvent irriter les peaux sensibles.",
+ ps13:"Baignade à vos risques. Pas de maître-nageur."
 }};
 const HOME = { lat: 28.2525, lon: -81.6420 }; // Windsor Island Resort, Davenport FL
 const IOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
