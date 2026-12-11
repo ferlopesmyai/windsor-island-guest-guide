@@ -132,6 +132,16 @@
   .ntile b{display:block; font:500 17px/1.2 var(--serif)}
   .ntile small{display:block; font-size:11.5px; color:var(--muted); margin-top:2px}
   .ntile:active{background:#f4efe6}
+  .gtabs{display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); margin:16px 0 8px}
+  .gtabs button{appearance:none; border:0; border-left:1px solid var(--line); background:#fff; color:var(--muted); font:600 9.5px/1.25 var(--sans); letter-spacing:.08em; text-transform:uppercase; padding:10px 2px; cursor:pointer}
+  .gtabs button:first-child{border-left:0}
+  .gtabs button[aria-selected="true"]{background:var(--ink); color:#fff}
+  .gpane .place{padding:9px 0}
+  .gpane .place b{font-size:18px}
+  .gpane .place small{font-size:12px}
+  .gpane .place .btn{min-height:34px; padding:0 12px; font-size:10px}
+  .gpane .small{margin:2px 0 2px!important}
+  #addr{color:inherit; text-decoration:none}
   .place{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:12px 0; border-top:1px solid var(--line)}
   .place:first-of-type{border-top:0}
   .place b{display:block; font:500 20px/1.2 var(--serif)}
@@ -425,12 +435,13 @@
 
   <section id="around">
     <div class="sk" data-t="nav_around"></div><h2 data-t="around_h"></h2>
-    <div class="kv"><span class="k" data-t="address"></span><span class="v" id="addr">3763 Lana Ave, Davenport, FL 33897</span></div>
+    <div class="kv"><span class="k" data-t="address"></span><a class="v" id="addr" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=3763%20Lana%20Ave%2C%20Davenport%2C%20FL%2033897">3763 Lana Ave, Davenport, FL 33897</a></div>
     <div class="btns">
       <button class="btn ghost" onclick="copyText('addr','copied_addr')" data-t="copy_addr"></button>
-      <a class="btn ghost dir" target="_blank" rel="noopener" data-dest="3763 Lana Ave, Davenport, FL 33897" data-q="1" data-t="open_maps"></a>
+      <a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=3763%20Lana%20Ave%2C%20Davenport%2C%20FL%2033897" data-t="open_maps"></a>
     </div>
-    <h3 data-t="g_near"></h3>
+    <div class="gtabs" role="tablist"><button role="tab" data-g="g_near" aria-selected="true" data-t="g_near"></button><button role="tab" data-g="g_parks" aria-selected="false" data-t="g_parks"></button><button role="tab" data-g="g_trips" aria-selected="false" data-t="g_trips"></button><button role="tab" data-g="g_travel" aria-selected="false" data-t="g_travel"></button></div>
+    <div class="gpane" data-g="g_near">
     <p class="small" data-t="near_hint"></p>
     <div class="place"><div><b>Applebee's</b><small><span class="dist" data-mi="1"></span> · 4 min · <span data-t="nb_rest"></span></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Applebee's+Grill+%2B+Bar/@28.3129574,-81.668798,17z/data=!4m6!3m5!1s0x88dd7b6805794e35:0x87fdb7f0ee0cb656!8m2!3d28.3129574!4d-81.668798" data-t="directions"></a></div>
     <div class="place"><div><b>IHOP</b><small><span class="dist" data-mi="1"></span> · 4 min · <span data-t="nb_bfast"></span></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/place/IHOP/@28.3133528,-81.6688681,17z/data=!4m6!3m5!1s0x88dd7b68079b6f2d:0xfc01cc368863e0e5!8m2!3d28.3133528!4d-81.6688681" data-t="directions"></a></div>
@@ -443,7 +454,8 @@
     <div class="place"><div><b>7-Eleven</b><small><span class="dist" data-mi="1.5"></span> · 4 min · <span data-t="nb_conv"></span></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/place/7-Eleven/@28.3117428,-81.6668514,17z/data=!4m6!3m5!1s0x88dd7b8ea4614a17:0xb3737949b43fd1b9!8m2!3d28.3117428!4d-81.6668514" data-t="directions"></a></div>
     <div class="place"><div><b>Chase Bank</b><small><span class="dist" data-mi="1.5"></span> · 4 min · <span data-t="nb_bank"></span></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Chase+Bank/@28.3079284,-81.6664291,17z/data=!4m6!3m5!1s0x88dd7b14a4996341:0xe38445597567e244!8m2!3d28.3079284!4d-81.6664291" data-t="directions"></a></div>
     <div class="place"><div><b>McDonald's</b><small><span class="dist" data-mi="1.5"></span> · 4 min · <span data-t="nb_fast"></span></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/place/McDonald's/@28.3084972,-81.6663534,17z/data=!4m6!3m5!1s0x88dd7b2758f75cc1:0x8eaec5042eded84f!8m2!3d28.3084972!4d-81.6663534" data-t="directions"></a></div>
-    <h3 data-t="g_parks"></h3>
+    </div>
+    <div class="gpane" data-g="g_parks" hidden>
     <p class="small" data-t="parks_hint"></p>
     <div class="place"><div><b>Magic Kingdom</b><small><span class="dist" data-mi="14"></span> · 25 min</small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Magic+Kingdom+Parking+Lot/@28.3980973,-81.5760217,17z/data=!4m6!3m5!1s0x88dd7f0060ad2759:0xcdd4021a86309f11!8m2!3d28.3980973!4d-81.5760217" data-t="directions"></a></div>
     <div class="place"><div><b>EPCOT</b><small><span class="dist" data-mi="13"></span> · 25 min</small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Epcot+Parking+Lot+and+Toll+Plaza./@28.380789,-81.555788,17z/data=!4m6!3m5!1s0x88dd7f0079b9c249:0x1d36ef6d4cdda855!8m2!3d28.380789!4d-81.555788" data-t="directions"></a></div>
@@ -453,13 +465,16 @@
     <div class="place"><div><b>SeaWorld Orlando</b><small><span class="dist" data-mi="19"></span> · 30 min</small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/place/SeaWorld+Parking+Toll/@28.4078244,-81.4674194,17z/data=!4m6!3m5!1s0x88e77f003d0d69b1:0x3bb947ee95c32985!8m2!3d28.4078244!4d-81.4674194" data-t="directions"></a></div>
     <div class="place"><div><b>Universal Orlando</b><small><span class="dist" data-mi="22"></span> · 35 min</small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Parking/@28.4731794,-81.4624684,17z/data=!4m6!3m5!1s0x88e77f00265030ed:0x8a6bb96d48605177!8m2!3d28.4731794!4d-81.4624684" data-t="directions"></a></div>
     <div class="place"><div><b>LEGOLAND Florida</b><small><span class="dist" data-mi="30"></span> · 50 min</small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/place/LEGOLAND%C2%AE+Parking/@27.9844846,-81.6910828,17z/data=!4m6!3m5!1s0x88dd13c45373710d:0xd05d59cfc41f0f5b!8m2!3d27.9844846!4d-81.6910828" data-t="directions"></a></div>
-    <h3 data-t="g_trips"></h3>
+    </div>
+    <div class="gpane" data-g="g_trips" hidden>
     <div class="place"><div><b>Busch Gardens Tampa Bay</b><small><span class="dist" data-mi="61"></span> · 1 h 15 · <span data-t="lt_busch"></span></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Busch+Gardens+Tampa+Bay+Toll+Plaza/@28.0390262,-82.4152986,17z/data=!4m6!3m5!1s0x88c2c70003645041:0x4feae6f432600535!8m2!3d28.0390262!4d-82.4152986" data-t="directions"></a></div>
     <div class="place"><div><b>Kennedy Space Center</b><small><span class="dist" data-mi="73"></span> · 1 h 35 · <span data-t="lt_ksc"></span></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Kennedy+Space+Center+Visitor+Complex/@28.5218973,-80.6815406,17z/data=!4m6!3m5!1s0x88e0ae33c4ca3189:0xc5222ada6e3a0580!8m2!3d28.5218973!4d-80.6815406" data-t="directions"></a></div>
     <div class="place"><div><b>Cocoa Beach</b><small><span class="dist" data-mi="79"></span> · 1 h 45 · <span data-t="lt_cocoa"></span></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Cocoa+Beach,+FL+32931/@28.317627,-80.610191,17z/data=!4m6!3m5!1s0x88de1cc253486439:0xa5d8170cdab472c6!8m2!3d28.317627!4d-80.610191" data-t="directions"></a></div>
     <div class="place"><div><b>Clearwater Beach</b><small><span class="dist" data-mi="86"></span> · 1 h 50 · <span data-t="lt_clear"></span></small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Clearwater+Beach,+Clearwater,+FL/@27.972065,-82.8285877,17z/data=!4m6!3m5!1s0x88c2e948cae1c0d5:0xa2a27a0b28eb9f12!8m2!3d27.972065!4d-82.8285877" data-t="directions"></a></div>
-    <h3 data-t="g_travel"></h3>
+    </div>
+    <div class="gpane" data-g="g_travel" hidden>
     <div class="place"><div><b data-t="airport"></b><small><span class="dist" data-mi="31"></span> · 45 min</small></div><a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/place/Orlando+International+Airport/@28.4244422,-81.3104595,17z/data=!4m6!3m5!1s0x88e76327c6b492f3:0xad4ab9369411e16d!8m2!3d28.4244422!4d-81.3104595" data-t="directions"></a></div>
+    </div>
   </section>
 
   <section id="tips">
@@ -533,7 +548,7 @@ en:{
  address:"Address",
  copy_addr:"Copy address",
  copied_addr:"Address copied",
- open_maps:"Open in Maps",
+ open_maps:"Google Maps",
  directions:"Directions",
  airport:"Orlando Airport (MCO)",
  tips_h:"Our favorite tips",
@@ -795,7 +810,7 @@ es:{
  address:"Dirección",
  copy_addr:"Copiar dirección",
  copied_addr:"Dirección copiada",
- open_maps:"Abrir en Mapas",
+ open_maps:"Google Maps",
  directions:"Ruta",
  airport:"Aeropuerto de Orlando (MCO)",
  tips_h:"Nuestras recomendaciones",
@@ -988,7 +1003,7 @@ es:{
  ph_r17:"Vóley playa",
  ph_r18:"Pickleball",
  ph_r19:"Sala de juegos arcade",
- g_near:"Cerca de casa",
+ g_near:"Cerca",
  near_hint:"Distancia y tiempo aproximados en coche desde la casa.",
  nb_groc:"Supermercado",
  nb_pharm:"Farmacia",
@@ -999,7 +1014,7 @@ es:{
  nb_rest:"Restaurante y bar",
  nb_bfast:"Desayunos",
  nb_subs:"Sándwiches",
- g_trips:"Paseos más largos",
+ g_trips:"Excursiones",
  lt_busch:"parque temático y zoológico",
  lt_ksc:"cohetes e historia espacial",
  lt_cocoa:"playa del Atlántico y surf",
@@ -1057,7 +1072,7 @@ pt:{
  address:"Endereço",
  copy_addr:"Copiar endereço",
  copied_addr:"Endereço copiado",
- open_maps:"Abrir no Mapas",
+ open_maps:"Google Maps",
  directions:"Rota",
  airport:"Aeroporto de Orlando (MCO)",
  tips_h:"Nossas dicas favoritas",
@@ -1261,7 +1276,7 @@ pt:{
  nb_rest:"Restaurante e bar",
  nb_bfast:"Café da manhã",
  nb_subs:"Sanduíches",
- g_trips:"Passeios mais longos",
+ g_trips:"Passeios",
  lt_busch:"parque temático e zoológico",
  lt_ksc:"foguetes e história espacial",
  lt_cocoa:"praia do Atlântico e surfe",
@@ -1319,7 +1334,7 @@ fr:{
  address:"Adresse",
  copy_addr:"Copier l’adresse",
  copied_addr:"Adresse copiée",
- open_maps:"Ouvrir dans Plans",
+ open_maps:"Google Maps",
  directions:"Itinéraire",
  airport:"Aéroport d’Orlando (MCO)",
  tips_h:"Nos bonnes adresses",
@@ -1523,7 +1538,7 @@ fr:{
  nb_rest:"Restaurant et bar",
  nb_bfast:"Petit-déjeuner",
  nb_subs:"Sandwichs",
- g_trips:"Excursions plus longues",
+ g_trips:"Excursions",
  lt_busch:"parc à thème et zoo",
  lt_ksc:"fusées et histoire spatiale",
  lt_cocoa:"plage de l'Atlantique et surf",
@@ -1555,6 +1570,11 @@ document.querySelectorAll("a.dir").forEach(a => {
   a.href = a.dataset.q ? "https://www.google.com/maps/search/?api=1&query=" + q : "https://www.google.com/maps/dir/?api=1&destination=" + q;
 });
 
+/* Getting around: one group at a time */
+document.querySelectorAll(".gtabs button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".gtabs button").forEach(x => x.setAttribute("aria-selected", x === b));
+  document.querySelectorAll(".gpane").forEach(p => p.hidden = p.dataset.g !== b.dataset.g);
+}));
 /* Wi-Fi sharing */
 function shareWifi(){ const t = T[lang].share_text; if (navigator.share) { navigator.share({ text: t }).catch(() => {}); return; } if (navigator.clipboard) navigator.clipboard.writeText(t).then(() => toast(T[lang].copied_wifi), () => {}); }
 
