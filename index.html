@@ -355,7 +355,7 @@
     <ul class="rl"><li data-t="rr_controllers"></li><li data-t="rr_locker"></li><li data-t="rr_buttons"></li><li data-t="rr_stand"></li></ul>
     <h3 data-t="rg_themed"></h3>
     <ul class="rl"><li data-t="rr_walls"></li><li data-t="rr_slides"></li></ul>
-    <div class="sharerow" style="margin-top:14px"><button class="sharebtn" onclick="shareSection('rules')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="share_info"></span></button></div>
+    <div class="sharerow" style="margin-top:14px"><button class="sharebtn" onclick="shareRules()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="share_info"></span></button></div>
     <p class="sharehint" data-t="share_hint_rules"></p>
   </section>
 
@@ -1613,6 +1613,51 @@ async function sharePlan(){
   const blob = await new Promise(r => c.toBlob(r, "image/png"));
   const file = new File([blob], "plan-your-stay.png", { type: "image/png" });
   if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: d.wx_h }).catch(() => {}); return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); toast(d.shared_img);
+}
+/* House rules as an image card (same look as the Plan your stay card) */
+function wrapText(g, text, maxW){
+  const words = text.split(/\s+/), lines = []; let line = "";
+  for (const w of words){ const t = line ? line + " " + w : w; if (g.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line); return lines;
+}
+async function shareRules(){
+  const d = T[lang], txt = k => { const e = document.createElement("div"); e.innerHTML = fmt(d[k] || ""); return e.textContent.trim(); };
+  await Promise.all(["600 30px Montserrat","500 30px Montserrat","500 96px 'Cormorant Garamond'","italic 500 40px 'Cormorant Garamond'"].map(f => document.fonts.load(f).catch(() => {})));
+  const W = 1080, X = 110, TW = W - 2 * X - 34, LH = 44;
+  const sec = document.getElementById("rules"), groups = [];
+  sec.querySelectorAll("h3").forEach(h => { const ul = h.nextElementSibling; groups.push({ h: txt(h.dataset.t), items: [...ul.querySelectorAll("li")].map(li => txt(li.dataset.t)) }); });
+  const c = document.createElement("canvas"), g = c.getContext("2d");
+  g.font = "500 30px Montserrat";
+  const laid = groups.map(gr => ({ h: gr.h, items: gr.items.map(t => wrapText(g, t, TW)) }));
+  g.font = "italic 500 42px 'Cormorant Garamond'"; const gold = wrapText(g, txt("r5"), W - 2 * X - 60);
+  let H = 330 + 70 + gold.length * 52 + 60;
+  laid.forEach(gr => { H += 90; gr.items.forEach(l => H += l.length * LH + 16); });
+  H += 170; c.width = W; c.height = H;
+  g.fillStyle = "#fbf9f5"; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "#b08d57"; g.lineWidth = 2; g.strokeRect(30, 30, W - 60, H - 60); g.strokeStyle = "#dccbb0"; g.strokeRect(42, 42, W - 84, H - 84);
+  g.textAlign = "center"; g.fillStyle = "#b08d57"; g.font = "600 24px Montserrat"; spaced(g, (d.kicker + " · " + d.kicker2).toUpperCase(), W / 2, 120, 6);
+  g.fillStyle = "#0e3b43"; g.font = "500 92px 'Cormorant Garamond'"; g.fillText(d.rules_h, W / 2, 215);
+  g.fillStyle = "#b08d57"; g.fillRect(W / 2 - 40, 250, 80, 2);
+  let y = 300;
+  const boxH = 70 + gold.length * 52 + 20;
+  g.fillStyle = "#f4ecdd"; g.fillRect(X, y, W - 2 * X, boxH); g.fillStyle = "#b08d57"; g.fillRect(X, y, 4, boxH);
+  g.textAlign = "left"; g.font = "600 22px Montserrat"; spaced(g, txt("rg_golden").toUpperCase(), X + 34, y + 50, 4, true);
+  g.fillStyle = "#0e3b43"; g.font = "italic 500 42px 'Cormorant Garamond'"; gold.forEach((l, i) => g.fillText(l, X + 34, y + 104 + i * 52));
+  y += boxH + 30;
+  laid.forEach(gr => {
+    y += 60; g.fillStyle = "#b08d57"; g.font = "600 24px Montserrat"; spaced(g, gr.h.toUpperCase(), X, y, 4, true);
+    g.strokeStyle = "#e8dfd0"; g.lineWidth = 2; g.beginPath(); g.moveTo(X, y + 18); g.lineTo(W - X, y + 18); g.stroke(); y += 30;
+    gr.items.forEach(lines => {
+      y += LH - 6; g.fillStyle = "#b08d57"; g.beginPath(); g.arc(X + 8, y - 10, 5, 0, 7); g.fill();
+      g.fillStyle = "#0e3b43"; g.font = "500 30px Montserrat"; lines.forEach((l, i) => g.fillText(l, X + 34, y + i * LH));
+      y += (lines.length - 1) * LH + 22;
+    });
+  });
+  g.textAlign = "center"; g.fillStyle = "#55686c"; g.font = "italic 500 30px 'Cormorant Garamond'"; g.fillText(d.title + " · Windsor Island", W / 2, H - 92);
+  const blob = await new Promise(r => c.toBlob(r, "image/png"));
+  const file = new File([blob], "house-rules.png", { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: d.rules_h }).catch(() => {}); return; }
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); toast(d.shared_img);
 }
 function spaced(g, text, x, y, sp, left){
