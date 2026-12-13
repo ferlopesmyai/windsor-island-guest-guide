@@ -235,7 +235,7 @@
   </div>
   <nav class="toc">
     <a href="#week" data-t="nav_week"></a><a href="#wifi" data-t="nav_wifi"></a><a href="#stay" data-t="nav_stay"></a>
-    <a href="#rules" data-t="nav_rules"></a><a href="#house" data-t="nav_house"></a><a href="#resort" data-t="nav_resort"></a>
+    <a href="#rules" data-t="nav_rules"></a><a href="#parking" data-t="nav_parking"></a><a href="#house" data-t="nav_house"></a><a href="#resort" data-t="nav_resort"></a>
     <a href="#around" data-t="nav_around"></a><a href="#help" data-t="nav_help"></a>
   </nav>
 </div>
@@ -355,8 +355,24 @@
     <ul class="rl"><li data-t="rr_controllers"></li><li data-t="rr_locker"></li><li data-t="rr_buttons"></li><li data-t="rr_stand"></li></ul>
     <h3 data-t="rg_themed"></h3>
     <ul class="rl"><li data-t="rr_walls"></li><li data-t="rr_slides"></li></ul>
-    <div class="sharerow" style="margin-top:14px"><button class="sharebtn" onclick="shareRules()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="share_info"></span></button></div>
+    <div class="sharerow" style="margin-top:14px"><button class="sharebtn" onclick="shareCard('rules')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="share_info"></span></button></div>
     <p class="sharehint" data-t="share_hint_rules"></p>
+  </section>
+
+  <section id="parking">
+    <div class="sk" data-t="nav_parking"></div><h2 data-t="parking_h"></h2>
+    <div class="golden"><span data-t="pk_box_h"></span><p data-t="pk_box"></p></div>
+    <h3 data-t="pk_where_h"></h3>
+    <ul class="rl"><li data-t="pk_w1"></li><li data-t="pk_w2"></li></ul>
+    <h3 data-t="pk_never_h"></h3>
+    <ul class="rl"><li data-t="pk_n1"></li><li data-t="pk_n2"></li><li data-t="pk_n3"></li></ul>
+    <div class="pics2"><figure><img src="photos/pk-ok.jpg" alt="" loading="lazy"><figcaption data-t="pk_ok_c"></figcaption></figure><figure><img src="photos/pk-notok.jpg" alt="" loading="lazy"><figcaption data-t="pk_notok_c"></figcaption></figure></div>
+    <h3 data-t="pk_also_h"></h3>
+    <ul class="rl"><li data-t="pk_a1"></li><li data-t="pk_a2"></li></ul>
+    <h3 data-t="pk_cons_h"></h3>
+    <ul class="rl"><li data-t="pk_c1"></li><li data-t="pk_c2"></li></ul>
+    <div class="sharerow" style="margin-top:14px"><button class="sharebtn" onclick="shareCard('parking')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span data-t="share_info"></span></button></div>
+    <p class="sharehint" data-t="share_hint_parking"></p>
   </section>
 
   <section id="house">
@@ -745,7 +761,27 @@ en:{
  lt_cocoa:"Atlantic beach & surfing",
  lt_clear:"Gulf beach & sunsets",
  nb_conv:"Convenience store",
- parks_hint:"Approximate driving distance and time without traffic. Directions take you straight to each park's parking."
+ parks_hint:"Approximate driving distance and time without traffic. Directions take you straight to each park's parking.",
+ nav_parking:"Parking",
+ parking_h:"Parking rules",
+ pk_box_h:"Please note",
+ pk_box:"The resort strictly enforces its parking rules. Cars parked on a sidewalk or a blue curb can be fined or towed.",
+ pk_where_h:"Where to park",
+ pk_w1:"Cars should be parked in the garage or on the driveway.",
+ pk_w2:"No part of a car should block the sidewalk.",
+ pk_never_h:"No parking",
+ pk_n1:"On the sidewalk, even partly.",
+ pk_n2:"Along curbs painted blue. Blue marks a no‑parking zone.",
+ pk_n3:"On grass, landscaping or irrigation areas.",
+ pk_ok_c:"OK: cars parked fully on the driveway",
+ pk_notok_c:"Not OK: a car blocking the sidewalk",
+ pk_also_h:"Also not allowed",
+ pk_a1:"Vehicle repairs or maintenance, except emergencies.",
+ pk_a2:"RVs, campers, boats, trailers, ATVs, limousines and commercial vehicles.",
+ pk_cons_h:"If a rule is broken",
+ pk_c1:"The vehicle can be towed within 24 hours.",
+ pk_c2:"Citations, fines and towing costs may apply.",
+ share_hint_parking:"Send the parking rules as a picture to everyone driving"
 },
 es:{
  nav_wifi:"Wi‑Fi",
@@ -1000,7 +1036,27 @@ es:{
  lt_cocoa:"playa del Atlántico y surf",
  lt_clear:"playa del Golfo y atardeceres",
  nb_conv:"Tienda de conveniencia",
- parks_hint:"Distancia y tiempo aproximados en coche, sin tráfico. Las indicaciones lo llevan directo al estacionamiento de cada parque."
+ parks_hint:"Distancia y tiempo aproximados en coche, sin tráfico. Las indicaciones lo llevan directo al estacionamiento de cada parque.",
+ nav_parking:"Estacionamiento",
+ parking_h:"Normas de estacionamiento",
+ pk_box_h:"Importante",
+ pk_box:"El resort aplica estrictamente sus normas de estacionamiento. Los autos estacionados sobre la acera o en un bordillo azul pueden ser multados o remolcados.",
+ pk_where_h:"Dónde estacionar",
+ pk_w1:"Los autos deben estacionarse en el garaje o en la entrada de la casa.",
+ pk_w2:"Ninguna parte del auto debe bloquear la acera.",
+ pk_never_h:"Prohibido estacionar",
+ pk_n1:"Sobre la acera, aunque sea parcialmente.",
+ pk_n2:"Junto a bordillos pintados de azul. El azul indica zona prohibida.",
+ pk_n3:"Sobre el césped, jardines o áreas de riego.",
+ pk_ok_c:"Correcto: autos totalmente dentro de la entrada",
+ pk_notok_c:"Incorrecto: un auto bloqueando la acera",
+ pk_also_h:"Tampoco se permite",
+ pk_a1:"Reparaciones o mantenimiento de vehículos, salvo emergencias.",
+ pk_a2:"Casas rodantes, campers, botes, remolques, cuatrimotos, limusinas y vehículos comerciales.",
+ pk_cons_h:"Si no se cumplen",
+ pk_c1:"El vehículo puede ser remolcado en un plazo de 24 horas.",
+ pk_c2:"Pueden aplicarse citaciones, multas y costos de remolque.",
+ share_hint_parking:"Envíe las normas de estacionamiento como imagen a todos los que manejen"
 },
 pt:{
  nav_wifi:"Wi‑Fi",
@@ -1255,7 +1311,27 @@ pt:{
  lt_cocoa:"praia do Atlântico e surfe",
  lt_clear:"praia do Golfo e pôr do sol",
  nb_conv:"Loja de conveniência",
- parks_hint:"Distância e tempo aproximados de carro, sem trânsito. As rotas levam direto ao estacionamento de cada parque."
+ parks_hint:"Distância e tempo aproximados de carro, sem trânsito. As rotas levam direto ao estacionamento de cada parque.",
+ nav_parking:"Estacionamento",
+ parking_h:"Regras de estacionamento",
+ pk_box_h:"Importante",
+ pk_box:"O resort aplica as regras de estacionamento com rigor. Carros parados na calçada ou em meio-fio azul podem ser multados ou guinchados.",
+ pk_where_h:"Onde estacionar",
+ pk_w1:"Os carros devem ficar na garagem ou na entrada da casa.",
+ pk_w2:"Nenhuma parte do carro deve bloquear a calçada.",
+ pk_never_h:"Proibido estacionar",
+ pk_n1:"Na calçada, nem parcialmente.",
+ pk_n2:"Junto ao meio-fio pintado de azul. Azul indica área proibida.",
+ pk_n3:"Na grama, no paisagismo ou em áreas de irrigação.",
+ pk_ok_c:"Certo: carros totalmente na entrada da casa",
+ pk_notok_c:"Errado: um carro bloqueando a calçada",
+ pk_also_h:"Também não é permitido",
+ pk_a1:"Consertos ou manutenção de veículos, exceto emergências.",
+ pk_a2:"Motorhomes, campers, barcos, reboques, quadriciclos, limusines e veículos comerciais.",
+ pk_cons_h:"Se a regra não for cumprida",
+ pk_c1:"O veículo pode ser guinchado em até 24 horas.",
+ pk_c2:"Podem ser aplicadas notificações, multas e custos de guincho.",
+ share_hint_parking:"Envie as regras de estacionamento como imagem para quem for dirigir"
 },
 fr:{
  nav_wifi:"Wi‑Fi",
@@ -1510,7 +1586,27 @@ fr:{
  lt_cocoa:"plage de l'Atlantique et surf",
  lt_clear:"plage du Golfe et couchers de soleil",
  nb_conv:"Supérette",
- parks_hint:"Distance et temps de trajet approximatifs, sans circulation. L'itinéraire mène directement au parking de chaque parc."
+ parks_hint:"Distance et temps de trajet approximatifs, sans circulation. L'itinéraire mène directement au parking de chaque parc.",
+ nav_parking:"Stationnement",
+ parking_h:"Règles de stationnement",
+ pk_box_h:"À noter",
+ pk_box:"Le resort applique strictement ses règles de stationnement. Les voitures garées sur un trottoir ou le long d’une bordure bleue peuvent être verbalisées ou remorquées.",
+ pk_where_h:"Où se garer",
+ pk_w1:"Les voitures doivent être garées dans le garage ou dans l’allée.",
+ pk_w2:"Aucune partie de la voiture ne doit bloquer le trottoir.",
+ pk_never_h:"Stationnement interdit",
+ pk_n1:"Sur le trottoir, même partiellement.",
+ pk_n2:"Le long des bordures peintes en bleu. Le bleu signale une zone interdite.",
+ pk_n3:"Sur la pelouse, les espaces verts ou les zones d’arrosage.",
+ pk_ok_c:"Correct : voitures entièrement dans l’allée",
+ pk_notok_c:"Incorrect : une voiture qui bloque le trottoir",
+ pk_also_h:"Également interdit",
+ pk_a1:"Réparations ou entretien de véhicules, sauf urgence.",
+ pk_a2:"Camping-cars, caravanes, bateaux, remorques, quads, limousines et véhicules commerciaux.",
+ pk_cons_h:"En cas d’infraction",
+ pk_c1:"Le véhicule peut être remorqué sous 24 heures.",
+ pk_c2:"Des contraventions, amendes et frais de remorquage peuvent s’appliquer.",
+ share_hint_parking:"Envoyez les règles de stationnement en image à tous les conducteurs"
 }};
 const HOME = { lat: 28.2525, lon: -81.6420 }; // Windsor Island Resort, Davenport FL
 const IOS = /iPad|iPhone|iPod|Macintosh/.test(navigator.userAgent) && "ontouchend" in document || /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -1621,30 +1717,38 @@ function wrapText(g, text, maxW){
   for (const w of words){ const t = line ? line + " " + w : w; if (g.measureText(t).width > maxW && line){ lines.push(line); line = w; } else line = t; }
   if (line) lines.push(line); return lines;
 }
-async function shareRules(){
+async function shareCard(id){
   const d = T[lang], txt = k => { const e = document.createElement("div"); e.innerHTML = fmt(d[k] || ""); return e.textContent.trim(); };
   await Promise.all(["600 30px Montserrat","500 30px Montserrat","500 96px 'Cormorant Garamond'","italic 500 40px 'Cormorant Garamond'"].map(f => document.fonts.load(f).catch(() => {})));
   const W = 1080, X = 110, TW = W - 2 * X - 34, LH = 44;
-  const sec = document.getElementById("rules"), groups = [];
-  sec.querySelectorAll("h3").forEach(h => { const ul = h.nextElementSibling; groups.push({ h: txt(h.dataset.t), items: [...ul.querySelectorAll("li")].map(li => txt(li.dataset.t)) }); });
+  const sec = document.getElementById(id), title = sec.querySelector("h2").innerText.trim(), groups = [];
+  sec.querySelectorAll("h3").forEach(h => { let ul = h.nextElementSibling; while (ul && ul.tagName !== "UL") ul = ul.nextElementSibling; if (ul) groups.push({ h: txt(h.dataset.t), items: [...ul.querySelectorAll("li")].map(li => txt(li.dataset.t)) }); });
+  const gb = sec.querySelector(".golden"), goldH = gb ? txt(gb.querySelector("span").dataset.t) : "", goldT = gb ? txt(gb.querySelector("p").dataset.t) : "";
+  const figs = await Promise.all([...sec.querySelectorAll(".pics2 figure")].map(f => new Promise(res => { const im = new Image(); im.onload = () => res({ im, cap: f.querySelector("figcaption").innerText.trim() }); im.onerror = () => res(null); im.src = f.querySelector("img").src; }))).then(a => a.filter(Boolean));
   const c = document.createElement("canvas"), g = c.getContext("2d");
   g.font = "500 30px Montserrat";
   const laid = groups.map(gr => ({ h: gr.h, items: gr.items.map(t => wrapText(g, t, TW)) }));
-  g.font = "italic 500 42px 'Cormorant Garamond'"; const gold = wrapText(g, txt("r5"), W - 2 * X - 60);
-  let H = 330 + 70 + gold.length * 52 + 60;
+  g.font = "italic 500 40px 'Cormorant Garamond'"; const gold = gb ? wrapText(g, goldT, W - 2 * X - 60) : [];
+  const fw = figs.length ? (W - 2 * X - (figs.length - 1) * 30) / figs.length : 0, fh = fw * 4 / 3;
+  g.font = "500 24px Montserrat"; const caps = figs.map(f => wrapText(g, f.cap, fw)); const capH = Math.max(0, ...caps.map(l => l.length)) * 32;
+  let H = 300 + (gb ? 70 + gold.length * 50 + 50 : 0);
   laid.forEach(gr => { H += 90; gr.items.forEach(l => H += l.length * LH + 16); });
+  if (figs.length) H += 50 + fh + 20 + capH;
   H += 170; c.width = W; c.height = H;
   g.fillStyle = "#fbf9f5"; g.fillRect(0, 0, W, H);
   g.strokeStyle = "#b08d57"; g.lineWidth = 2; g.strokeRect(30, 30, W - 60, H - 60); g.strokeStyle = "#dccbb0"; g.strokeRect(42, 42, W - 84, H - 84);
   g.textAlign = "center"; g.fillStyle = "#b08d57"; g.font = "600 24px Montserrat"; spaced(g, (d.kicker + " · " + d.kicker2).toUpperCase(), W / 2, 120, 6);
-  g.fillStyle = "#0e3b43"; g.font = "500 92px 'Cormorant Garamond'"; g.fillText(d.rules_h, W / 2, 215);
+  g.fillStyle = "#0e3b43"; g.font = "500 92px 'Cormorant Garamond'"; g.fillText(title, W / 2, 215);
   g.fillStyle = "#b08d57"; g.fillRect(W / 2 - 40, 250, 80, 2);
   let y = 300;
-  const boxH = 70 + gold.length * 52 + 20;
-  g.fillStyle = "#f4ecdd"; g.fillRect(X, y, W - 2 * X, boxH); g.fillStyle = "#b08d57"; g.fillRect(X, y, 4, boxH);
-  g.textAlign = "left"; g.font = "600 22px Montserrat"; spaced(g, txt("rg_golden").toUpperCase(), X + 34, y + 50, 4, true);
-  g.fillStyle = "#0e3b43"; g.font = "italic 500 42px 'Cormorant Garamond'"; gold.forEach((l, i) => g.fillText(l, X + 34, y + 104 + i * 52));
-  y += boxH + 30;
+  if (gb) {
+    const boxH = 70 + gold.length * 50 + 20;
+    g.fillStyle = "#f4ecdd"; g.fillRect(X, y, W - 2 * X, boxH); g.fillStyle = "#b08d57"; g.fillRect(X, y, 4, boxH);
+    g.textAlign = "left"; g.font = "600 22px Montserrat"; spaced(g, goldH.toUpperCase(), X + 34, y + 50, 4, true);
+    g.fillStyle = "#0e3b43"; g.font = "italic 500 40px 'Cormorant Garamond'"; gold.forEach((l, i) => g.fillText(l, X + 34, y + 102 + i * 50));
+    y += boxH + 30;
+  }
+  g.textAlign = "left";
   laid.forEach(gr => {
     y += 60; g.fillStyle = "#b08d57"; g.font = "600 24px Montserrat"; spaced(g, gr.h.toUpperCase(), X, y, 4, true);
     g.strokeStyle = "#e8dfd0"; g.lineWidth = 2; g.beginPath(); g.moveTo(X, y + 18); g.lineTo(W - X, y + 18); g.stroke(); y += 30;
@@ -1654,10 +1758,19 @@ async function shareRules(){
       y += (lines.length - 1) * LH + 22;
     });
   });
+  if (figs.length) {
+    y += 40;
+    figs.forEach((f, i) => {
+      const fx = X + i * (fw + 30), r = Math.max(fw / f.im.width, fh / f.im.height), sw = fw / r, sh = fh / r;
+      g.drawImage(f.im, (f.im.width - sw) / 2, (f.im.height - sh) / 2, sw, sh, fx, y, fw, fh);
+      g.strokeStyle = "#e8dfd0"; g.strokeRect(fx, y, fw, fh);
+      g.fillStyle = "#55686c"; g.font = "500 24px Montserrat"; caps[i].forEach((l, j) => g.fillText(l, fx, y + fh + 36 + j * 32));
+    });
+  }
   g.textAlign = "center"; g.fillStyle = "#55686c"; g.font = "italic 500 30px 'Cormorant Garamond'"; g.fillText(d.title + " · Windsor Island", W / 2, H - 92);
   const blob = await new Promise(r => c.toBlob(r, "image/png"));
-  const file = new File([blob], "house-rules.png", { type: "image/png" });
-  if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title: d.rules_h }).catch(() => {}); return; }
+  const file = new File([blob], id + ".png", { type: "image/png" });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) { navigator.share({ files: [file], title }).catch(() => {}); return; }
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click(); toast(d.shared_img);
 }
 function spaced(g, text, x, y, sp, left){
