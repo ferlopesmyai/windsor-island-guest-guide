@@ -226,6 +226,7 @@
          padding:11px 20px; font:600 11px/1 var(--sans); letter-spacing:.14em; text-transform:uppercase; transition:transform .25s}
   .toast.show{transform:translate(-50%,0)}
 </style>
+<script data-goatcounter="https://windsor-island-counter.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 
@@ -1823,6 +1824,29 @@ function sharePdf(){
   window.open(url, "_blank");
 }
 if ("IntersectionObserver" in window) new IntersectionObserver((es, ob) => { if (es.some(e => e.isIntersecting)) { ob.disconnect(); prefetchPdf(lang); window.__pdfNear = true; } }, { rootMargin: "800px" }).observe(document.getElementById("house"));
+/* Visit and action counter (GoatCounter: no cookies). Open the site with #toggle-goatcounter once to stop counting your own phone. */
+function track(name){ try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch(e) {} }
+document.addEventListener("click", e => {
+  const el = e.target.closest("a,button"); if (!el) return;
+  const h = el.getAttribute("href") || "", oc = el.getAttribute("onclick") || "";
+  const place = (el.closest(".place") && el.closest(".place").querySelector("b")) ? el.closest(".place").querySelector("b").innerText.trim() : "";
+  if (el.matches(".langs button")) return track("lang-" + el.dataset.lang);
+  if (oc.includes("sharePlan")) return track("share-plan");
+  if (oc.includes("shareWifi")) return track("share-wifi");
+  if (oc.includes("shareChecklist")) return track("share-checkout");
+  if (oc.includes("shareCard")) return track("share-" + (oc.match(/shareCard\('(\w+)'\)/) || [])[1]);
+  if (oc.includes("sharePdf")) return track("share-house-pdf");
+  if (oc.includes("wifi-pass")) return track("copy-wifi-password");
+  if (oc.includes("copyText('addr'")) return track("copy-address");
+  if (h.includes("google.com/maps")) return track("maps-" + (place || "address"));
+  if (h.startsWith("tel:")) return track("call-" + (place || h.slice(4)));
+  if (/airbnb\.com\/trips|vrbo\.com\/trips|booking\.com/.test(h)) return track("review-" + h.split("/")[2].replace("www.", "").replace("secure.", ""));
+  if (h.includes("maps.app.goo.gl")) return track("review-resort-google");
+  if (h.includes("windsorislandresorthoa.com")) return track("resort-website");
+  if (h.startsWith("#")) return track("menu-" + h.slice(1));
+});
+document.addEventListener("toggle", e => { if (e.target.matches && e.target.matches("#house details") && e.target.open) track("open-" + (e.target.querySelector("summary").dataset.t || "")); }, true);
+document.addEventListener("change", e => { if (e.target.matches("#checklist input") && e.target.checked) track("checkout-tick"); });
 function toast(msg){ const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show"); setTimeout(() => el.classList.remove("show"), 1600); }
 
 document.querySelectorAll(".langs button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
